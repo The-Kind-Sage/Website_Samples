@@ -1,4 +1,5 @@
 D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\config\CorsConfig.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\config\SecurityConfig.java
 D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\controller\AppointmentController.java
 D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\controller\AuthController.java
 D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\dto\AppointmentDtos.java
