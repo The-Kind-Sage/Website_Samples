@@ -1,0 +1,12 @@
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\config\CorsConfig.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\controller\AppointmentController.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\controller\AuthController.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\dto\AppointmentDtos.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\dto\AuthDtos.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\MediConnectProApplication.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\model\Appointment.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\model\User.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\repository\AppointmentRepository.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\repository\UserRepository.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\service\AppointmentService.java
+D:\React medicare\healthcare-platform-website-design\backend\src\main\java\com\mediconnectpro\backend\service\AuthService.java
