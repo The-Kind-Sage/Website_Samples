@@ -1,7 +1,7 @@
 package com.mediconnectpro.backend.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
@@ -21,11 +21,11 @@ public class Appointment {
     private User provider;
 
     @NotNull
-    @Future
+    @FutureOrPresent
     private LocalDateTime startTime;
 
     @NotNull
-    @Future
+    @FutureOrPresent
     private LocalDateTime endTime;
 
     @Enumerated(EnumType.STRING)

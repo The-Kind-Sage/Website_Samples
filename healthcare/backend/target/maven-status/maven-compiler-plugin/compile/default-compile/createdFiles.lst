@@ -1,5 +1,7 @@
 com\mediconnectpro\backend\dto\AuthDtos.class
+com\mediconnectpro\backend\config\SecurityConfig.class
 com\mediconnectpro\backend\controller\AuthController.class
+com\mediconnectpro\backend\controller\GlobalExceptionHandler.class
 com\mediconnectpro\backend\dto\AppointmentDtos$AppointmentResponse.class
 com\mediconnectpro\backend\MediConnectProApplication.class
 com\mediconnectpro\backend\model\User.class

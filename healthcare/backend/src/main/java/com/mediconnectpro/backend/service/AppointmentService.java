@@ -25,9 +25,9 @@ public class AppointmentService {
 
     @Transactional
     public AppointmentDtos.AppointmentResponse create(AppointmentDtos.CreateAppointmentRequest request) {
-        User patient = userRepository.findById(request.getPatientId())
+        User patient = userRepository.findById(nonNull(request.getPatientId()))
                 .orElseThrow(() -> new IllegalArgumentException("Patient not found"));
-        User provider = userRepository.findById(request.getProviderId())
+        User provider = userRepository.findById(nonNull(request.getProviderId()))
                 .orElseThrow(() -> new IllegalArgumentException("Provider not found"));
 
         Appointment appointment = new Appointment();
@@ -41,8 +41,18 @@ public class AppointmentService {
         return AppointmentDtos.AppointmentResponse.fromEntity(appointment);
     }
 
+    private static Long nonNull(Long value) {
+        return value;
+    }
+
+    public List<AppointmentDtos.AppointmentResponse> all() {
+        return appointmentRepository.findAll().stream()
+                .map(AppointmentDtos.AppointmentResponse::fromEntity)
+                .collect(Collectors.toList());
+    }
+
     public List<AppointmentDtos.AppointmentResponse> byPatient(Long patientId) {
-        User patient = userRepository.findById(patientId)
+        User patient = userRepository.findById(nonNull(patientId))
                 .orElseThrow(() -> new IllegalArgumentException("Patient not found"));
         return appointmentRepository.findByPatient(patient).stream()
                 .map(AppointmentDtos.AppointmentResponse::fromEntity)
@@ -50,7 +60,7 @@ public class AppointmentService {
     }
 
     public List<AppointmentDtos.AppointmentResponse> byProvider(Long providerId) {
-        User provider = userRepository.findById(providerId)
+        User provider = userRepository.findById(nonNull(providerId))
                 .orElseThrow(() -> new IllegalArgumentException("Provider not found"));
         return appointmentRepository.findByProvider(provider).stream()
                 .map(AppointmentDtos.AppointmentResponse::fromEntity)
@@ -58,7 +68,7 @@ public class AppointmentService {
     }
 
     public List<AppointmentDtos.AppointmentResponse> providerAvailability(Long providerId, LocalDateTime from, LocalDateTime to) {
-        User provider = userRepository.findById(providerId)
+        User provider = userRepository.findById(nonNull(providerId))
                 .orElseThrow(() -> new IllegalArgumentException("Provider not found"));
         return appointmentRepository.findByProviderAndStartTimeBetween(provider, from, to).stream()
                 .map(AppointmentDtos.AppointmentResponse::fromEntity)

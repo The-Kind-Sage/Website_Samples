@@ -25,6 +25,11 @@ public class AppointmentController {
         return ResponseEntity.ok(appointmentService.create(request));
     }
 
+    @GetMapping
+    public ResponseEntity<List<AppointmentDtos.AppointmentResponse>> all() {
+        return ResponseEntity.ok(appointmentService.all());
+    }
+
     @GetMapping("/patient/{patientId}")
     public ResponseEntity<List<AppointmentDtos.AppointmentResponse>> byPatient(@PathVariable Long patientId) {
         return ResponseEntity.ok(appointmentService.byPatient(patientId));

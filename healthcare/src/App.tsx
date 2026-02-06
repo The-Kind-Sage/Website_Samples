@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // Icons Components
 const HeartPulseIcon = () => (
@@ -1423,6 +1424,7 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
     userType: 'patient',
     agreeTerms: false
   });
+  const navigate = useNavigate();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -1448,9 +1450,20 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
           }),
         });
 
-        if (!res.ok) throw new Error('Failed to sign in');
-        // const data = await res.json();
-        alert('Sign in successful! (Connected to backend)');
+        if (!res.ok) {
+          const text = await res.text().catch(() => res.statusText);
+          throw new Error(text || 'Failed to sign in');
+        }
+
+        const data = await res.json();
+        localStorage.setItem('user', JSON.stringify(data));
+        alert('Sign in successful! Redirecting...');
+
+        if (data.userType && data.userType.toUpperCase() === 'ADMIN') {
+          navigate('/admin');
+        } else {
+          navigate('/book');
+        }
       } else {
         const res = await fetch(`${baseUrl}/signup`, {
           method: 'POST',
