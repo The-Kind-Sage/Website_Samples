@@ -1435,60 +1435,79 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    try {
-      const baseUrl = 'http://localhost:8080/api/auth';
+  try {
+    const baseUrl = 'http://localhost:8080/api/auth';
 
-      if (activeTab === 'signin') {
-        const res = await fetch(`${baseUrl}/signin`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: formData.email,
-            password: formData.password,
-          }),
-        });
+    if (activeTab === 'signin') {
+      const res = await fetch(`${baseUrl}/signin`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password,
+        }),
+      });
 
-        if (!res.ok) {
-          const text = await res.text().catch(() => res.statusText);
-          throw new Error(text || 'Failed to sign in');
-        }
-
-        const data = await res.json();
-        localStorage.setItem('user', JSON.stringify(data));
-        alert('Sign in successful! Redirecting...');
-
-        if (data.userType && data.userType.toUpperCase() === 'ADMIN') {
-          navigate('/admin');
-        } else {
-          navigate('/book');
-        }
-      } else {
-        const res = await fetch(`${baseUrl}/signup`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            firstName: formData.firstName,
-            lastName: formData.lastName,
-            email: formData.email,
-            password: formData.password,
-            phone: formData.phone,
-            userType: formData.userType.toUpperCase(),
-          }),
-        });
-
-        if (!res.ok) throw new Error('Failed to sign up');
-        // const data = await res.json();
-        alert('Account created successfully! (Connected to backend)');
+      if (!res.ok) {
+        const text = await res.text().catch(() => res.statusText);
+        throw new Error(text || 'Invalid credentials');
       }
 
+      const data = await res.json();
+      
+      // Debug logs
+      console.log('Login response:', data);
+      
+      // Store user data
+      localStorage.setItem('user', JSON.stringify(data));
+      
+      // Get user role
+      const userRole = (data.userType || data.role || 'PATIENT').toUpperCase();
+      console.log('User role detected:', userRole);
+      
+      // Close modal FIRST
       onClose();
-    } catch (err) {
-      console.error(err);
-      alert('There was a problem contacting the backend. Make sure the Spring Boot server is running on http://localhost:8080.');
+
+      // Then navigate based on role
+      if (userRole === 'ADMIN') {
+        navigate('/admin');
+      } else if (userRole === 'PROVIDER') {
+        navigate('/provider');
+      } else {
+        navigate('/book');
+      }
+      
+    } else {
+      // Sign up
+      const res = await fetch(`${baseUrl}/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email,
+          password: formData.password,
+          phone: formData.phone,
+          userType: formData.userType.toUpperCase(),
+        }),
+      });
+
+      if (!res.ok) {
+        const text = await res.text().catch(() => res.statusText);
+        throw new Error(text || 'Failed to sign up');
+      }
+      
+      alert('Account created successfully! Please sign in.');
+      setActiveTab('signin');
     }
-  };
+
+  } catch (err: any) {
+    console.error('Auth error:', err);
+    alert(err.message || 'Authentication failed. Please check your credentials.');
+  }
+};
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center">

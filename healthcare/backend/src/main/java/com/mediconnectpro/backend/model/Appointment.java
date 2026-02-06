@@ -29,7 +29,8 @@ public class Appointment {
     private LocalDateTime endTime;
 
     @Enumerated(EnumType.STRING)
-    private Status status = Status.CONFIRMED;
+    @Column(name = "status", length = 20, nullable = false)
+    private Status status = Status.PENDING; // ✅ Changed default to PENDING
 
     private String notes;
 
@@ -41,10 +42,11 @@ public class Appointment {
         this.provider = provider;
         this.startTime = startTime;
         this.endTime = endTime;
-        this.status = status;
+        this.status = status != null ? status : Status.PENDING;
         this.notes = notes;
     }
 
+    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -66,10 +68,36 @@ public class Appointment {
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
 
+    // ✅ Status Enum with proper capitalization
     public enum Status {
-        PENDING,
-        CONFIRMED,
-        COMPLETED,
-        CANCELLED
+        PENDING("Pending"),
+        CONFIRMED("Confirmed"),
+        COMPLETED("Completed"),
+        CANCELLED("Cancelled");
+
+        private final String displayName;
+
+        Status(String displayName) {
+            this.displayName = displayName;
+        }
+
+        public String getDisplayName() {
+            return displayName;
+        }
+
+        /**
+         * Convert string to Status enum (case-insensitive)
+         */
+        public static Status fromString(String value) {
+            if (value == null) {
+                return PENDING;
+            }
+            try {
+                return Status.valueOf(value.toUpperCase());
+            } catch (IllegalArgumentException e) {
+                // If invalid value, return PENDING as default
+                return PENDING;
+            }
+        }
     }
 }

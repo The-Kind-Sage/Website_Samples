@@ -138,3 +138,15 @@ export const signupUser = async (userData: any) => {
   });
   return handleResponse(response);
 };
+
+
+
+export async function deleteAppointment(id: number) {
+  console.log('API: Deleting appointment', id);
+  const res = await fetch(`${API_BASE}/appointments/${id}`, {
+    method: 'DELETE',
+    credentials: 'include',
+  });
+  console.log('API: Delete response status:', res.status);
+  return handleResponse(res);
+}

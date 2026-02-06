@@ -9,9 +9,11 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/appointments")
+@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 public class AppointmentController {
 
     private final AppointmentService appointmentService;
@@ -21,13 +23,19 @@ public class AppointmentController {
     }
 
     @PostMapping
-    public ResponseEntity<AppointmentDtos.AppointmentResponse> create(@Valid @RequestBody AppointmentDtos.CreateAppointmentRequest request) {
+    public ResponseEntity<AppointmentDtos.AppointmentResponse> create(
+            @Valid @RequestBody AppointmentDtos.CreateAppointmentRequest request) {
         return ResponseEntity.ok(appointmentService.create(request));
     }
 
     @GetMapping
     public ResponseEntity<List<AppointmentDtos.AppointmentResponse>> all() {
         return ResponseEntity.ok(appointmentService.all());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<AppointmentDtos.AppointmentResponse> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(appointmentService.getById(id));
     }
 
     @GetMapping("/patient/{patientId}")
@@ -44,8 +52,32 @@ public class AppointmentController {
     public ResponseEntity<List<AppointmentDtos.AppointmentResponse>> providerAvailability(
             @PathVariable Long providerId,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime from,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime to
-    ) {
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime to) {
         return ResponseEntity.ok(appointmentService.providerAvailability(providerId, from, to));
+    }
+
+    /**
+     * Update appointment status
+     * PUT /api/appointments/{id}/status
+     * Body: { "status": "Confirmed" }
+     */
+    @PutMapping("/{id}/status")
+    public ResponseEntity<AppointmentDtos.AppointmentResponse> updateStatus(
+            @PathVariable Long id,
+            @RequestBody Map<String, String> statusUpdate) {
+        String newStatus = statusUpdate.get("status");
+        System.out.println("Updating appointment " + id + " status to: " + newStatus);
+        return ResponseEntity.ok(appointmentService.updateStatus(id, newStatus));
+    }
+
+    /**
+     * Delete an appointment
+     * DELETE /api/appointments/{id}
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        System.out.println("Deleting appointment: " + id);
+        appointmentService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
