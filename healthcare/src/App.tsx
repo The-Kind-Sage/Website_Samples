@@ -1294,10 +1294,10 @@ const TeamSlide = () => (
       
       <div className="grid md:grid-cols-4 gap-8">
         {[
-          { name: 'Dr. Amanda Chen', role: 'CEO & Co-Founder', specialty: 'Former Chief Medical Officer, 20+ years in healthcare', avatar: '👩‍⚕️' },
-          { name: 'Michael Torres', role: 'CTO & Co-Founder', specialty: 'Ex-Google, Healthcare AI specialist', avatar: '👨‍💻' },
-          { name: 'Sarah Williams', role: 'Chief Product Officer', specialty: 'Former Apple Health, UX expert', avatar: '👩‍🎨' },
-          { name: 'Dr. James Park', role: 'Chief Medical Advisor', specialty: 'Renowned cardiologist and researcher', avatar: '👨‍⚕️' }
+          { name: 'Dr. Sharya Maharjan', role: 'CEO & Co-Founder', specialty: 'Former Chief Medical Officer, 20+ years in healthcare', avatar: '👩‍⚕️' },
+          { name: 'Rohit Chand', role: 'CTO & Co-Founder', specialty: 'Ex-Google, Healthcare AI specialist', avatar: '👨‍💻' },
+          { name: 'Janvi Manandhar', role: 'Chief Product Officer', specialty: 'Former Apple Health, UX expert', avatar: '👩‍🎨' },
+          { name: 'Dr. Sarthak Thapa', role: 'Chief Medical Advisor', specialty: 'Renowned cardiologist and researcher', avatar: '👨‍⚕️' }
         ].map((member, index) => (
           <div key={index} className="glass-card rounded-2xl p-6 text-center shadow-xl hover:shadow-2xl transition-all">
             <div className="w-24 h-24 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-5xl mx-auto mb-4">
@@ -1370,7 +1370,7 @@ const ContactSlide = () => (
             </svg>
           </div>
           <h3 className="font-bold mb-2">Email Us</h3>
-          <p className="text-teal-400">hello@mediconnectpro.com</p>
+          <p className="text-teal-400">mediconnectpro@gmail.com</p>
         </div>
         
         <div className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10">
@@ -1380,7 +1380,7 @@ const ContactSlide = () => (
             </svg>
           </div>
           <h3 className="font-bold mb-2">Call Us</h3>
-          <p className="text-teal-400">1-800-MEDICONNECT</p>
+          <p className="text-teal-400">+977 9861990534</p>
         </div>
         
         <div className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10">
@@ -1391,7 +1391,7 @@ const ContactSlide = () => (
             </svg>
           </div>
           <h3 className="font-bold mb-2">Visit Us</h3>
-          <p className="text-teal-400">San Francisco, CA</p>
+          <p className="text-teal-400">Kathmandu, Nepal</p>
         </div>
       </div>
       
@@ -1637,7 +1637,7 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      placeholder="you@example.com"
+                      placeholder="username@gmail.com"
                       className="w-full p-4 pl-12 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
                       required
                     />
@@ -1742,7 +1742,7 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
                       name="firstName"
                       value={formData.firstName}
                       onChange={handleInputChange}
-                      placeholder="John"
+                      placeholder="First"
                       className="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
                       required
                     />
@@ -1754,7 +1754,7 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleInputChange}
-                      placeholder="Doe"
+                      placeholder="Last"
                       className="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
                       required
                     />
@@ -1768,7 +1768,7 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    placeholder="you@example.com"
+                    placeholder="username@gmail.com"
                     className="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
                     required
                   />
@@ -1781,7 +1781,7 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    placeholder="(555) 123-4567"
+                    placeholder="+977 981234567890"
                     className="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
                   />
                 </div>
