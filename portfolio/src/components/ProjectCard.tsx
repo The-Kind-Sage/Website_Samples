@@ -36,7 +36,7 @@ const ProjectCard = ({ project, index, onRequestContact }: Props) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ delay: index * 0.06 }}
-      className={`col-span-1 ${project.size || 'lg:col-span-6'}`}
+      className="col-span-1"
     >
       <TiltCard intensity={6} className="h-[300px] sm:h-[360px] lg:h-[400px] rounded-3xl sm:rounded-[40px]">
         <article className="group relative h-full rounded-3xl sm:rounded-[40px] overflow-hidden glass">

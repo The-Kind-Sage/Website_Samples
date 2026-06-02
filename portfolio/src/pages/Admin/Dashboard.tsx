@@ -690,7 +690,7 @@ const ProjectsEditor = () => {
 
   const openNew = () => {
     setEditingId('new');
-    setForm({ title: '', desc: '', image: '', tags: [], github: '', demo: '', gradient: GRADIENT_OPTIONS[0], size: 'lg:col-span-6', featured: false });
+    setForm({ title: '', desc: '', image: '', tags: [], github: '', demo: '', gradient: GRADIENT_OPTIONS[0], featured: false });
   };
 
   return (
@@ -715,12 +715,6 @@ const ProjectsEditor = () => {
               <Input label="GitHub" value={form.github} onChange={(e: any) => setForm({ ...form, github: e.target.value })} />
               <Input label="Live Demo URL" value={form.demo} onChange={(e: any) => setForm({ ...form, demo: e.target.value })} />
             </div>
-            <Select label="Grid Size" value={form.size} onChange={(e: any) => setForm({ ...form, size: e.target.value })}
-              options={[
-                { value: 'lg:col-span-4', label: 'Small (4 cols)' },
-                { value: 'lg:col-span-6', label: 'Medium (6 cols)' },
-                { value: 'lg:col-span-8', label: 'Large (8 cols)' },
-              ]} />
             <Select label="Gradient" value={form.gradient} onChange={(e: any) => setForm({ ...form, gradient: e.target.value })}
               options={GRADIENT_OPTIONS.map((g) => ({ value: g, label: g }))} />
             <label className="flex items-center gap-2 text-sm text-white/60">

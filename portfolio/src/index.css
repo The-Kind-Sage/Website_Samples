@@ -55,11 +55,27 @@
 }
 
 .section-container {
-  @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 min-w-0 box-border;
+  @apply w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 min-w-0 box-border;
 }
 
 .section-pad {
   @apply py-16 sm:py-24 lg:py-32;
+}
+
+/* Justified paragraphs – last line stays left */
+p.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* Prevent last line from stretching */
+p.text-justify::after {
+  content: '';
+  display: inline-block;
+  width: 100%;
+  height: 0;
+  visibility: hidden;
 }
 
 a:focus-visible,

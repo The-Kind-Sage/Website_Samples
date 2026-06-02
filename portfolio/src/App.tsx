@@ -346,7 +346,7 @@ const PortfolioContent = () => {
               </h1>
               <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ delay: 0.8, duration: 0.6 }}
-                className="text-sm sm:text-lg lg:text-xl leading-relaxed max-w-lg mb-5 sm:mb-10 opacity-70 font-light">
+                className="text-sm sm:text-lg lg:text-xl leading-relaxed max-w-lg mb-5 sm:mb-10 opacity-70 font-light text-justify hyphens-auto">
                 {homeData?.description || HOME_DEFAULTS.description}
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -426,7 +426,7 @@ const PortfolioContent = () => {
               <h2 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.95]">
                 {renderAboutHeadline()}
               </h2>
-              <p className={`text-base sm:text-lg lg:text-xl font-light leading-relaxed max-w-xl ${tc.textMuted}`}>
+              <p className={`text-base sm:text-lg lg:text-xl font-light leading-relaxed max-w-xl text-justify hyphens-auto ${tc.textMuted}`}>
                 {aboutData?.bio || ABOUT_DEFAULTS.bio}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -487,11 +487,11 @@ const PortfolioContent = () => {
                   <SplitReveal>SELECTED WORK</SplitReveal>
                 </h2>
               </div>
-              <p className="max-w-md text-sm opacity-50 font-light leading-relaxed lg:mb-4">
+              <p className="max-w-md text-sm opacity-50 font-light leading-relaxed lg:mb-4 text-justify">
                 Academic and personal projects — full-stack apps, APIs, and interfaces.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
               {(projectData.length > 0 ? projectData : DEFAULT_PROJECTS).map((project: any, i: number) => (
                 <motion.div key={project._id || i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.55 }}>
@@ -525,7 +525,7 @@ const PortfolioContent = () => {
                     <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass font-mono text-[10px] sm:text-xs tracking-widest">{job.duration || job.year}</div>
                     <h3 className="text-2xl sm:text-3xl font-bold">{job.company}</h3>
                     <div className={`text-lg sm:text-xl font-medium bg-gradient-to-r ${job.gradient || 'from-violet-600 to-fuchsia-600'} bg-clip-text text-transparent`}>{job.role}</div>
-                    <p className="opacity-60 leading-relaxed font-light text-sm sm:text-base">{job.description}</p>
+                    <p className="opacity-60 leading-relaxed font-light text-sm sm:text-base text-justify hyphens-auto">{job.description}</p>
                   </div>
                   <TiltCard intensity={7}>
                     <div className={`p-1 rounded-3xl sm:rounded-[40px] bg-gradient-to-br to-transparent ${isDark ? 'from-white/10' : 'from-slate-200/80'}`}>
@@ -554,7 +554,7 @@ const PortfolioContent = () => {
                 <br />
                 <SplitReveal delay={0.2} wordClass="bg-gradient-to-r from-indigo-500 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">{contactData?.titleAccent || CONTACT_DEFAULTS.titleAccent}</SplitReveal>
               </h2>
-              <p className="text-base sm:text-lg lg:text-xl opacity-60 font-light max-w-2xl mx-auto px-2">
+              <p className="text-base sm:text-lg lg:text-xl opacity-60 font-light max-w-2xl mx-auto px-2 text-justify hyphens-auto">
                 {contactData?.description || CONTACT_DEFAULTS.description}
               </p>
             </div>
