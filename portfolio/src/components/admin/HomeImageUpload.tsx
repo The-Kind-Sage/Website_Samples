@@ -29,8 +29,9 @@ const HomeImageUpload = ({ currentUrl, onUploaded, showToast }: Props) => {
       const res = await uploadHomeImage(file);
       onUploaded(res.imageUrl);
       showToast('Homepage photo uploaded successfully', 'success');
-    } catch {
-      showToast('Upload failed — is the API running?', 'error');
+    } catch (error: any) {
+      const message = error?.response?.data?.message || error?.message || 'Upload failed';
+      showToast(`Upload failed: ${message}`, 'error');
     } finally {
       setUploading(false);
       if (inputRef.current) inputRef.current.value = '';

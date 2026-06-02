@@ -636,4 +636,8 @@ async function seedData() {
   }
 }
 
-app.listen(PORT, () => console.log(`✓ Server running on http://localhost:${PORT}`));
+export default app;
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  app.listen(PORT, () => console.log(`✓ Server running on http://localhost:${PORT}`));
+}
