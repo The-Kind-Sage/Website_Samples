@@ -5,8 +5,8 @@ export const DEFAULT_ABOUT_IMAGE =
 
 export const DEFAULT_TRAITS = [
   { icon: 'Brain', label: 'PROBLEM SOLVER', desc: 'Logical thinking' },
-  { icon: 'Sparkles', label: 'FAST LEARNER', desc: 'New stacks quickly' },
-  { icon: 'Zap', label: 'DETAIL ORIENTED', desc: 'Quality-first work' },
+  { icon: 'Sparkles', label: 'FAST LEARNER', desc: 'Picks up new stacks quickly' },
+  { icon: 'Zap', label: 'DETAIL-ORIENTED', desc: 'Quality-first work' },
   { icon: 'Code2', label: 'CLEAN CODE', desc: 'Maintainable projects' },
 ];
 

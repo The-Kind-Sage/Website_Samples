@@ -28,7 +28,7 @@ const SkillCategoryCard = ({ category, icon, skills, gradient, glow, ring }: Pro
         >
           {icon}
         </div>
-        <h3 className="relative font-futuristic font-bold text-sm sm:text-lg mb-4 sm:mb-8 tracking-widest">
+        <h3 className="relative font-futuristic font-bold text-sm sm:text-lg mb-4 sm:mb-8 tracking-wide">
           {category}
         </h3>
         <div className="relative flex flex-wrap gap-2">

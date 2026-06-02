@@ -4,7 +4,7 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-futuristic: 'Orbitron', sans-serif;
+  --font-futuristic: 'Inter', system-ui, sans-serif;
   --font-active: var(--font-sans);
   --font-serif-display: 'Playfair Display', Georgia, serif;
   --font-poppins: 'Poppins', sans-serif;
@@ -407,4 +407,185 @@ body,
 
 @keyframes shimmer {
   100% { transform: translateX(100%); }
+}
+
+/* ─── Preloader ─── */
+@keyframes preloader-fade {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-page);
+  animation: preloader-fade 1.8s ease forwards;
+}
+
+@keyframes preloader-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.preloader-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #8b5cf6;
+  border-right-color: #6366f1;
+  animation: preloader-ring 0.8s linear infinite;
+}
+
+/* ─── Scroll progress ─── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  z-index: 100;
+  transform-origin: left;
+  background: linear-gradient(90deg, #8b5cf6, #06b6d4, #ec4899);
+  will-change: transform;
+}
+
+/* ─── Noise overlay ─── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+}
+
+[data-theme='light'] .noise-overlay {
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+}
+
+/* ─── Word reveal on scroll ─── */
+.word-reveal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.word-reveal-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.word-reveal.visible .word-reveal-inner {
+  transform: translateY(0);
+}
+
+/* ─── Marquee strip ─── */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Section wave divider ─── */
+.section-divider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.section-divider svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ─── Hero portrait ─── */
+.hero-portrait-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.hero-portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 50%, rgba(2, 1, 10, 0.6) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-theme='light'] .hero-portrait-frame::before {
+  background: linear-gradient(180deg, transparent 60%, rgba(244, 246, 251, 0.4) 100%);
+}
+
+.hero-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-portrait-frame:hover img {
+  transform: scale(1.04);
+}
+
+/* ─── Staggered card entry ─── */
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-rise {
+  animation: card-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─── Availability badge pulse ─── */
+@keyframes avail-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+}
+
+.avail-dot {
+  animation: avail-pulse 2.5s ease-in-out infinite;
+}
+
+/* ─── Count-up number ─── */
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Text gradient line accent ─── */
+.gradient-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.5), rgba(6, 182, 212, 0.4), transparent);
+  border: none;
+}
+
+[data-theme='light'] .gradient-rule {
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.2), transparent);
 }

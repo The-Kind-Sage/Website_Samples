@@ -15,7 +15,7 @@ export const HOME_DEFAULTS = {
   subtitle: SITE.heroSubtitle,
   profession: SITE.role,
   description:
-    'Computer science student building reliable web applications with React, Node.js, and modern tooling. Focused on clean code, clear UX, and shipping projects that solve real problems.',
+    'Computer science student building reliable web applications with React, Node.js, and modern tooling. I focus on clean code, clear UX, and shipping projects that solve real problems.',
   ctaPrimary: 'VIEW PROJECTS',
   ctaSecondary: 'DOWNLOAD CV',
   stats: [
@@ -36,7 +36,7 @@ export const ABOUT_DEFAULTS = {
   badge: 'ABOUT ME',
   headline: 'IT STUDENT',
   headlineAccent: '& DEVELOPER',
-  bio: 'I am Rohit Chand, an IT student passionate about full-stack development, data structures, and building products end to end. I enjoy turning ideas into polished interfaces backed by solid APIs and databases.',
+  bio: 'I am Rohit Chand, an IT student passionate about full-stack development, data structures, and building products end-to-end. I enjoy turning ideas into polished interfaces backed by solid APIs and databases.',
   imageCaption: 'Rohit Chand',
   imageSubcaption: SITE.role,
   traits: [

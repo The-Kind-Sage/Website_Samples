@@ -47,7 +47,7 @@ export const HERO_HEADLINE_FONT = "'Space Grotesk', system-ui, sans-serif";
 export const FONTS: FontEntry[] = [
   { id: 'inter', name: 'Inter', category: 'Sans', family: "'Inter', system-ui, sans-serif", class: 'font-sans' },
   { id: 'space', name: 'Space Grotesk', category: 'Display', family: "'Space Grotesk', sans-serif", class: 'font-display' },
-  { id: 'orbitron', name: 'Orbitron', category: 'Display', family: "'Orbitron', sans-serif", class: 'font-futuristic tracking-wider' },
+  { id: 'orbitron', name: 'Inter Tight', category: 'Modern', family: "'Inter', system-ui, sans-serif", class: 'font-futuristic tracking-wide' },
   { id: 'jetbrains', name: 'JetBrains Mono', category: 'Mono', family: "'JetBrains Mono', monospace", class: 'font-mono' },
   { id: 'playfair', name: 'Playfair Display', category: 'Serif', family: "'Playfair Display', Georgia, serif", class: 'font-serif-display' },
   { id: 'poppins', name: 'Poppins', category: 'Sans', family: "'Poppins', sans-serif", class: 'font-poppins' },

@@ -35,7 +35,7 @@ const SiteFooter = ({ sections, onNavigate, accentGradient, brand, email, tc }: 
           >
             RC
           </div>
-          <span className={`font-futuristic font-bold tracking-widest text-xs sm:text-sm uppercase ${tc.text}`}>
+          <span className={`font-futuristic font-bold tracking-wide text-xs sm:text-sm uppercase ${tc.text}`}>
             {brand}
           </span>
         </button>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Check, Sun, Moon, Type as TypeIcon } from 'lucide-react';
 import {
   API_URL,
   checkHealth,
@@ -27,6 +27,8 @@ import { HOME_DEFAULTS, ABOUT_DEFAULTS, CONTACT_DEFAULTS } from '../../constants
 import CvUpload from '../../components/admin/CvUpload';
 import AboutImageUpload from '../../components/admin/AboutImageUpload';
 import { API_ORIGIN } from '../../utils/api';
+import { THEMES, FONTS } from '../../constants/portfolio';
+import { useAppearance, type ThemeKey } from '../../hooks/useAppearance';
 
 // --- Shared UI ---
 const Input = ({ label, value, onChange, placeholder, type = 'text' }: any) => (
@@ -122,6 +124,105 @@ const GRADIENT_OPTIONS = [
 const ICON_OPTIONS = ['Code2', 'Rocket', 'Sparkles', 'Brain', 'Layers', 'Zap', 'Mail', 'Globe', 'Share2'];
 const SOCIAL_ICON_OPTIONS = ['github', 'linkedin', 'twitter', 'website', 'email'];
 
+// --- Appearance editor ---
+const AppearanceEditor = () => {
+  const { theme, fontIndex, isDark, setTheme, setFontIndex, setIsDark } = useAppearance();
+
+  return (
+    <div className="p-10 max-w-6xl space-y-8">
+      <PageHeader title="APPEARANCE" subtitle="Theme, font & mode — saved to browser" />
+
+      <Card>
+        <h3 className="text-xs font-mono text-indigo-400 uppercase tracking-widest mb-4">Dark / Light Mode</h3>
+        <div className="flex gap-4">
+          <button
+            onClick={() => setIsDark(true)}
+            className={`flex-1 flex items-center gap-4 p-5 rounded-2xl border transition-all ${
+              isDark ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/10 bg-white/5'
+            }`}
+          >
+            <Moon size={24} className={isDark ? 'text-indigo-400' : 'text-white/40'} />
+            <div className="text-left">
+              <div className="font-bold text-sm">Dark Mode</div>
+              <div className="text-[10px] text-white/30 font-mono">Deep background</div>
+            </div>
+            {isDark && <Check size={18} className="ml-auto text-indigo-400" />}
+          </button>
+          <button
+            onClick={() => setIsDark(false)}
+            className={`flex-1 flex items-center gap-4 p-5 rounded-2xl border transition-all ${
+              !isDark ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/10 bg-white/5'
+            }`}
+          >
+            <Sun size={24} className={!isDark ? 'text-amber-400' : 'text-white/40'} />
+            <div className="text-left">
+              <div className="font-bold text-sm">Light Mode</div>
+              <div className="text-[10px] text-white/30 font-mono">Clean & bright</div>
+            </div>
+            {!isDark && <Check size={18} className="ml-auto text-indigo-400" />}
+          </button>
+        </div>
+      </Card>
+
+      <Card>
+        <h3 className="text-xs font-mono text-indigo-400 uppercase tracking-widest mb-4">Accent Color Theme</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {(Object.entries(THEMES) as [ThemeKey, (typeof THEMES)[ThemeKey]][]).map(([key, t]) => {
+            const active = theme === key;
+            return (
+              <button
+                key={key}
+                onClick={() => setTheme(key)}
+                className={`relative overflow-hidden rounded-2xl p-4 text-left border transition-all ${
+                  active ? 'border-indigo-500 bg-indigo-500/10 shadow-lg' : 'border-white/10 hover:border-white/20'
+                }`}
+              >
+                <div className={`h-10 rounded-xl bg-gradient-to-br ${t.primary} mb-3`} />
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold">{t.name}</span>
+                  {active && <Check size={16} className="text-indigo-400" />}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </Card>
+
+      <Card>
+        <h3 className="text-xs font-mono text-indigo-400 uppercase tracking-widest mb-4">Typography</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto">
+          {FONTS.map((font, i) => {
+            const active = fontIndex === i;
+            return (
+              <button
+                key={font.id}
+                onClick={() => setFontIndex(i)}
+                className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left border transition-all ${
+                  active ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/10 hover:border-white/20'
+                }`}
+              >
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 ${active ? 'bg-indigo-500/20' : 'bg-white/5'}`}>
+                  <TypeIcon size={16} className={active ? 'text-indigo-400' : 'text-white/40'} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[10px] font-mono uppercase tracking-widest text-white/30">{font.category}</span>
+                  <span className="block text-sm font-semibold" style={{ fontFamily: font.family }}>{font.name}</span>
+                  <span className="block text-lg leading-tight mt-0.5 text-white/50" style={{ fontFamily: font.family }}>Aa Bb 123</span>
+                </span>
+                {active && <Check size={16} className="shrink-0 text-indigo-400" />}
+              </button>
+            );
+          })}
+        </div>
+      </Card>
+
+      <Card>
+        <p className="text-xs text-white/30 font-mono">Changes save instantly to your browser. Open the portfolio in another tab to see the live preview.</p>
+      </Card>
+    </div>
+  );
+};
+
 // --- Dashboard ---
 const Dashboard = () => {
   const [stats, setStats] = useState({ projects: 0, skills: 0, experience: 0, messages: 0 });
@@ -172,6 +273,7 @@ const Dashboard = () => {
               { label: 'Experience', path: '/admin/experience' },
               { label: 'Contact Page', path: '/admin/contact' },
               { label: 'Inbox', path: '/admin/messages' },
+              { label: 'Appearance', path: '/admin/appearance' },
             ].map((item) => (
               <Link key={item.path} to={item.path} className="flex justify-between p-3 bg-white/5 rounded-xl hover:bg-white/10 text-sm text-white/60 hover:text-white">
                 {item.label} <span>→</span>
@@ -793,6 +895,7 @@ const Sidebar = () => {
     { path: '/admin/experience', label: 'Experience', emoji: '💼' },
     { path: '/admin/contact', label: 'Contact Page', emoji: '📡' },
     { path: '/admin/messages', label: 'Inbox', emoji: '✉' },
+    { path: '/admin/appearance', label: 'Appearance', emoji: '🎨' },
   ];
 
   return (
@@ -849,6 +952,7 @@ const AdminDashboard = () => (
         <Route path="/experience" element={<ExperienceEditor />} />
         <Route path="/contact" element={<ContactEditor />} />
         <Route path="/messages" element={<MessagesManager />} />
+        <Route path="/appearance" element={<AppearanceEditor />} />
       </Routes>
       </div>
     </div>
