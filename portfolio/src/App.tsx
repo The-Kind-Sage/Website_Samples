@@ -43,7 +43,7 @@ import AboutSocialBar from './components/AboutSocialBar';
 import SiteFooter from './components/SiteFooter';
 import ScrollToTop from './components/ScrollToTop';
 import { ActionButton, ActionLink } from './components/ui/ActionButton';
-import { isValidUrl, normalizeUrl, mailtoLink } from './utils/links';
+import { isValidUrl, normalizeUrl, mailtoLink, resolveMediaUrl } from './utils/links';
 import ContactSocialBar from './components/ContactSocialBar';
 import AdminDashboard from './pages/Admin/Dashboard';
 import MouseSpotlight from './components/interactive/MouseSpotlight';
@@ -277,6 +277,7 @@ const PortfolioContent = () => {
   const contactEmail = contactData?.email || aboutData?.email || SITE.email;
   const cvUrl = homeData?.cvUrl;
   const hasCv = isValidUrl(cvUrl);
+  const heroImage = resolveMediaUrl(aboutData?.image) || HERO_PORTRAIT;
   const scrollToContact = () => scrollToSection(5);
 
   const handleContactSubmit = async (e: React.FormEvent) => {
@@ -385,7 +386,7 @@ const PortfolioContent = () => {
               className="relative flex w-full items-center justify-center order-1 lg:order-2">
               <ParallaxLayer depth={0.015} className="w-full max-w-[420px] sm:max-w-[480px] mx-auto">
                 <div className="hero-portrait-frame portrait-frame aspect-[4/5] w-full">
-                  <img src={aboutData?.image || HERO_PORTRAIT} alt="Professional portrait"
+                  <img src={heroImage} alt="Professional portrait"
                     className="w-full h-full object-cover" loading="eager" />
                 </div>
                 {/* Floating accent cards around the portrait */}
