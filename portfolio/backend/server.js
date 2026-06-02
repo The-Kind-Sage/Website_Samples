@@ -49,6 +49,7 @@ const HomeSchema = new mongoose.Schema({
   subtitle: { type: String, default: 'DEVELOPER' },
   profession: String,
   description: String,
+  homeImage: String,
   ctaPrimary: { type: String, default: 'EXPLORE PROJECTS' },
   ctaSecondary: { type: String, default: 'DOWNLOAD CV' },
   cvUrl: String,
@@ -284,6 +285,9 @@ function normalizeBody(body, modelName) {
         delay: b.delay ?? 0,
       }));
     }
+    if (data.homeImage) {
+      data.homeImage = normalizeImageField(data.homeImage);
+    }
   }
 
   return data;
@@ -329,6 +333,25 @@ const uploadAboutImage = multer({
   },
 });
 
+const homeImageStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => cb(null, IMAGES_DIR),
+  filename: (_req, file, cb) => {
+    const ext = path.extname(file.originalname) || '.jpg';
+    cb(null, `home${ext.toLowerCase()}`);
+  },
+});
+
+const uploadHomeImage = multer({
+  storage: homeImageStorage,
+  limits: { fileSize: 8 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const ok =
+      /\.(jpg|jpeg|png|gif|webp|avif)$/i.test(file.originalname) ||
+      /^image\//.test(file.mimetype);
+    cb(ok ? null : new Error('Only image files allowed (jpg, png, webp, gif)'), ok);
+  },
+});
+
 app.post('/api/upload/about-image', dbReady, (req, res) => {
   uploadAboutImage.single('image')(req, res, async (err) => {
     if (err) {
@@ -347,6 +370,30 @@ app.post('/api/upload/about-image', dbReady, (req, res) => {
         about = await About.create({ image: imageUrl });
       }
       res.json({ imageUrl, about });
+    } catch (e) {
+      res.status(500).json({ message: e.message });
+    }
+  });
+});
+
+app.post('/api/upload/home-image', dbReady, (req, res) => {
+  uploadHomeImage.single('image')(req, res, async (err) => {
+    if (err) {
+      return res.status(400).json({ message: err.message || 'Upload failed' });
+    }
+    if (!req.file) {
+      return res.status(400).json({ message: 'No file uploaded' });
+    }
+    try {
+      const imageUrl = `/uploads/images/${req.file.filename}`;
+      let home = await Home.findOne();
+      if (home) {
+        home.homeImage = imageUrl;
+        await home.save();
+      } else {
+        home = await Home.create({ homeImage: imageUrl });
+      }
+      res.json({ imageUrl, home });
     } catch (e) {
       res.status(500).json({ message: e.message });
     }

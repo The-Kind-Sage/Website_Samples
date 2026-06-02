@@ -25,6 +25,7 @@ import {
 import { useAutoSave } from '../../hooks/useAutoSave';
 import { HOME_DEFAULTS, ABOUT_DEFAULTS, CONTACT_DEFAULTS } from '../../constants/site';
 import CvUpload from '../../components/admin/CvUpload';
+import HomeImageUpload from '../../components/admin/HomeImageUpload';
 import AboutImageUpload from '../../components/admin/AboutImageUpload';
 import { API_ORIGIN } from '../../utils/api';
 import { THEMES, FONTS } from '../../constants/portfolio';
@@ -303,7 +304,7 @@ const Dashboard = () => {
 };
 
 // --- Home ---
-const defaultHome = { ...HOME_DEFAULTS, cvUrl: '' };
+const defaultHome = { ...HOME_DEFAULTS, cvUrl: '', homeImage: '' };
 
 const HomeEditor = () => {
   const [data, setData] = useState<any>(null);
@@ -346,12 +347,24 @@ const HomeEditor = () => {
           <Input label="Primary CTA" value={data.ctaPrimary} onChange={(e: any) => setData({ ...data, ctaPrimary: e.target.value })} />
           <Input label="Secondary CTA" value={data.ctaSecondary} onChange={(e: any) => setData({ ...data, ctaSecondary: e.target.value })} />
         </div>
-        <h3 className="text-xs font-mono text-indigo-400 uppercase tracking-widest mb-3">Resume / CV</h3>
-        <CvUpload
-          currentUrl={data.cvUrl ? (data.cvUrl.startsWith('http') ? data.cvUrl : `${API_ORIGIN}${data.cvUrl}`) : undefined}
-          onUploaded={(cvUrl) => setData({ ...data, cvUrl })}
-          showToast={show}
-        />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div>
+            <h3 className="text-xs font-mono text-indigo-400 uppercase tracking-widest mb-3">Homepage hero image</h3>
+            <HomeImageUpload
+              currentUrl={data.homeImage ? (data.homeImage.startsWith('http') ? data.homeImage : `${API_ORIGIN}${data.homeImage}`) : undefined}
+              onUploaded={(imageUrl) => setData({ ...data, homeImage: imageUrl })}
+              showToast={show}
+            />
+          </div>
+          <div>
+            <h3 className="text-xs font-mono text-indigo-400 uppercase tracking-widest mb-3">Resume / CV</h3>
+            <CvUpload
+              currentUrl={data.cvUrl ? (data.cvUrl.startsWith('http') ? data.cvUrl : `${API_ORIGIN}${data.cvUrl}`) : undefined}
+              onUploaded={(cvUrl) => setData({ ...data, cvUrl })}
+              showToast={show}
+            />
+          </div>
+        </div>
         <div className="mt-4 pt-4 border-t border-white/5">
           <Input
             label="Or paste CV URL manually"

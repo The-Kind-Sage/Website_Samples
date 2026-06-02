@@ -20,6 +20,15 @@ export const uploadAboutImage = async (file: File) => {
   return { imageUrl: res.data.imageUrl as string, about: res.data.about };
 };
 
+export const uploadHomeImage = async (file: File) => {
+  const form = new FormData();
+  form.append('image', file);
+  const res = await api.post('/upload/home-image', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return { imageUrl: res.data.imageUrl as string, home: res.data.home };
+};
+
 export const uploadCv = async (file: File) => {
   const form = new FormData();
   form.append('cv', file);

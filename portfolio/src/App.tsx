@@ -277,7 +277,7 @@ const PortfolioContent = () => {
   const contactEmail = contactData?.email || aboutData?.email || SITE.email;
   const cvUrl = homeData?.cvUrl;
   const hasCv = isValidUrl(cvUrl);
-  const heroImage = resolveMediaUrl(aboutData?.image) || HERO_PORTRAIT;
+  const heroImage = resolveMediaUrl(homeData?.homeImage || aboutData?.image) || HERO_PORTRAIT;
   const scrollToContact = () => scrollToSection(5);
 
   const handleContactSubmit = async (e: React.FormEvent) => {
