@@ -329,11 +329,11 @@ const PortfolioContent = () => {
       <main ref={containerRef} className="relative z-10 w-full min-w-0 max-w-full overflow-x-clip pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 perspective-section">
 
         {/* ══════ HOME ══════ */}
-        <section id="home" className="min-h-[100dvh] flex items-center section-pad pt-24 sm:pt-28 lg:pt-20 relative overflow-x-clip">
-          <div className="section-container grid lg:grid-cols-2 gap-10 lg:gap-16 items-center min-w-0">
+        <section id="home" className="min-h-[100dvh] flex items-center section-pad pt-20 sm:pt-24 lg:pt-20 relative overflow-x-clip">
+          <div className="section-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center justify-items-center min-w-0">
             {/* Left — introduction */}
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ duration: 0.7 }} className="z-20 w-full min-w-0 max-w-full">
+              transition={{ duration: 0.7 }} className="z-20 w-full min-w-0 max-w-full lg:max-w-none order-2 lg:order-1">
               {/* 8 · Availability badge with pulse */}
               <div className="flex items-center gap-3">
                 <SectionBadge dotClass="bg-emerald-400 avail-dot">{SECTION_BADGES.home}</SectionBadge>
@@ -346,11 +346,11 @@ const PortfolioContent = () => {
               </h1>
               <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ delay: 0.8, duration: 0.6 }}
-                className="text-sm sm:text-lg lg:text-xl leading-relaxed max-w-lg mb-5 sm:mb-10 opacity-70 font-light text-justify hyphens-auto">
+                className="text-sm sm:text-lg lg:text-xl leading-relaxed max-w-full lg:max-w-lg mb-5 sm:mb-10 opacity-70 font-light text-left lg:text-justify hyphens-auto">
                 {homeData?.description || HOME_DEFAULTS.description}
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: 1, duration: 0.5 }} className="flex flex-col gap-2.5 w-full max-w-full sm:flex-row sm:flex-wrap sm:gap-3">
+                transition={{ delay: 1, duration: 0.5 }} className="flex flex-col gap-3 w-full max-w-full sm:flex-row sm:flex-wrap sm:gap-3 items-start sm:items-center">
                 <ActionButton variant="primary" glowClass={currentTheme.glow} onClick={() => scrollToSection(3)}
                   icon={<ArrowUpRight size={16} className="shrink-0" />}>
                   {homeData?.ctaPrimary || HOME_DEFAULTS.ctaPrimary}
@@ -367,7 +367,7 @@ const PortfolioContent = () => {
                 )}
               </motion.div>
               {/* 5 · Count-up stats */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-4 w-full min-w-0 mt-8 sm:mt-16">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full min-w-0 mt-8 sm:mt-16">
                 {stats.map((stat: { value: string; label: string }) => (
                   <TiltCard key={stat.label} intensity={6} className="min-w-0">
                     <div className={`glass rounded-2xl sm:rounded-3xl p-3 sm:p-5 text-center sm:text-left border min-w-0 ${tc.border}`}>
@@ -382,8 +382,8 @@ const PortfolioContent = () => {
             {/* Right — professional portrait */}
             <motion.div initial={{ opacity: 0, x: 40, scale: 0.96 }} whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="relative hidden lg:flex items-center justify-center">
-              <ParallaxLayer depth={0.015} className="w-full max-w-[480px]">
+              className="relative flex w-full items-center justify-center order-1 lg:order-2">
+              <ParallaxLayer depth={0.015} className="w-full max-w-[420px] sm:max-w-[480px] mx-auto">
                 <div className="hero-portrait-frame portrait-frame aspect-[4/5] w-full">
                   <img src={aboutData?.image || HERO_PORTRAIT} alt="Professional portrait"
                     className="w-full h-full object-cover" loading="eager" />
@@ -417,16 +417,16 @@ const PortfolioContent = () => {
         {/* ══════ ABOUT ══════ */}
         <section id="about" className="min-h-0 lg:min-h-screen flex items-center section-pad relative">
           <div className="absolute left-0 top-1/3 w-72 h-72 bg-violet-600/20 blur-[120px] rounded-full pointer-events-none" aria-hidden />
-          <div className="section-container max-w-6xl grid lg:grid-cols-12 gap-10 lg:gap-16 items-center relative">
-            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-5">
+          <div className="section-container max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative">
+            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-5 w-full max-w-md mx-auto lg:mx-0">
               <AboutPortrait src={aboutData?.image} caption={aboutData?.imageCaption} subcaption={aboutData?.imageSubcaption} />
             </motion.div>
-            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-7 space-y-6 sm:space-y-8">
+            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-7 w-full max-w-2xl mx-auto lg:mx-0 space-y-6 sm:space-y-8">
               <SectionBadge dotClass="bg-violet-400">{aboutData?.badge || SECTION_BADGES.about}</SectionBadge>
               <h2 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.95]">
                 {renderAboutHeadline()}
               </h2>
-              <p className={`text-base sm:text-lg lg:text-xl font-light leading-relaxed max-w-xl text-justify hyphens-auto ${tc.textMuted}`}>
+              <p className={`text-base sm:text-lg lg:text-xl font-light leading-relaxed max-w-xl text-left lg:text-justify hyphens-auto ${tc.textMuted}`}>
                 {aboutData?.bio || ABOUT_DEFAULTS.bio}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -487,7 +487,7 @@ const PortfolioContent = () => {
                   <SplitReveal>SELECTED WORK</SplitReveal>
                 </h2>
               </div>
-              <p className="max-w-md text-sm opacity-50 font-light leading-relaxed lg:mb-4 text-justify">
+              <p className="max-w-md text-sm opacity-50 font-light leading-relaxed lg:mb-4 text-left lg:text-justify">
                 Academic and personal projects — full-stack apps, APIs, and interfaces.
               </p>
             </div>
@@ -525,7 +525,7 @@ const PortfolioContent = () => {
                     <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass font-mono text-[10px] sm:text-xs tracking-widest">{job.duration || job.year}</div>
                     <h3 className="text-2xl sm:text-3xl font-bold">{job.company}</h3>
                     <div className={`text-lg sm:text-xl font-medium bg-gradient-to-r ${job.gradient || 'from-violet-600 to-fuchsia-600'} bg-clip-text text-transparent`}>{job.role}</div>
-                    <p className="opacity-60 leading-relaxed font-light text-sm sm:text-base text-justify hyphens-auto">{job.description}</p>
+                    <p className="opacity-60 leading-relaxed font-light text-sm sm:text-base text-left lg:text-justify hyphens-auto">{job.description}</p>
                   </div>
                   <TiltCard intensity={7}>
                     <div className={`p-1 rounded-3xl sm:rounded-[40px] bg-gradient-to-br to-transparent ${isDark ? 'from-white/10' : 'from-slate-200/80'}`}>
@@ -554,7 +554,7 @@ const PortfolioContent = () => {
                 <br />
                 <SplitReveal delay={0.2} wordClass="bg-gradient-to-r from-indigo-500 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">{contactData?.titleAccent || CONTACT_DEFAULTS.titleAccent}</SplitReveal>
               </h2>
-              <p className="text-base sm:text-lg lg:text-xl opacity-60 font-light max-w-2xl mx-auto px-2 text-justify hyphens-auto">
+              <p className="text-base sm:text-lg lg:text-xl opacity-60 font-light max-w-2xl mx-auto px-2 text-left lg:text-justify hyphens-auto">
                 {contactData?.description || CONTACT_DEFAULTS.description}
               </p>
             </div>

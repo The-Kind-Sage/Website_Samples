@@ -12,6 +12,8 @@ const CustomCursor: React.FC<{ theme: string; isDark: boolean }> = ({ theme, isD
   const springConfig = { damping: 25, stiffness: 700 };
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
+  const trailingXSpring = useSpring(cursorX, { damping: 30, stiffness: 200 });
+  const trailingYSpring = useSpring(cursorY, { damping: 30, stiffness: 200 });
 
   useEffect(() => {
     if (isTouch) return;
@@ -85,8 +87,8 @@ const CustomCursor: React.FC<{ theme: string; isDark: boolean }> = ({ theme, isD
       <motion.div
         className="fixed top-0 left-0 w-16 h-16 rounded-full pointer-events-none z-[9998] blur-xl"
         style={{
-          x: useSpring(cursorX, { damping: 30, stiffness: 200 }),
-          y: useSpring(cursorY, { damping: 30, stiffness: 200 }),
+          x: trailingXSpring,
+          y: trailingYSpring,
           background: `radial-gradient(circle, ${cursorColor} 0%, transparent 70%)`,
           scale: isHovering ? 2 : 1.2,
           opacity: isHovering ? 0.6 : 0.3,
