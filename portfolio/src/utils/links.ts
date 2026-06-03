@@ -56,7 +56,7 @@ export function mailtoLink(email?: string | null): string | undefined {
   return `mailto:${email.trim()}`;
 }
 
-export type SocialLink = { label: string; href: string; icon: string };
+export type SocialLink = { label: string; href: string; icon?: string };
 
 function isPlaceholderHref(href?: string | null): boolean {
   if (!href?.trim()) return true;

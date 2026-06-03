@@ -780,7 +780,7 @@ const ExperienceEditor = () => {
   const [list, setList] = useState<any[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<any>({});
-  const { toast, show } = useToast();
+  const { toast } = useToast();
 
   const load = () => fetchExperience().then(setList).catch(() => setList([]));
   useEffect(() => { load(); }, []);

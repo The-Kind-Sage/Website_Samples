@@ -8,7 +8,7 @@ export function useAutoSave<T>(
 ) {
   const { delay = 900, enabled = true } = options;
   const skipNext = useRef(true);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     if (!enabled || !data) return;

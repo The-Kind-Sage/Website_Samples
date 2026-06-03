@@ -14,7 +14,7 @@ type Props = {
 };
 
 const ContactSocialBar = ({ contactData, aboutData }: Props) => {
-  const links = getSocialLinksForDisplay(contactData?.socialLinks, aboutData, contactData?.email);
+  const links = getSocialLinksForDisplay(contactData?.socialLinks, aboutData ?? null, contactData?.email);
 
   if (!links.length) return null;
 
