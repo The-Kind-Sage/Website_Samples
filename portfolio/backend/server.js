@@ -38,11 +38,19 @@ mongoose.connect(MONGODB_URI, {
   maxPoolSize: 10,
 })
   .then(() => {
-    console.log(`✓ Connected to MongoDB at ${MONGODB_URI} (database: ${DB_NAME})`);
+    // Mask credentials before logging the URI
+    let maskedUri = MONGODB_URI;
+    try {
+      maskedUri = MONGODB_URI.replace(/(mongodb(?:\\+srv)?:\\/\\/)([^@]+)@/, '$1<redacted>@');
+    } catch (e) {
+      maskedUri = '<unavailable>';
+    }
+    console.log(`✓ Connected to MongoDB at ${maskedUri} (database: ${DB_NAME})`);
     seedData();
   })
   .catch(err => {
-    console.warn('⚠ Could not connect to MongoDB:', err.message);
+    console.warn('⚠ Could not connect to MongoDB:', err.name, err.message);
+    console.warn(err.stack || err);
     console.warn('ℹ API will run but data will not persist until MongoDB is available.');
   });
 
@@ -456,6 +464,22 @@ app.get('/api/health', (req, res) => {
     ok: true,
     database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
   });
+});
+
+// Debug endpoint (temporary): reports whether runtime sees MongoDB env vars (masked)
+app.get('/api/_debug_env', (req, res) => {
+  try {
+    const uriSet = !!process.env.MONGODB_URI;
+    const dbNameSet = !!process.env.MONGODB_DB_NAME;
+    res.json({
+      ok: true,
+      mongodbUriSet: uriSet,
+      mongodbDbNameSet: dbNameSet,
+      nodeEnv: process.env.NODE_ENV || null,
+    });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
 });
 
 // Singleton sections
