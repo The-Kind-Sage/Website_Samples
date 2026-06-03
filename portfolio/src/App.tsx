@@ -46,6 +46,7 @@ import { ActionButton, ActionLink } from './components/ui/ActionButton';
 import { isValidUrl, normalizeUrl, mailtoLink, resolveMediaUrl } from './utils/links';
 import ContactSocialBar from './components/ContactSocialBar';
 import AdminDashboard from './pages/Admin/Dashboard';
+import AdminLogin from './pages/Admin/Login';
 import MouseSpotlight from './components/interactive/MouseSpotlight';
 import ParallaxLayer from './components/interactive/ParallaxLayer';
 import TiltCard from './components/interactive/TiltCard';
@@ -608,7 +609,6 @@ const PortfolioContent = () => {
                 <InputLike label="Email" value={formState.email} onChange={(v) => setFormState({ ...formState, email: v })} type="email" />
                 <TextAreaLike label="Message" value={formState.message} onChange={(v) => setFormState({ ...formState, message: v })} />
                 <button type="submit" disabled={formStatus === 'sending'}
-                  onClick={(e) => { e.stopPropagation(); handleContactSubmit(e); }}
                   className={`w-full inline-flex items-center justify-center gap-2 font-semibold px-8 py-4 rounded-2xl sm:rounded-full text-sm bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg touch-manipulation transition-all disabled:opacity-50 disabled:cursor-not-allowed ${currentTheme.glow}`}>
                   <Mail size={18} className="shrink-0" />
                   <span>{formStatus === 'sending' ? 'SENDING…' : formStatus === 'sent' ? 'MESSAGE SENT ✓' : 'SEND MESSAGE'}</span>
@@ -649,6 +649,7 @@ export default function App() {
     <Router>
       <Routes>
         <Route path="/" element={<PortfolioContent />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/*" element={<AdminDashboard />} />
       </Routes>
     </Router>

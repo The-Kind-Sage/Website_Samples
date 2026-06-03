@@ -7,6 +7,7 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import multer from 'multer';
 import jwt from 'jsonwebtoken';
+import bcrypt from 'bcrypt';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '.env') });
@@ -30,6 +31,7 @@ app.use('/uploads', express.static(UPLOADS_DIR));
 const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/';
 const DB_NAME = process.env.MONGODB_DB_NAME || 'portfolio';
+const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 
 mongoose.connect(MONGODB_URI, {
   dbName: DB_NAME,
@@ -161,6 +163,7 @@ const Project = mongoose.model('Project', ProjectSchema);
 const Experience = mongoose.model('Experience', ExperienceSchema);
 const ContactSettings = mongoose.model('ContactSettings', ContactSettingsSchema);
 const Message = mongoose.model('Message', MessageSchema);
+const Admin = mongoose.model('Admin', AdminSchema);
 
 // --- HELPERS ---
 
@@ -169,6 +172,23 @@ const dbReady = (req, res, next) => {
     return res.status(503).json({ message: 'Database not connected' });
   }
   next();
+};
+
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (!token) {
+    return res.status(401).json({ message: 'Access denied' });
+  }
+
+  jwt.verify(token, JWT_SECRET, (err, user) => {
+    if (err) {
+      return res.status(403).json({ message: 'Invalid token' });
+    }
+    req.user = user;
+    next();
+  });
 };
 
 const getAll = (Model) => async (req, res) => {
@@ -490,40 +510,93 @@ app.get('/api/_debug_env', (req, res) => {
 
 // Singleton sections
 app.get('/api/home', getSingletonWithFallback(Home, () => SEED_HOME));
-app.post('/api/home', dbReady, upsertSingleton(Home));
-app.put('/api/home', dbReady, upsertSingleton(Home));
-app.put('/api/home/:id', dbReady, update(Home));
+app.post('/api/home', dbReady, authenticateToken, upsertSingleton(Home));
+app.put('/api/home', dbReady, authenticateToken, upsertSingleton(Home));
+app.put('/api/home/:id', dbReady, authenticateToken, update(Home));
 
 app.get('/api/about', getSingletonWithFallback(About, () => SEED_ABOUT));
-app.post('/api/about', dbReady, upsertSingleton(About));
-app.put('/api/about', dbReady, upsertSingleton(About));
-app.put('/api/about/:id', dbReady, update(About));
+app.post('/api/about', dbReady, authenticateToken, upsertSingleton(About));
+app.put('/api/about', dbReady, authenticateToken, upsertSingleton(About));
+app.put('/api/about/:id', dbReady, authenticateToken, update(About));
 
 app.get('/api/contact', getSingletonWithFallback(ContactSettings, () => SEED_CONTACT));
-app.post('/api/contact', dbReady, upsertSingleton(ContactSettings));
-app.put('/api/contact', dbReady, upsertSingleton(ContactSettings));
-app.put('/api/contact/:id', dbReady, update(ContactSettings));
+app.post('/api/contact', dbReady, authenticateToken, upsertSingleton(ContactSettings));
+app.put('/api/contact', dbReady, authenticateToken, upsertSingleton(ContactSettings));
+app.put('/api/contact/:id', dbReady, authenticateToken, update(ContactSettings));
 
 // Collection sections
 app.get('/api/skills', getAllWithFallback(Skill, () => SEED_SKILLS));
-app.post('/api/skills', dbReady, create(Skill));
-app.put('/api/skills/:id', dbReady, update(Skill));
-app.delete('/api/skills/:id', dbReady, remove(Skill));
+app.post('/api/skills', dbReady, authenticateToken, create(Skill));
+app.put('/api/skills/:id', dbReady, authenticateToken, update(Skill));
+app.delete('/api/skills/:id', dbReady, authenticateToken, remove(Skill));
 
 app.get('/api/projects', getAllWithFallback(Project, () => SEED_PROJECTS));
-app.post('/api/projects', dbReady, create(Project));
-app.put('/api/projects/:id', dbReady, update(Project));
-app.delete('/api/projects/:id', dbReady, remove(Project));
+app.post('/api/projects', dbReady, authenticateToken, create(Project));
+app.put('/api/projects/:id', dbReady, authenticateToken, update(Project));
+app.delete('/api/projects/:id', dbReady, authenticateToken, remove(Project));
 
 app.get('/api/experience', getAllWithFallback(Experience, () => SEED_EXPERIENCE));
-app.post('/api/experience', dbReady, create(Experience));
-app.put('/api/experience/:id', dbReady, update(Experience));
-app.delete('/api/experience/:id', dbReady, remove(Experience));
+app.post('/api/experience', dbReady, authenticateToken, create(Experience));
+app.put('/api/experience/:id', dbReady, authenticateToken, update(Experience));
+app.delete('/api/experience/:id', dbReady, authenticateToken, remove(Experience));
 
 // Contact form messages (inbox)
-app.get('/api/messages', dbReady, getAll(Message));
+app.get('/api/messages', dbReady, authenticateToken, getAll(Message));
 app.post('/api/messages', dbReady, create(Message));
-app.delete('/api/messages/:id', dbReady, remove(Message));
+app.delete('/api/messages/:id', dbReady, authenticateToken, remove(Message));
+
+// Admin authentication
+app.post('/api/admin/login', dbReady, async (req, res) => {
+  try {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+      return res.status(400).json({ message: 'Username and password required' });
+    }
+
+    const admin = await Admin.findOne({ username });
+    if (!admin) {
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
+
+    const validPassword = await bcrypt.compare(password, admin.password);
+    if (!validPassword) {
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
+
+    const token = jwt.sign(
+      { id: admin._id, username: admin.username },
+      JWT_SECRET,
+      { expiresIn: '24h' }
+    );
+
+    res.json({ token, username: admin.username });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+app.post('/api/admin/seed', dbReady, async (req, res) => {
+  try {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+      return res.status(400).json({ message: 'Username and password required' });
+    }
+
+    const existingAdmin = await Admin.findOne({ username });
+    if (existingAdmin) {
+      return res.status(400).json({ message: 'Admin already exists' });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const admin = await Admin.create({ username, password: hashedPassword });
+
+    res.status(201).json({ message: 'Admin created successfully', username: admin.username });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 
 // --- SEED (Rohit Chand — IT student portfolio) ---
 

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
-import { ArrowLeft, Check, Sun, Moon, Type as TypeIcon } from 'lucide-react';
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Check, Sun, Moon, Type as TypeIcon, LogOut } from 'lucide-react';
 import {
   API_URL,
   checkHealth,
@@ -228,8 +228,15 @@ const AppearanceEditor = () => {
 const Dashboard = () => {
   const [stats, setStats] = useState({ projects: 0, skills: 0, experience: 0, messages: 0 });
   const [dbOk, setDbOk] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
+    const token = localStorage.getItem('adminToken');
+    if (!token) {
+      navigate('/admin/login');
+      return;
+    }
+
     checkHealth().then((h) => setDbOk(h.database === 'connected')).catch(() => setDbOk(false));
     Promise.all([fetchProjects(), fetchSkills(), fetchExperience(), fetchMessages()])
       .then(([p, s, e, m]) => {
@@ -240,7 +247,13 @@ const Dashboard = () => {
         setStats({ projects: pa.length, skills: sa.length, experience: ea.length, messages: ma.length });
       })
       .catch(() => {});
-  }, []);
+  }, [navigate]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('adminToken');
+    localStorage.removeItem('adminUsername');
+    navigate('/admin/login');
+  };
 
   const statCards = [
     { label: 'Projects', value: stats.projects, icon: '🚀' },
@@ -251,9 +264,18 @@ const Dashboard = () => {
 
   return (
     <div className="p-10 space-y-10">
-      <div>
-        <h1 className="text-5xl font-black tracking-tighter text-white">ROHIT CMS</h1>
-        <p className="text-white/30 font-mono text-sm mt-2">Full CMS • Edits save automatically</p>
+      <div className="flex justify-between items-start">
+        <div>
+          <h1 className="text-5xl font-black tracking-tighter text-white">ROHIT CMS</h1>
+          <p className="text-white/30 font-mono text-sm mt-2">Full CMS • Edits save automatically</p>
+        </div>
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-2 px-4 py-2 bg-red-500/10 text-red-500 hover:bg-red-500/20 rounded-xl transition-all"
+        >
+          <LogOut size={18} />
+          <span className="text-sm font-medium">Logout</span>
+        </button>
       </div>
 
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-6">

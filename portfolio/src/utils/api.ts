@@ -6,6 +6,15 @@ export const API_ORIGIN = String(API_URL).startsWith('http') ? String(API_URL).r
 
 const api = axios.create({ baseURL: API_URL });
 
+// Add token to requests if available
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('adminToken');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 export const checkHealth = () => api.get('/health').then((r) => r.data);
 
 export const fetchHome = () => api.get('/home').then((r) => r.data);
@@ -75,3 +84,9 @@ export const fetchMessages = () => api.get('/messages').then((r) => r.data);
 export const deleteMessage = (id: string) => api.delete(`/messages/${id}`);
 export const sendMessage = (data: { name: string; email: string; message: string }) =>
   api.post('/messages', data);
+
+export const adminLogin = (username: string, password: string) =>
+  api.post('/admin/login', { username, password }).then((r) => r.data);
+
+export const seedAdmin = (username: string, password: string) =>
+  api.post('/admin/seed', { username, password }).then((r) => r.data);
