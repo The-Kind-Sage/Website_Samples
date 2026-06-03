@@ -601,18 +601,22 @@ const PortfolioContent = () => {
               </ActionLink>
               <ContactSocialBar contactData={contactData} aboutData={aboutData} />
             </div>
-            <TiltCard intensity={5} className="w-full max-w-xl mx-auto">
+            <div className={`w-full max-w-xl mx-auto relative`}>
               <form onSubmit={handleContactSubmit}
                 className={`w-full text-left space-y-4 glass p-5 sm:p-8 rounded-3xl sm:rounded-[32px] box-border border form-field ${tc.border}`}>
                 <InputLike label="Name" value={formState.name} onChange={(v) => setFormState({ ...formState, name: v })} />
                 <InputLike label="Email" value={formState.email} onChange={(v) => setFormState({ ...formState, email: v })} type="email" />
                 <TextAreaLike label="Message" value={formState.message} onChange={(v) => setFormState({ ...formState, message: v })} />
-                <ActionButton type="submit" variant="primary" disabled={formStatus === 'sending'} className="!w-full">
-                  {formStatus === 'sending' ? 'SENDING…' : formStatus === 'sent' ? 'MESSAGE SENT ✓' : 'SEND MESSAGE'}
-                </ActionButton>
-                {formStatus === 'error' && <p className="text-red-400 text-sm text-center">Could not send — is the API running?</p>}
+                <button type="submit" disabled={formStatus === 'sending'}
+                  onClick={(e) => { e.stopPropagation(); handleContactSubmit(e); }}
+                  className={`w-full inline-flex items-center justify-center gap-2 font-semibold px-8 py-4 rounded-2xl sm:rounded-full text-sm bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg touch-manipulation transition-all disabled:opacity-50 disabled:cursor-not-allowed ${currentTheme.glow}`}>
+                  <Mail size={18} className="shrink-0" />
+                  <span>{formStatus === 'sending' ? 'SENDING…' : formStatus === 'sent' ? 'MESSAGE SENT ✓' : 'SEND MESSAGE'}</span>
+                </button>
+                {formStatus === 'error' && <p className="text-red-400 text-sm text-center">Could not send — opening your email app instead…</p>}
+                {formStatus === 'sent' && <p className="text-emerald-400 text-sm text-center">Thanks! Your message has been sent.</p>}
               </form>
-            </TiltCard>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-4 sm:pt-12">
               {(Array.isArray(contactData?.stats) && contactData.stats.length ? contactData.stats : [{ label: 'RESPONSE', value: '< 24H', icon: 'Zap' }, { label: 'LOCATION', value: 'REMOTE', icon: 'Globe' }, { label: 'STATUS', value: 'OPEN', icon: 'Sparkles' }]).map((item: any, i: number) => {
                 const StatIcon = IconMap[item.icon] || Zap;
