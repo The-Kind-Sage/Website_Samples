@@ -483,11 +483,18 @@ app.get('/api/_debug_env', (req, res) => {
   try {
     const uriSet = !!process.env.MONGODB_URI;
     const dbNameSet = !!process.env.MONGODB_DB_NAME;
+    const blobTokenSet = !!process.env.BLOB_READ_WRITE_TOKEN;
+    const blobTokenPrefix = process.env.BLOB_READ_WRITE_TOKEN
+      ? process.env.BLOB_READ_WRITE_TOKEN.substring(0, 10) + '...'
+      : null;
     res.json({
       ok: true,
       mongodbUriSet: uriSet,
       mongodbDbNameSet: dbNameSet,
+      blobTokenSet,
+      blobTokenPrefix,
       nodeEnv: process.env.NODE_ENV || null,
+      isVercel: process.env.VERCEL === '1',
     });
   } catch (e) {
     res.status(500).json({ ok: false, error: e.message });
