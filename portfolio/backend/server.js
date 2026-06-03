@@ -10,11 +10,16 @@ import multer from 'multer';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '.env') });
 
-const UPLOADS_DIR = path.join(__dirname, 'uploads');
+const isServerless = process.env.VERCEL === '1' || !!process.env.FUNCTIONS_WORKER_RUNTIME;
+const UPLOADS_DIR = isServerless ? path.join('/tmp', 'uploads') : path.join(__dirname, 'uploads');
 const CV_DIR = path.join(UPLOADS_DIR, 'cv');
 const IMAGES_DIR = path.join(UPLOADS_DIR, 'images');
-fs.mkdirSync(CV_DIR, { recursive: true });
-fs.mkdirSync(IMAGES_DIR, { recursive: true });
+try {
+  fs.mkdirSync(CV_DIR, { recursive: true });
+  fs.mkdirSync(IMAGES_DIR, { recursive: true });
+} catch (err) {
+  console.warn('⚠ Could not create upload directories:', err.message);
+}
 
 const app = express();
 app.use(cors());
@@ -201,6 +206,28 @@ const getSingleton = (Model) => async (req, res) => {
       doc.image = normalizeImageField(doc.image);
       return res.json(doc);
     }
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const evaluateFallback = (fallbackDataOrFn) =>
+  (typeof fallbackDataOrFn === 'function' ? fallbackDataOrFn() : fallbackDataOrFn);
+
+const getSingletonWithFallback = (Model, fallbackDataOrFn) => async (req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.json(evaluateFallback(fallbackDataOrFn));
+  }
+  return getSingleton(Model)(req, res);
+};
+
+const getAllWithFallback = (Model, fallbackDataOrFn) => async (req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.json(evaluateFallback(fallbackDataOrFn));
+  }
+  try {
+    const data = await Model.find().sort({ createdAt: 1 });
     res.json(data);
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -432,33 +459,33 @@ app.get('/api/health', (req, res) => {
 });
 
 // Singleton sections
-app.get('/api/home', dbReady, getSingleton(Home));
+app.get('/api/home', getSingletonWithFallback(Home, () => SEED_HOME));
 app.post('/api/home', dbReady, upsertSingleton(Home));
 app.put('/api/home', dbReady, upsertSingleton(Home));
 app.put('/api/home/:id', dbReady, update(Home));
 
-app.get('/api/about', dbReady, getSingleton(About));
+app.get('/api/about', getSingletonWithFallback(About, () => SEED_ABOUT));
 app.post('/api/about', dbReady, upsertSingleton(About));
 app.put('/api/about', dbReady, upsertSingleton(About));
 app.put('/api/about/:id', dbReady, update(About));
 
-app.get('/api/contact', dbReady, getSingleton(ContactSettings));
+app.get('/api/contact', getSingletonWithFallback(ContactSettings, () => SEED_CONTACT));
 app.post('/api/contact', dbReady, upsertSingleton(ContactSettings));
 app.put('/api/contact', dbReady, upsertSingleton(ContactSettings));
 app.put('/api/contact/:id', dbReady, update(ContactSettings));
 
 // Collection sections
-app.get('/api/skills', dbReady, getAll(Skill));
+app.get('/api/skills', getAllWithFallback(Skill, () => SEED_SKILLS));
 app.post('/api/skills', dbReady, create(Skill));
 app.put('/api/skills/:id', dbReady, update(Skill));
 app.delete('/api/skills/:id', dbReady, remove(Skill));
 
-app.get('/api/projects', dbReady, getAll(Project));
+app.get('/api/projects', getAllWithFallback(Project, () => SEED_PROJECTS));
 app.post('/api/projects', dbReady, create(Project));
 app.put('/api/projects/:id', dbReady, update(Project));
 app.delete('/api/projects/:id', dbReady, remove(Project));
 
-app.get('/api/experience', dbReady, getAll(Experience));
+app.get('/api/experience', getAllWithFallback(Experience, () => SEED_EXPERIENCE));
 app.post('/api/experience', dbReady, create(Experience));
 app.put('/api/experience/:id', dbReady, update(Experience));
 app.delete('/api/experience/:id', dbReady, remove(Experience));
@@ -529,6 +556,12 @@ const SEED_CONTACT = {
     { label: 'STATUS', value: 'AVAILABLE', icon: 'Sparkles' },
   ],
 };
+
+const SEED_SKILLS = [
+  { category: 'FRONTEND', icon: '◈', skills: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'HTML/CSS'], gradient: 'from-violet-600 to-indigo-600' },
+  { category: 'BACKEND', icon: '◆', skills: ['Node.js', 'Express', 'MongoDB', 'REST APIs', 'JWT'], gradient: 'from-cyan-600 to-teal-600' },
+  { category: 'TOOLS', icon: '◊', skills: ['Git', 'GitHub', 'VS Code', 'Postman', 'Figma'], gradient: 'from-amber-600 to-orange-600' },
+];
 
 const SEED_PROJECTS = [
   { title: 'Student Portal', desc: 'Full-stack academic dashboard with auth, grades, and announcements', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop', tags: ['REACT', 'NODE.JS'], size: 'lg:col-span-8', gradient: 'from-violet-600 to-indigo-600' },
@@ -602,11 +635,7 @@ async function seedData() {
     }
 
     if ((await Skill.countDocuments()) === 0) {
-      await Skill.insertMany([
-        { category: 'FRONTEND', icon: '◈', skills: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'HTML/CSS'], gradient: 'from-violet-600 to-indigo-600' },
-        { category: 'BACKEND', icon: '◆', skills: ['Node.js', 'Express', 'MongoDB', 'REST APIs', 'JWT'], gradient: 'from-cyan-600 to-teal-600' },
-        { category: 'TOOLS', icon: '◊', skills: ['Git', 'GitHub', 'VS Code', 'Postman', 'Figma'], gradient: 'from-amber-600 to-orange-600' },
-      ]);
+      await Skill.insertMany(SEED_SKILLS);
     }
 
     if ((await Project.countDocuments()) === 0) {
