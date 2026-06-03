@@ -105,10 +105,10 @@ export function getSocialLinksForDisplay(
   const platforms: SocialPlatform[] = ['github', 'linkedin', 'twitter', 'website', 'email'];
 
   const fallbacks: Record<SocialPlatform, string> = {
-    github: 'https://github.com',
-    linkedin: 'https://linkedin.com',
-    twitter: 'https://twitter.com',
-    website: 'https://github.com',
+    github: 'https://github.com/The-Kind-Sage',
+    linkedin: 'https://www.linkedin.com/in/royal-rohit-chand/',
+    twitter: 'https://x.com/RoyalRohitChand',
+    website: 'https://rohitchand.com.np',
     email: mailtoLink(contactEmail || about?.email || 'hello@rohitchand.dev') || 'mailto:hello@rohitchand.dev',
   };
 
