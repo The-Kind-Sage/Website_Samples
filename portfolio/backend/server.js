@@ -594,28 +594,6 @@ app.post('/api/admin/login', dbReady, async (req, res) => {
   }
 });
 
-app.post('/api/admin/seed', dbReady, async (req, res) => {
-  try {
-    const { username, password } = req.body;
-
-    if (!username || !password) {
-      return res.status(400).json({ message: 'Username and password required' });
-    }
-
-    const existingAdmin = await Admin.findOne({ username });
-    if (existingAdmin) {
-      return res.status(400).json({ message: 'Admin already exists' });
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const admin = await Admin.create({ username, password: hashedPassword });
-
-    res.status(201).json({ message: 'Admin created successfully', username: admin.username });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-});
-
 // --- SEED (Rohit Chand — IT student portfolio) ---
 
 const SEED_HOME = {
@@ -769,6 +747,14 @@ async function seedData() {
 
     if ((await ContactSettings.countDocuments()) === 0) {
       await ContactSettings.create(SEED_CONTACT);
+    }
+
+    if ((await Admin.countDocuments()) === 0) {
+      const defaultUsername = process.env.ADMIN_EMAIL || process.env.ADMIN_USERNAME || 'admin';
+      const defaultPassword = process.env.ADMIN_PASSWORD || 'Rohit@2025';
+      const hashedPassword = await bcrypt.hash(defaultPassword, 10);
+      await Admin.create({ username: defaultUsername, password: hashedPassword });
+      console.log(`✓ Default admin created (username: ${defaultUsername})`);
     }
 
     await migrateLegacyAstroContent();

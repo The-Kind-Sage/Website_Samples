@@ -87,6 +87,3 @@ export const sendMessage = (data: { name: string; email: string; message: string
 
 export const adminLogin = (username: string, password: string) =>
   api.post('/admin/login', { username, password }).then((r) => r.data);
-
-export const seedAdmin = (username: string, password: string) =>
-  api.post('/admin/seed', { username, password }).then((r) => r.data);

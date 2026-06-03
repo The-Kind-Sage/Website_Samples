@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { adminLogin, seedAdmin } from '../../utils/api';
+import { adminLogin } from '../../utils/api';
 
 const Login = () => {
-  const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -16,18 +15,12 @@ const Login = () => {
     setLoading(true);
 
     try {
-      if (isLogin) {
-        const response = await adminLogin(username, password);
-        localStorage.setItem('adminToken', response.token);
-        localStorage.setItem('adminUsername', response.username);
-        navigate('/admin');
-      } else {
-        await seedAdmin(username, password);
-        setError('Admin created! Please login.');
-        setIsLogin(true);
-      }
+      const response = await adminLogin(username, password);
+      localStorage.setItem('adminToken', response.token);
+      localStorage.setItem('adminUsername', response.username);
+      navigate('/admin');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'An error occurred');
+      setError(err.response?.data?.message || 'Invalid credentials');
     } finally {
       setLoading(false);
     }
@@ -39,10 +32,10 @@ const Login = () => {
         <div className="bg-[#0A0A14] border border-white/10 rounded-2xl p-8 space-y-6">
           <div className="text-center space-y-2">
             <h1 className="text-3xl font-black text-white uppercase tracking-tighter">
-              {isLogin ? 'Admin Login' : 'Create Admin'}
+              Admin Login
             </h1>
             <p className="text-white/40 text-sm font-mono">
-              {isLogin ? 'Enter your credentials to access the dashboard' : 'Create your admin account'}
+              Enter your credentials to access the dashboard
             </p>
           </div>
 
@@ -76,7 +69,7 @@ const Login = () => {
             </div>
 
             {error && (
-              <div className={`p-3 rounded-xl text-sm ${error.includes('created') ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'}`}>
+              <div className="p-3 rounded-xl text-sm bg-red-500/10 text-red-400">
                 {error}
               </div>
             )}
@@ -86,22 +79,9 @@ const Login = () => {
               disabled={loading}
               className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Processing...' : isLogin ? 'Login' : 'Create Admin'}
+              {loading ? 'Processing...' : 'Login'}
             </button>
           </form>
-
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setError('');
-              }}
-              className="text-indigo-400 hover:text-indigo-300 text-sm font-medium transition-colors"
-            >
-              {isLogin ? "Don't have an admin account? Create one" : 'Already have an account? Login'}
-            </button>
-          </div>
         </div>
       </div>
     </div>
