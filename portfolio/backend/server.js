@@ -431,6 +431,26 @@ const uploadHomeImage = multer({
   },
 });
 
+const projectImageStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => cb(null, IMAGES_DIR),
+  filename: (_req, file, cb) => {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+    const ext = path.extname(file.originalname) || '.jpg';
+    cb(null, `project-${uniqueSuffix}${ext.toLowerCase()}`);
+  },
+});
+
+const uploadProjectImage = multer({
+  storage: projectImageStorage,
+  limits: { fileSize: 8 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const ok =
+      /\.(jpg|jpeg|png|gif|webp|avif)$/i.test(file.originalname) ||
+      /^image\//.test(file.mimetype);
+    cb(ok ? null : new Error('Only image files allowed (jpg, png, webp, gif)'), ok);
+  },
+});
+
 app.post('/api/upload/about-image', dbReady, (req, res) => {
   uploadAboutImage.single('image')(req, res, async (err) => {
     if (err) {
@@ -473,6 +493,23 @@ app.post('/api/upload/home-image', dbReady, (req, res) => {
         home = await Home.create({ homeImage: imageUrl });
       }
       res.json({ imageUrl, home });
+    } catch (e) {
+      res.status(500).json({ message: e.message });
+    }
+  });
+});
+
+app.post('/api/upload/project-image', dbReady, (req, res) => {
+  uploadProjectImage.single('image')(req, res, async (err) => {
+    if (err) {
+      return res.status(400).json({ message: err.message || 'Upload failed' });
+    }
+    if (!req.file) {
+      return res.status(400).json({ message: 'No file uploaded' });
+    }
+    try {
+      const imageUrl = `/uploads/images/${req.file.filename}`;
+      res.json({ imageUrl });
     } catch (e) {
       res.status(500).json({ message: e.message });
     }

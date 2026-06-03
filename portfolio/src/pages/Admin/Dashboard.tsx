@@ -27,6 +27,7 @@ import { HOME_DEFAULTS, ABOUT_DEFAULTS, CONTACT_DEFAULTS } from '../../constants
 import CvUpload from '../../components/admin/CvUpload';
 import HomeImageUpload from '../../components/admin/HomeImageUpload';
 import AboutImageUpload from '../../components/admin/AboutImageUpload';
+import ProjectImageUpload from '../../components/admin/ProjectImageUpload';
 import { API_ORIGIN } from '../../utils/api';
 import { THEMES, FONTS } from '../../constants/portfolio';
 import { useAppearance, type ThemeKey } from '../../hooks/useAppearance';
@@ -753,7 +754,17 @@ const ProjectsEditor = () => {
             </div>
             <Input label="Title" value={form.title} onChange={(e: any) => setForm({ ...form, title: e.target.value })} />
             <TextArea label="Description" value={form.desc} onChange={(e: any) => setForm({ ...form, desc: e.target.value })} />
-            <Input label="Image URL" value={form.image} onChange={(e: any) => setForm({ ...form, image: e.target.value })} />
+            <div className="space-y-2 border border-white/5 bg-white/5 p-4 rounded-2xl">
+              <label className="text-[10px] font-mono uppercase tracking-widest text-white/40 block">Project Cover Image</label>
+              <ProjectImageUpload
+                currentUrl={form.image ? (form.image.startsWith('http') ? form.image : `${API_ORIGIN}${form.image}`) : undefined}
+                onUploaded={(imageUrl) => setForm({ ...form, image: imageUrl })}
+                showToast={show}
+              />
+              <div className="mt-2 pt-2 border-t border-white/5">
+                <Input label="Or enter Image URL manually" value={form.image} onChange={(e: any) => setForm({ ...form, image: e.target.value })} placeholder="https://... or /uploads/images/..." />
+              </div>
+            </div>
             <div className="grid grid-cols-2 gap-4">
               <Input label="GitHub" value={form.github} onChange={(e: any) => setForm({ ...form, github: e.target.value })} />
               <Input label="Live Demo URL" value={form.demo} onChange={(e: any) => setForm({ ...form, demo: e.target.value })} />

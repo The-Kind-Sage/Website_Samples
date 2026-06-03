@@ -87,3 +87,12 @@ export const sendMessage = (data: { name: string; email: string; message: string
 
 export const adminLogin = (username: string, password: string) =>
   api.post('/admin/login', { username, password }).then((r) => r.data);
+
+export const uploadProjectImage = async (file: File) => {
+  const form = new FormData();
+  form.append('image', file);
+  const res = await api.post('/upload/project-image', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return { imageUrl: res.data.imageUrl as string };
+};
