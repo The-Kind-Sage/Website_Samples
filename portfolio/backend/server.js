@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -33,29 +33,43 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/';
 const DB_NAME = process.env.MONGODB_DB_NAME || 'portfolio';
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 
-mongoose.connect(MONGODB_URI, {
-  dbName: DB_NAME,
-  serverSelectionTimeoutMS: 15000,
-  socketTimeoutMS: 45000,
-  connectTimeoutMS: 15000,
-  maxPoolSize: 10,
-})
-  .then(() => {
-    // Mask credentials before logging the URI
-    let maskedUri = MONGODB_URI;
-    try {
-      maskedUri = MONGODB_URI.replace(/(mongodb(?:\+srv)?:\/\/)([^@]+)@/, '$1<redacted>@');
-    } catch (e) {
-      maskedUri = '<unavailable>';
-    }
-    console.log(`✓ Connected to MongoDB at ${maskedUri} (database: ${DB_NAME})`);
-    seedData();
-  })
-  .catch(err => {
-    console.warn('⚠ Could not connect to MongoDB:', err.name, err.message);
-    console.warn(err.stack || err);
-    console.warn('ℹ API will run but data will not persist until MongoDB is available.');
-  });
+let connectionPromise = null;
+
+const ensureConnection = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+  
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(MONGODB_URI, {
+      dbName: DB_NAME,
+      serverSelectionTimeoutMS: 15000,
+      socketTimeoutMS: 45000,
+      connectTimeoutMS: 15000,
+      maxPoolSize: 10,
+    })
+      .then(() => {
+        let maskedUri = MONGODB_URI;
+        try {
+          maskedUri = MONGODB_URI.replace(/(mongodb(?:\+srv)?:\/\/)([^@]+)@/, '$1<redacted>@');
+        } catch (e) {
+          maskedUri = '<unavailable>';
+        }
+        console.log(`✓ Connected to MongoDB at ${maskedUri} (database: ${DB_NAME})`);
+        seedData();
+      })
+      .catch(err => {
+        connectionPromise = null; // Reset to allow retry on next request
+        console.warn('⚠ Could not connect to MongoDB:', err.name, err.message);
+        throw err;
+      });
+  }
+  
+  await connectionPromise;
+};
+
+// Try to auto-connect at startup, but ignore errors (we will retry inside requests)
+ensureConnection().catch(() => {});
 
 // --- SCHEMAS (aligned with admin + public site) ---
 
@@ -167,11 +181,13 @@ const Admin = mongoose.model('Admin', AdminSchema);
 
 // --- HELPERS ---
 
-const dbReady = (req, res, next) => {
-  if (mongoose.connection.readyState !== 1) {
-    return res.status(503).json({ message: 'Database not connected' });
+const dbReady = async (req, res, next) => {
+  try {
+    await ensureConnection();
+    next();
+  } catch (err) {
+    return res.status(503).json({ message: 'Database not connected', error: err.message });
   }
-  next();
 };
 
 const authenticateToken = (req, res, next) => {
@@ -250,21 +266,23 @@ const evaluateFallback = (fallbackDataOrFn) =>
   (typeof fallbackDataOrFn === 'function' ? fallbackDataOrFn() : fallbackDataOrFn);
 
 const getSingletonWithFallback = (Model, fallbackDataOrFn) => async (req, res) => {
-  if (mongoose.connection.readyState !== 1) {
+  try {
+    await ensureConnection();
+    return getSingleton(Model)(req, res);
+  } catch (err) {
+    console.warn(`Database not available, using fallback for ${Model.modelName}:`, err.message);
     return res.json(evaluateFallback(fallbackDataOrFn));
   }
-  return getSingleton(Model)(req, res);
 };
 
 const getAllWithFallback = (Model, fallbackDataOrFn) => async (req, res) => {
-  if (mongoose.connection.readyState !== 1) {
-    return res.json(evaluateFallback(fallbackDataOrFn));
-  }
   try {
+    await ensureConnection();
     const data = await Model.find().sort({ createdAt: 1 });
     res.json(data);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    console.warn(`Database not available, using fallback for ${Model.modelName}:`, err.message);
+    return res.json(evaluateFallback(fallbackDataOrFn));
   }
 };
 
@@ -628,7 +646,7 @@ const SEED_ABOUT = {
   headline: 'IT STUDENT',
   headlineAccent: '& DEVELOPER',
   bio: 'I am Rohit Chand, an IT student passionate about full-stack development, data structures, and building products end to end. I enjoy turning ideas into polished interfaces backed by solid APIs and databases.',
-  image: '/uploads/images/coding.jpg',
+  image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&h=800&fit=crop',
   imageCaption: 'Rohit Chand',
   imageSubcaption: 'IT Student & Software Developer',
   traits: [
@@ -756,7 +774,11 @@ async function seedData() {
     await migrateLegacyAstroContent();
 
     const aboutDoc = await About.findOne();
-    if (aboutDoc?.image && (/\s/.test(aboutDoc.image) || aboutDoc.image.startsWith('images/'))) {
+    if (aboutDoc?.image === '/uploads/images/coding.jpg') {
+      aboutDoc.image = 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&h=800&fit=crop';
+      await aboutDoc.save();
+      console.log('✓ Updated about image to Unsplash URL for production');
+    } else if (aboutDoc?.image && (/\s/.test(aboutDoc.image) || aboutDoc.image.startsWith('images/'))) {
       aboutDoc.image = normalizeImageField(aboutDoc.image);
       await aboutDoc.save();
       console.log('✓ Fixed about image path:', aboutDoc.image);
