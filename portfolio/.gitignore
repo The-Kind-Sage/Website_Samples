@@ -6,3 +6,6 @@ backend/uploads/images/*
 !backend/uploads/cv/.gitkeep
 !backend/uploads/images/.gitkeep
 !backend/uploads/.gitkeep
+
+.vercel
+.env*
