@@ -6,6 +6,7 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import multer from 'multer';
+import { put } from '@vercel/blob';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 
@@ -372,174 +373,104 @@ function normalizeBody(body, modelName) {
   return data;
 }
 
-// --- ROUTES ---
-
-const cvStorage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, CV_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname) || '.pdf';
-    cb(null, `resume${ext.toLowerCase()}`);
-  },
-});
-
-const uploadCv = multer({
-  storage: cvStorage,
+// --- ROUTES ---// Memory storage config (keeps uploads in RAM so they can be processed and forwarded)
+const uploadMemory = multer({
+  storage: multer.memoryStorage(),
   limits: { fileSize: 8 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    const ok =
-      /\.(pdf|doc|docx)$/i.test(file.originalname) ||
-      ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(file.mimetype);
-    cb(ok ? null : new Error('Only PDF or Word documents allowed'), ok);
-  },
 });
 
-const aboutImageStorage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, IMAGES_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname) || '.jpg';
-    cb(null, `about${ext.toLowerCase()}`);
-  },
+// Helper function to handle file upload either locally or to Vercel Blob
+async function handleFileUpload(file, folderName) {
+  // 1. If running on Vercel and Vercel Blob Token is set, upload to Vercel Blob
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const filename = `${folderName}/${Date.now()}-${file.originalname}`;
+    const blob = await put(filename, file.buffer, {
+      access: 'public',
+    });
+    return blob.url; // Returns permanent Vercel Blob HTTPS URL
+  }
+
+  // 2. Fallback: Save to local filesystem (/tmp/uploads on Vercel, or local uploads/ on localhost)
+  const isServerless = process.env.VERCEL === '1' || !!process.env.FUNCTIONS_WORKER_RUNTIME;
+  const targetDir = isServerless ? path.join('/tmp', 'uploads', folderName) : path.join(__dirname, 'uploads', folderName);
+  
+  await fs.promises.mkdir(targetDir, { recursive: true });
+  const ext = path.extname(file.originalname) || '.jpg';
+  const uniqueName = `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext.toLowerCase()}`;
+  const targetPath = path.join(targetDir, uniqueName);
+  
+  await fs.promises.writeFile(targetPath, file.buffer);
+  return `/uploads/${folderName}/${uniqueName}`;
+}
+
+app.post('/api/upload/about-image', dbReady, uploadMemory.single('image'), async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: 'No file uploaded' });
+  }
+  try {
+    const imageUrl = await handleFileUpload(req.file, 'images');
+    let about = await About.findOne();
+    if (about) {
+      about.image = imageUrl;
+      await about.save();
+    } else {
+      about = await About.create({ image: imageUrl });
+    }
+    res.json({ imageUrl, about });
+  } catch (e) {
+    res.status(500).json({ message: e.message });
+  }
 });
 
-const uploadAboutImage = multer({
-  storage: aboutImageStorage,
-  limits: { fileSize: 8 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    const ok =
-      /\.(jpg|jpeg|png|gif|webp|avif)$/i.test(file.originalname) ||
-      /^image\//.test(file.mimetype);
-    cb(ok ? null : new Error('Only image files allowed (jpg, png, webp, gif)'), ok);
-  },
+app.post('/api/upload/home-image', dbReady, uploadMemory.single('image'), async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: 'No file uploaded' });
+  }
+  try {
+    const imageUrl = await handleFileUpload(req.file, 'images');
+    let home = await Home.findOne();
+    if (home) {
+      home.homeImage = imageUrl;
+      await home.save();
+    } else {
+      home = await Home.create({ homeImage: imageUrl });
+    }
+    res.json({ imageUrl, home });
+  } catch (e) {
+    res.status(500).json({ message: e.message });
+  }
 });
 
-const homeImageStorage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, IMAGES_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname) || '.jpg';
-    cb(null, `home${ext.toLowerCase()}`);
-  },
+app.post('/api/upload/project-image', dbReady, uploadMemory.single('image'), async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: 'No file uploaded' });
+  }
+  try {
+    const imageUrl = await handleFileUpload(req.file, 'images');
+    res.json({ imageUrl });
+  } catch (e) {
+    res.status(500).json({ message: e.message });
+  }
 });
 
-const uploadHomeImage = multer({
-  storage: homeImageStorage,
-  limits: { fileSize: 8 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    const ok =
-      /\.(jpg|jpeg|png|gif|webp|avif)$/i.test(file.originalname) ||
-      /^image\//.test(file.mimetype);
-    cb(ok ? null : new Error('Only image files allowed (jpg, png, webp, gif)'), ok);
-  },
+app.post('/api/upload/cv', dbReady, uploadMemory.single('cv'), async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: 'No file uploaded' });
+  }
+  try {
+    const cvUrl = await handleFileUpload(req.file, 'cv');
+    let home = await Home.findOne();
+    if (home) {
+      home.cvUrl = cvUrl;
+      await home.save();
+    } else {
+      home = await Home.create({ cvUrl });
+    }
+    res.json({ cvUrl, home });
+  } catch (e) {
+    res.status(500).json({ message: e.message });
+  }
 });
-
-const projectImageStorage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, IMAGES_DIR),
-  filename: (_req, file, cb) => {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    const ext = path.extname(file.originalname) || '.jpg';
-    cb(null, `project-${uniqueSuffix}${ext.toLowerCase()}`);
-  },
-});
-
-const uploadProjectImage = multer({
-  storage: projectImageStorage,
-  limits: { fileSize: 8 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    const ok =
-      /\.(jpg|jpeg|png|gif|webp|avif)$/i.test(file.originalname) ||
-      /^image\//.test(file.mimetype);
-    cb(ok ? null : new Error('Only image files allowed (jpg, png, webp, gif)'), ok);
-  },
-});
-
-app.post('/api/upload/about-image', dbReady, (req, res) => {
-  uploadAboutImage.single('image')(req, res, async (err) => {
-    if (err) {
-      return res.status(400).json({ message: err.message || 'Upload failed' });
-    }
-    if (!req.file) {
-      return res.status(400).json({ message: 'No file uploaded' });
-    }
-    try {
-      const imageUrl = `/uploads/images/${req.file.filename}`;
-      let about = await About.findOne();
-      if (about) {
-        about.image = imageUrl;
-        await about.save();
-      } else {
-        about = await About.create({ image: imageUrl });
-      }
-      res.json({ imageUrl, about });
-    } catch (e) {
-      res.status(500).json({ message: e.message });
-    }
-  });
-});
-
-app.post('/api/upload/home-image', dbReady, (req, res) => {
-  uploadHomeImage.single('image')(req, res, async (err) => {
-    if (err) {
-      return res.status(400).json({ message: err.message || 'Upload failed' });
-    }
-    if (!req.file) {
-      return res.status(400).json({ message: 'No file uploaded' });
-    }
-    try {
-      const imageUrl = `/uploads/images/${req.file.filename}`;
-      let home = await Home.findOne();
-      if (home) {
-        home.homeImage = imageUrl;
-        await home.save();
-      } else {
-        home = await Home.create({ homeImage: imageUrl });
-      }
-      res.json({ imageUrl, home });
-    } catch (e) {
-      res.status(500).json({ message: e.message });
-    }
-  });
-});
-
-app.post('/api/upload/project-image', dbReady, (req, res) => {
-  uploadProjectImage.single('image')(req, res, async (err) => {
-    if (err) {
-      return res.status(400).json({ message: err.message || 'Upload failed' });
-    }
-    if (!req.file) {
-      return res.status(400).json({ message: 'No file uploaded' });
-    }
-    try {
-      const imageUrl = `/uploads/images/${req.file.filename}`;
-      res.json({ imageUrl });
-    } catch (e) {
-      res.status(500).json({ message: e.message });
-    }
-  });
-});
-
-app.post('/api/upload/cv', dbReady, (req, res) => {
-  uploadCv.single('cv')(req, res, async (err) => {
-    if (err) {
-      return res.status(400).json({ message: err.message || 'Upload failed' });
-    }
-    if (!req.file) {
-      return res.status(400).json({ message: 'No file uploaded' });
-    }
-    try {
-      const cvUrl = `/uploads/cv/${req.file.filename}`;
-      let home = await Home.findOne();
-      if (home) {
-        home.cvUrl = cvUrl;
-        await home.save();
-      } else {
-        home = await Home.create({ cvUrl });
-      }
-      res.json({ cvUrl, home });
-    } catch (e) {
-      res.status(500).json({ message: e.message });
-    }
-  });
-});
-
 app.get('/api/health', (req, res) => {
   res.json({
     ok: true,
