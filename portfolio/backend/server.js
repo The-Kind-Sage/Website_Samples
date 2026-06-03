@@ -41,7 +41,7 @@ mongoose.connect(MONGODB_URI, {
     // Mask credentials before logging the URI
     let maskedUri = MONGODB_URI;
     try {
-      maskedUri = MONGODB_URI.replace(/(mongodb(?:\\+srv)?:\\/\\/)([^@]+)@/, '$1<redacted>@');
+      maskedUri = MONGODB_URI.replace(/(mongodb(?:\+srv)?:\/\/)([^@]+)@/, '$1<redacted>@');
     } catch (e) {
       maskedUri = '<unavailable>';
     }
