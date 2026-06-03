@@ -233,7 +233,11 @@ const Dashboard = () => {
     checkHealth().then((h) => setDbOk(h.database === 'connected')).catch(() => setDbOk(false));
     Promise.all([fetchProjects(), fetchSkills(), fetchExperience(), fetchMessages()])
       .then(([p, s, e, m]) => {
-        setStats({ projects: p.length, skills: s.length, experience: e.length, messages: m.length });
+        const pa = Array.isArray(p) ? p : [];
+        const sa = Array.isArray(s) ? s : [];
+        const ea = Array.isArray(e) ? e : [];
+        const ma = Array.isArray(m) ? m : [];
+        setStats({ projects: pa.length, skills: sa.length, experience: ea.length, messages: ma.length });
       })
       .catch(() => {});
   }, []);
@@ -599,7 +603,9 @@ const ContactEditor = () => {
 const SkillsEditor = () => {
   const [categories, setCategories] = useState<any[]>([]);
 
-  const load = () => fetchSkills().then(setCategories).catch(() => setCategories([]));
+  const load = () => fetchSkills()
+    .then((res) => setCategories(Array.isArray(res) ? res : []))
+    .catch(() => setCategories([]));
   useEffect(() => { load(); }, []);
 
   return (
@@ -685,7 +691,9 @@ const ProjectsEditor = () => {
   const [form, setForm] = useState<any>({});
   const { toast, show } = useToast();
 
-  const load = () => fetchProjects().then(setProjects).catch(() => setProjects([]));
+  const load = () => fetchProjects()
+    .then((res) => setProjects(Array.isArray(res) ? res : []))
+    .catch(() => setProjects([]));
   useEffect(() => { load(); }, []);
 
   const persist = useCallback(async (f: any) => {
@@ -782,7 +790,9 @@ const ExperienceEditor = () => {
   const [form, setForm] = useState<any>({});
   const { toast } = useToast();
 
-  const load = () => fetchExperience().then(setList).catch(() => setList([]));
+  const load = () => fetchExperience()
+    .then((res) => setList(Array.isArray(res) ? res : []))
+    .catch(() => setList([]));
   useEffect(() => { load(); }, []);
 
   useAutoSave(editingId ? form : null, async (f) => {
@@ -851,7 +861,9 @@ const MessagesManager = () => {
   const [selected, setSelected] = useState<any>(null);
   const { toast, show } = useToast();
 
-  const load = () => fetchMessages().then(setMsgs).catch(() => setMsgs([]));
+  const load = () => fetchMessages()
+    .then((res) => setMsgs(Array.isArray(res) ? res : []))
+    .catch(() => setMsgs([]));
   useEffect(() => { load(); }, []);
 
   return (

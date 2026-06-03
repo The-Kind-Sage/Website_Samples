@@ -222,19 +222,42 @@ const PortfolioContent = () => {
   };
 
   useEffect(() => {
+    const lastIdx = sections.length - 1;
     const observer = new IntersectionObserver(
       (entries) => {
+        // Among all intersecting entries, pick the one closest to the top of viewport
+        let best = -1;
+        let bestTop = Infinity;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = sections.findIndex((s) => s.id === entry.target.id);
-            if (index !== -1) setActiveSection(index);
+            const idx = sections.findIndex((s) => s.id === entry.target.id);
+            if (idx !== -1) {
+              const rect = entry.target.getBoundingClientRect();
+              const dist = Math.abs(rect.top);
+              if (dist < bestTop) {
+                bestTop = dist;
+                best = idx;
+              }
+            }
           }
         });
+        if (best !== -1) setActiveSection(best);
       },
-      { threshold: 0.25, rootMargin: '-15% 0px -35% 0px' }
+      { threshold: 0.08, rootMargin: '-10% 0px -30% 0px' }
     );
     sections.forEach((s) => { const el = document.getElementById(s.id); if (el) observer.observe(el); });
-    return () => observer.disconnect();
+
+    // Scroll-based fallback: when near the bottom of the page, activate the last section
+    const onScroll = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 200) {
+        setActiveSection(lastIdx);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => { observer.disconnect(); window.removeEventListener('scroll', onScroll); };
   }, [sections]);
 
   useEffect(() => {
@@ -245,16 +268,16 @@ const PortfolioContent = () => {
         ]);
         if (home) setHomeData(home);
         if (about) setAboutData(about);
-        if (skills?.length) setSkillsData(skills);
-        if (projects?.length) setProjectData(projects);
-        if (experience?.length) setExperienceData(experience);
+        if (Array.isArray(skills) && skills.length) setSkillsData(skills);
+        if (Array.isArray(projects) && projects.length) setProjectData(projects);
+        if (Array.isArray(experience) && experience.length) setExperienceData(experience);
         if (contact) setContactData(contact);
       } catch { console.log('Using static fallback content'); }
     };
     load();
   }, []);
 
-  const stats = homeData?.stats?.length ? homeData.stats : HOME_DEFAULTS.stats;
+  const stats = Array.isArray(homeData?.stats) && homeData.stats.length ? homeData.stats : HOME_DEFAULTS.stats;
 
   const renderAboutHeadline = () => {
     const headline = aboutData?.headline || ABOUT_DEFAULTS.headline;
@@ -282,9 +305,20 @@ const PortfolioContent = () => {
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) return;
     setFormStatus('sending');
-    try { await sendMessage(formState); setFormState({ name: '', email: '', message: '' }); setFormStatus('sent'); }
-    catch { setFormStatus('error'); }
+    try {
+      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000));
+      await Promise.race([sendMessage(formState), timeout]);
+      setFormState({ name: '', email: '', message: '' });
+      setFormStatus('sent');
+      setTimeout(() => setFormStatus('idle'), 4000);
+    } catch {
+      // Fallback: open mailto link so the user can still send their message
+      window.location.href = `mailto:${contactEmail}?subject=Portfolio%20Message%20from%20${encodeURIComponent(formState.name)}&body=${encodeURIComponent(formState.message)}`;
+      setFormStatus('error');
+      setTimeout(() => setFormStatus('idle'), 6000);
+    }
   };
 
   return (
@@ -431,7 +465,7 @@ const PortfolioContent = () => {
                 {aboutData?.bio || ABOUT_DEFAULTS.bio}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                {(aboutData?.traits?.length ? aboutData.traits : DEFAULT_TRAITS).map((item: any, i: number) => {
+                {(Array.isArray(aboutData?.traits) && aboutData.traits.length ? aboutData.traits : DEFAULT_TRAITS).map((item: any, i: number) => {
                   const TraitIcon = (IconMap[item.icon] || Code2) as LucideIcon;
                   return (
                     <motion.div key={item.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
@@ -460,7 +494,7 @@ const PortfolioContent = () => {
               </h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {(skillsData.length ? skillsData : DEFAULT_SKILLS).map((cat: any, i: number) => (
+              {(Array.isArray(skillsData) && skillsData.length ? skillsData : DEFAULT_SKILLS).map((cat: any, i: number) => (
                 <motion.div key={cat._id || cat.category} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ delay: i * 0.12, duration: 0.6 }}>
                   <SkillCategoryCard category={cat.category} icon={cat.icon} skills={cat.skills || []}
@@ -493,7 +527,7 @@ const PortfolioContent = () => {
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
-              {(projectData.length > 0 ? projectData : DEFAULT_PROJECTS).map((project: any, i: number) => (
+              {(Array.isArray(projectData) && projectData.length > 0 ? projectData : DEFAULT_PROJECTS).map((project: any, i: number) => (
                 <motion.div key={project._id || i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.55 }}>
                   <ProjectCard project={project} index={i} onRequestContact={scrollToContact} />
@@ -517,7 +551,7 @@ const PortfolioContent = () => {
             </div>
             <div className="relative space-y-12 sm:space-y-16 lg:space-y-24">
               <div className={`absolute left-4 lg:left-1/2 top-0 bottom-0 w-px lg:-translate-x-1/2 ${isDark ? 'bg-white/10' : 'bg-slate-300/80'}`} />
-              {(experienceData.length ? experienceData : [{ company: 'Tech Intern — Web Team', role: 'FRONTEND DEVELOPER INTERN', year: '2024 — PRESENT', gradient: 'from-violet-600 to-fuchsia-600', description: 'Built React dashboards, integrated REST APIs, and improved performance for internal tools.', stats: [{ label: 'FEATURES', value: '12+' }, { label: 'TEAM', value: 'AGILE' }, { label: 'STACK', value: 'REACT' }] }]).map((job: any, i: number) => (
+              {(Array.isArray(experienceData) && experienceData.length ? experienceData : [{ company: 'Tech Intern — Web Team', role: 'FRONTEND DEVELOPER INTERN', year: '2024 — PRESENT', gradient: 'from-violet-600 to-fuchsia-600', description: 'Built React dashboards, integrated REST APIs, and improved performance for internal tools.', stats: [{ label: 'FEATURES', value: '12+' }, { label: 'TEAM', value: 'AGILE' }, { label: 'STACK', value: 'REACT' }] }]).map((job: any, i: number) => (
                 <motion.div key={job._id || i} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                   className={`relative pl-10 lg:pl-0 grid lg:grid-cols-2 gap-6 lg:gap-12 items-start lg:items-center ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
                   <div className={`hidden lg:block absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full glass border-2 top-8 ${tc.borderStrong}`} />
@@ -531,7 +565,7 @@ const PortfolioContent = () => {
                   <TiltCard intensity={7}>
                     <div className={`p-1 rounded-3xl sm:rounded-[40px] bg-gradient-to-br to-transparent ${isDark ? 'from-white/10' : 'from-slate-200/80'}`}>
                       <div className="p-5 sm:p-8 rounded-[22px] sm:rounded-[39px] glass grid grid-cols-3 gap-3 sm:gap-6 text-center">
-                        {(job.stats?.length ? job.stats : [{ label: 'SUCCESS', value: '100%' }, { label: 'IMPACT', value: '+100%' }, { label: 'SCALE', value: '1M+' }]).map((st: any) => (
+                        {(Array.isArray(job.stats) && job.stats.length ? job.stats : [{ label: 'SUCCESS', value: '100%' }, { label: 'IMPACT', value: '+100%' }, { label: 'SCALE', value: '1M+' }]).map((st: any) => (
                           <div key={st.label}><div className="text-lg sm:text-2xl font-bold">{st.value}</div><div className="text-[9px] sm:text-[10px] opacity-40 font-mono">{st.label}</div></div>
                         ))}
                       </div>
@@ -580,7 +614,7 @@ const PortfolioContent = () => {
               </form>
             </TiltCard>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-4 sm:pt-12">
-              {(contactData?.stats?.length ? contactData.stats : [{ label: 'RESPONSE', value: '< 24H', icon: 'Zap' }, { label: 'LOCATION', value: 'REMOTE', icon: 'Globe' }, { label: 'STATUS', value: 'OPEN', icon: 'Sparkles' }]).map((item: any, i: number) => {
+              {(Array.isArray(contactData?.stats) && contactData.stats.length ? contactData.stats : [{ label: 'RESPONSE', value: '< 24H', icon: 'Zap' }, { label: 'LOCATION', value: 'REMOTE', icon: 'Globe' }, { label: 'STATUS', value: 'OPEN', icon: 'Sparkles' }]).map((item: any, i: number) => {
                 const StatIcon = IconMap[item.icon] || Zap;
                 return (
                   <motion.div key={item.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}

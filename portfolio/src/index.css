@@ -40,7 +40,7 @@
 }
 
 @media (pointer: fine) {
-  .custom-cursor-enabled * {
+  .custom-cursor-enabled *:not(input):not(textarea):not(select) {
     cursor: none !important;
   }
 }
