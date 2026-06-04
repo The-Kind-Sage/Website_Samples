@@ -742,3 +742,465 @@ body,
 [data-theme='light'] .gradient-rule {
   background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.2), transparent);
 }
+
+
+/* ============================================
+   HOME PAGE - FRAMING LINES & GLOWING EFFECTS
+   ============================================ */
+
+/* ---- Animated Frame Lines ---- */
+@keyframes frame-line-draw {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes frame-line-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+    opacity: 0.9;
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
+    opacity: 1;
+  }
+}
+
+@keyframes frame-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+/* Frame container */
+.home-frame-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Frame line base styles */
+.frame-line {
+  position: absolute;
+  stroke: url(#frame-gradient);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: frame-line-draw 2.5s ease-out forwards, frame-line-glow 4s ease-in-out infinite;
+}
+
+.frame-line-delayed {
+  animation-delay: 0.5s, 0s;
+}
+
+/* Corner brackets */
+@keyframes corner-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.7), inset 0 0 15px rgba(255, 255, 255, 0.2);
+    opacity: 1;
+  }
+}
+
+.corner-bracket {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  animation: corner-glow 3s ease-in-out infinite;
+}
+
+.corner-bracket.top-left {
+  top: 20px;
+  left: 20px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-bracket.top-right {
+  top: 20px;
+  right: 20px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner-bracket.bottom-left {
+  bottom: 20px;
+  left: 20px;
+  border-right: none;
+  border-top: none;
+}
+
+.corner-bracket.bottom-right {
+  bottom: 20px;
+  right: 20px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Light theme - invert frame colors */
+[data-theme='light'] .frame-line {
+  stroke: rgba(15, 23, 42, 0.7);
+  animation-name: frame-line-draw-dark, frame-line-glow-dark;
+}
+
+@keyframes frame-line-draw-dark {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes frame-line-glow-dark {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.5)) drop-shadow(0 0 15px rgba(99, 102, 241, 0.3));
+    opacity: 0.85;
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.7)) drop-shadow(0 0 25px rgba(99, 102, 241, 0.4));
+    opacity: 1;
+  }
+}
+
+[data-theme='light'] .corner-bracket {
+  border-color: rgba(99, 102, 241, 0.7);
+  animation-name: corner-glow-light;
+}
+
+@keyframes corner-glow-light {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.3), inset 0 0 8px rgba(99, 102, 241, 0.1);
+    opacity: 0.6;
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5), inset 0 0 12px rgba(99, 102, 241, 0.15);
+    opacity: 0.9;
+  }
+}
+
+/* ---- Glowing Buttons ---- */
+@keyframes btn-glow-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 15px rgba(139, 92, 246, 0.4),
+      0 0 30px rgba(139, 92, 246, 0.2),
+      0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 0 25px rgba(139, 92, 246, 0.6),
+      0 0 50px rgba(139, 92, 246, 0.3),
+      0 0 80px rgba(139, 92, 246, 0.15),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes btn-border-glow {
+  0%, 100% {
+    border-color: rgba(139, 92, 246, 0.5);
+  }
+  50% {
+    border-color: rgba(139, 92, 246, 0.9);
+  }
+}
+
+@keyframes btn-shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-20deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(200%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+/* Glowing button base */
+.home-glow-btn {
+  position: relative;
+  overflow: hidden;
+  animation: btn-glow-pulse 3s ease-in-out infinite;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-glow-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%) skewX(-20deg);
+  transition: transform 0.6s ease;
+}
+
+.home-glow-btn:hover::before {
+  animation: btn-shimmer 0.8s ease-out;
+}
+
+.home-glow-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 0 30px rgba(139, 92, 246, 0.7),
+    0 0 60px rgba(139, 92, 246, 0.4),
+    0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Secondary glow button variant */
+.home-glow-btn-secondary {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  animation: btn-border-glow 3s ease-in-out infinite;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-glow-btn-secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.1) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.home-glow-btn-secondary:hover::after {
+  opacity: 1;
+}
+
+.home-glow-btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.7);
+  box-shadow: 
+    0 0 20px rgba(139, 92, 246, 0.3),
+    0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Light theme - glowing buttons */
+[data-theme='light'] .home-glow-btn {
+  animation-name: btn-glow-pulse-light;
+}
+
+@keyframes btn-glow-pulse-light {
+  0%, 100% {
+    box-shadow: 
+      0 0 12px rgba(99, 102, 241, 0.3),
+      0 0 25px rgba(99, 102, 241, 0.15),
+      0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 20px rgba(99, 102, 241, 0.5),
+      0 0 40px rgba(99, 102, 241, 0.25),
+      0 4px 15px rgba(0, 0, 0, 0.15);
+  }
+}
+
+[data-theme='light'] .home-glow-btn-secondary {
+  animation-name: btn-border-glow-light;
+}
+
+@keyframes btn-border-glow-light {
+  0%, 100% {
+    border-color: rgba(99, 102, 241, 0.4);
+  }
+  50% {
+    border-color: rgba(99, 102, 241, 0.8);
+  }
+}
+
+/* ---- Floating Particles Effect ---- */
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(10px, -15px) scale(1.1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-5px, -25px) scale(0.9);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(-15px, -10px) scale(1.05);
+    opacity: 0.7;
+  }
+}
+
+.home-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: particle-float 6s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+[data-theme='light'] .home-particle {
+  background: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+/* ---- Portrait Frame Glow Enhancement ---- */
+@keyframes portrait-glow-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 0 2px rgba(139, 92, 246, 0.3),
+      0 0 40px rgba(139, 92, 246, 0.3),
+      0 0 80px rgba(192, 38, 211, 0.15);
+  }
+  50% {
+    box-shadow: 
+      0 0 0 3px rgba(139, 92, 246, 0.5),
+      0 0 60px rgba(139, 92, 246, 0.5),
+      0 0 100px rgba(192, 38, 211, 0.25);
+  }
+}
+
+.home-portrait-glow {
+  animation: portrait-glow-pulse 4s ease-in-out infinite;
+}
+
+[data-theme='light'] .home-portrait-glow {
+  animation-name: portrait-glow-pulse-light;
+}
+
+@keyframes portrait-glow-pulse-light {
+  0%, 100% {
+    box-shadow: 
+      0 0 0 2px rgba(99, 102, 241, 0.2),
+      0 0 30px rgba(99, 102, 241, 0.2),
+      0 8px 30px rgba(15, 23, 42, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 0 3px rgba(99, 102, 241, 0.4),
+      0 0 50px rgba(99, 102, 241, 0.35),
+      0 12px 40px rgba(15, 23, 42, 0.15);
+  }
+}
+
+/* ---- Stats Card Glow ---- */
+@keyframes stat-glow {
+  0%, 100% {
+    box-shadow: 
+      0 0 0 1px rgba(139, 92, 246, 0.2),
+      0 0 20px rgba(139, 92, 246, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 0 1px rgba(139, 92, 246, 0.4),
+      0 0 35px rgba(139, 92, 246, 0.2);
+  }
+}
+
+.home-stat-card {
+  animation: stat-glow 4s ease-in-out infinite;
+}
+
+[data-theme='light'] .home-stat-card {
+  animation-name: stat-glow-light;
+}
+
+@keyframes stat-glow-light {
+  0%, 100% {
+    box-shadow: 
+      0 0 0 1px rgba(99, 102, 241, 0.15),
+      0 0 15px rgba(99, 102, 241, 0.08);
+  }
+  50% {
+    box-shadow: 
+      0 0 0 1px rgba(99, 102, 241, 0.3),
+      0 0 25px rgba(99, 102, 241, 0.15);
+  }
+}
+
+/* ---- Scan Line Effect (subtle) ---- */
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.03;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.home-scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    transparent 100%
+  );
+  animation: scan-line 8s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-theme='light'] .home-scan-line {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(99, 102, 241, 0.015) 50%,
+    transparent 100%
+  );
+}
