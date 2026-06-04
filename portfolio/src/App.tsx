@@ -365,45 +365,45 @@ const PortfolioContent = () => {
       <main ref={containerRef} className="relative z-10 w-full min-w-0 max-w-full overflow-x-clip pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 perspective-section">
 
         {/* ══════ HOME ══════ */}
-        <section id="home" className="min-h-[100dvh] flex items-center section-pad pt-20 sm:pt-24 lg:pt-20 relative overflow-x-clip">
-          <div className="section-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center justify-items-center min-w-0">
+        <section id="home" className="home-hero-section min-h-[100dvh] flex items-center section-pad pt-20 sm:pt-24 lg:pt-20 relative overflow-x-clip">
+          <div className="section-container home-hero-grid grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center justify-items-center min-w-0">
             {/* Left — introduction */}
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ duration: 0.7 }} className="z-20 w-full min-w-0 max-w-full lg:max-w-none order-2 lg:order-1">
+              transition={{ duration: 0.7 }} className="home-hero-copy z-20 w-full min-w-0 max-w-full lg:max-w-none order-2 lg:order-1">
               {/* 8 · Availability badge with pulse */}
-              <div className="flex items-center gap-3">
+              <div className="home-hero-badge flex items-center gap-3">
                 <SectionBadge dotClass="bg-emerald-400 avail-dot">{SECTION_BADGES.home}</SectionBadge>
               </div>
-              <h1 className="hero-headline text-[clamp(2rem,9vw,6.5rem)] leading-[0.92] mt-5 sm:mt-8 mb-4 sm:mb-6 uppercase break-words"
+              <h1 className="home-hero-title hero-headline text-[clamp(3.2rem,11vw,6.5rem)] leading-[0.86] mt-5 sm:mt-8 mb-4 sm:mb-6 uppercase break-words"
                 style={{ fontFamily: HERO_HEADLINE_FONT }}>
-                <SplitReveal delay={0.2}>{homeData?.title || HOME_DEFAULTS.title}</SplitReveal>
+                <SplitReveal delay={0.2} className="home-title-solid">{homeData?.title || HOME_DEFAULTS.title}</SplitReveal>
                 <br />
-                <SplitReveal delay={0.5} wordClass={`hero-headline bg-gradient-to-r ${currentTheme.primary} bg-clip-text text-transparent`}>{homeData?.subtitle || HOME_DEFAULTS.subtitle}</SplitReveal>
+                <SplitReveal delay={0.5} wordClass="home-title-neon">{homeData?.subtitle || HOME_DEFAULTS.subtitle}</SplitReveal>
               </h1>
               <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ delay: 0.8, duration: 0.6 }}
-                className="text-sm sm:text-lg lg:text-xl leading-relaxed max-w-full lg:max-w-lg mb-5 sm:mb-10 opacity-70 font-light text-left lg:text-justify hyphens-auto">
+                className="home-hero-description text-sm sm:text-lg lg:text-xl leading-relaxed max-w-full lg:max-w-lg mb-5 sm:mb-10 font-light text-left hyphens-auto">
                 {homeData?.description || HOME_DEFAULTS.description}
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: 1, duration: 0.5 }} className="flex flex-col gap-3 w-full max-w-full sm:flex-row sm:flex-wrap sm:gap-3 items-start sm:items-center">
-                <ActionButton variant="primary" glowClass={currentTheme.glow} onClick={() => scrollToSection(3)}
+                transition={{ delay: 1, duration: 0.5 }} className="home-hero-actions flex flex-col gap-3 w-full max-w-full sm:flex-row sm:flex-wrap sm:gap-4 items-start sm:items-center">
+                <ActionButton variant="primary" className="home-hero-cta home-hero-cta-primary" onClick={() => scrollToSection(3)}
                   icon={<ArrowUpRight size={16} className="shrink-0" />}>
                   {homeData?.ctaPrimary || HOME_DEFAULTS.ctaPrimary}
                 </ActionButton>
                 {hasCv ? (
                   <ActionLink variant="secondary" href={normalizeUrl(cvUrl!)} download external={false}
-                    icon={<Download size={16} className="shrink-0" />}>
+                    className="home-hero-cta home-hero-cta-secondary" icon={<Download size={16} className="shrink-0" />}>
                     {homeData?.ctaSecondary || HOME_DEFAULTS.ctaSecondary}
                   </ActionLink>
                 ) : (
-                  <ActionButton variant="secondary" onClick={scrollToContact} icon={<Mail size={16} className="shrink-0" />}>
+                  <ActionButton variant="secondary" className="home-hero-cta home-hero-cta-secondary" onClick={scrollToContact} icon={<Mail size={16} className="shrink-0" />}>
                     {homeData?.ctaSecondary || 'GET IN TOUCH'}
                   </ActionButton>
                 )}
               </motion.div>
               {/* 5 · Count-up stats */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full min-w-0 mt-8 sm:mt-16">
+              <div className="home-hero-stats grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full min-w-0 mt-8 sm:mt-16">
                 {stats.map((stat: { value: string; label: string }) => (
                   <TiltCard key={stat.label} intensity={6} className="min-w-0">
                     <div className={`glass rounded-2xl sm:rounded-3xl p-3 sm:p-5 text-center sm:text-left border min-w-0 ${tc.border}`}>
@@ -418,20 +418,21 @@ const PortfolioContent = () => {
             {/* Right — professional portrait */}
             <motion.div initial={{ opacity: 0, x: 40, scale: 0.96 }} whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex w-full items-center justify-center order-1 lg:order-2">
-              <ParallaxLayer depth={0.015} className="w-full max-w-[420px] sm:max-w-[480px] mx-auto">
-                <div className="hero-portrait-frame portrait-frame aspect-[4/5] w-full">
+              className="home-portrait-wrap relative flex w-full items-center justify-center order-1 lg:order-2">
+              <ParallaxLayer depth={0.015} className="home-portrait-shell w-full max-w-[420px] sm:max-w-[480px] mx-auto">
+                <div className="home-portrait-lines" aria-hidden />
+                <div className="hero-portrait-frame home-portrait-image portrait-frame aspect-[4/5] w-full">
                   <img src={heroImage} alt="Professional portrait"
                     className="w-full h-full object-cover" loading="eager" />
                 </div>
                 {/* Floating accent cards around the portrait */}
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}
-                  className={`absolute -bottom-4 -left-6 glass rounded-2xl px-5 py-3 border ${tc.border} shadow-xl`}>
+                  className={`home-floating-card home-role-card absolute -bottom-4 -left-6 glass rounded-2xl px-5 py-3 border ${tc.border} shadow-xl`}>
                   <div className="text-xs font-mono tracking-widest opacity-50">ROLE</div>
                   <div className="text-sm font-semibold mt-0.5">{aboutData?.role || SITE.role}</div>
                 </motion.div>
                 <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5 }}
-                  className={`absolute -top-3 -right-4 glass rounded-2xl px-4 py-2.5 border ${tc.border} shadow-xl`}>
+                  className={`home-floating-card home-work-card absolute -top-3 -right-4 glass rounded-2xl px-4 py-2.5 border ${tc.border} shadow-xl`}>
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-emerald-400 avail-dot" />
                     <span className="text-xs font-mono tracking-wider">OPEN TO WORK</span>
