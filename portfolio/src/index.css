@@ -304,8 +304,160 @@ body,
   background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.65) 50%, transparent 60%);
 }
 
-.switcher-orbit {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+.theme-toggle-reference {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 5.75rem;
+  height: 2.45rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9999px;
+  touch-action: manipulation;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.theme-toggle-reference::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.theme-toggle-dark {
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #000000;
+}
+
+.theme-toggle-light {
+  background: #ff6900;
+  box-shadow: inset 0 0 0 1px #ff6900;
+}
+
+.theme-toggle-art {
+  position: absolute;
+  left: 0.82rem;
+  top: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: translateY(-50%);
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  right: 0.28rem;
+  top: 50%;
+  width: 2.02rem;
+  height: 2.02rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.theme-toggle-moon {
+  position: absolute;
+  inset: 0;
+}
+
+.theme-toggle-moon::before {
+  content: '';
+  position: absolute;
+  left: 0.78rem;
+  top: 0.74rem;
+  width: 1.18rem;
+  height: 1.18rem;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+.theme-toggle-moon::after {
+  content: '';
+  position: absolute;
+  left: 0.54rem;
+  top: 0.5rem;
+  width: 1.14rem;
+  height: 1.14rem;
+  border-radius: 9999px;
+  background: #000000;
+}
+
+.theme-toggle-star {
+  position: absolute;
+  z-index: 1;
+  color: #ffffff;
+  font-size: 0.66rem;
+  line-height: 1;
+  transform-origin: center;
+}
+
+.theme-toggle-star-one {
+  left: 0.34rem;
+  top: 0.42rem;
+  font-size: 0.78rem;
+}
+
+.theme-toggle-star-two {
+  left: 1.48rem;
+  top: 0.55rem;
+}
+
+.theme-toggle-star-three {
+  left: 0.2rem;
+  top: 1.38rem;
+  font-size: 0.56rem;
+}
+
+.theme-toggle-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.24rem;
+  height: 1.24rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+}
+
+.theme-toggle-sun-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.18rem;
+  height: 0.56rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  transform-origin: center;
+}
+
+@media (min-width: 640px) {
+  .theme-toggle-reference {
+    width: 6.4rem;
+    height: 2.75rem;
+  }
+
+  .theme-toggle-art {
+    left: 0.95rem;
+    width: 2.72rem;
+    height: 2.72rem;
+  }
+
+  .theme-toggle-knob {
+    right: 0.32rem;
+    width: 2.26rem;
+    height: 2.26rem;
+  }
+
+  .theme-toggle-sun {
+    width: 1.36rem;
+    height: 1.36rem;
+  }
+
+  .theme-toggle-sun-ray {
+    height: 0.64rem;
+  }
 }
 
 [data-theme='light'] .form-field {
