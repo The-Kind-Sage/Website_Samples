@@ -308,14 +308,15 @@ body,
   position: relative;
   display: inline-flex;
   align-items: center;
-  width: 5.75rem;
-  height: 2.45rem;
+  width: 3.2rem;
+  height: 1.38rem;
   flex-shrink: 0;
   overflow: hidden;
   border: 0;
   border-radius: 9999px;
   touch-action: manipulation;
-  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  isolation: isolate;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
 }
 
 .theme-toggle-reference::before {
@@ -323,38 +324,46 @@ body,
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.theme-toggle-reference:hover {
+  filter: saturate(1.08) brightness(1.04);
 }
 
 .theme-toggle-dark {
   background: #000000;
-  box-shadow: inset 0 0 0 1px #000000;
+  box-shadow: inset 0 0 0 1px #000000, 0 5px 14px rgba(0, 0, 0, 0.18);
 }
 
 .theme-toggle-light {
   background: #ff6900;
-  box-shadow: inset 0 0 0 1px #ff6900;
+  box-shadow: inset 0 0 0 1px #ff6900, 0 5px 14px rgba(255, 105, 0, 0.22);
 }
 
 .theme-toggle-art {
   position: absolute;
-  left: 0.82rem;
-  top: 50%;
-  width: 2.5rem;
-  height: 2.5rem;
-  transform: translateY(-50%);
+  left: 0.34rem;
+  top: 0.14rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  z-index: 2;
 }
 
 .theme-toggle-knob {
   position: absolute;
-  right: 0.28rem;
-  top: 50%;
-  width: 2.02rem;
-  height: 2.02rem;
+  left: 0.16rem;
+  top: 0.16rem;
+  width: 1.06rem;
+  height: 1.06rem;
   border-radius: 9999px;
   background: #ffffff;
-  transform: translateY(-50%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(0, 0, 0, 0.08);
+  z-index: 3;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
 .theme-toggle-moon {
@@ -365,10 +374,10 @@ body,
 .theme-toggle-moon::before {
   content: '';
   position: absolute;
-  left: 0.78rem;
-  top: 0.74rem;
-  width: 1.18rem;
-  height: 1.18rem;
+  left: 0.38rem;
+  top: 0.34rem;
+  width: 0.54rem;
+  height: 0.54rem;
   border-radius: 9999px;
   background: #ffffff;
 }
@@ -376,10 +385,10 @@ body,
 .theme-toggle-moon::after {
   content: '';
   position: absolute;
-  left: 0.54rem;
-  top: 0.5rem;
-  width: 1.14rem;
-  height: 1.14rem;
+  left: 0.24rem;
+  top: 0.2rem;
+  width: 0.54rem;
+  height: 0.54rem;
   border-radius: 9999px;
   background: #000000;
 }
@@ -387,35 +396,39 @@ body,
 .theme-toggle-star {
   position: absolute;
   z-index: 1;
-  color: #ffffff;
-  font-size: 0.66rem;
-  line-height: 1;
-  transform-origin: center;
+  display: block;
+  width: 0.13rem;
+  height: 0.13rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 0.12rem rgba(255, 255, 255, 0.85);
 }
 
 .theme-toggle-star-one {
-  left: 0.34rem;
-  top: 0.42rem;
-  font-size: 0.78rem;
+  left: 0.15rem;
+  top: 0.22rem;
+  width: 0.16rem;
+  height: 0.16rem;
 }
 
 .theme-toggle-star-two {
-  left: 1.48rem;
-  top: 0.55rem;
+  left: 0.72rem;
+  top: 0.28rem;
 }
 
 .theme-toggle-star-three {
-  left: 0.2rem;
-  top: 1.38rem;
-  font-size: 0.56rem;
+  left: 0.1rem;
+  top: 0.72rem;
+  width: 0.1rem;
+  height: 0.1rem;
 }
 
 .theme-toggle-sun {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 1.24rem;
-  height: 1.24rem;
+  width: 0.54rem;
+  height: 0.54rem;
   border-radius: 9999px;
   background: #ffffff;
   transform: translate(-50%, -50%);
@@ -425,39 +438,11 @@ body,
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 0.18rem;
-  height: 0.56rem;
+  width: 0.1rem;
+  height: 0.24rem;
   border-radius: 9999px;
   background: #ffffff;
   transform-origin: center;
-}
-
-@media (min-width: 640px) {
-  .theme-toggle-reference {
-    width: 6.4rem;
-    height: 2.75rem;
-  }
-
-  .theme-toggle-art {
-    left: 0.95rem;
-    width: 2.72rem;
-    height: 2.72rem;
-  }
-
-  .theme-toggle-knob {
-    right: 0.32rem;
-    width: 2.26rem;
-    height: 2.26rem;
-  }
-
-  .theme-toggle-sun {
-    width: 1.36rem;
-    height: 1.36rem;
-  }
-
-  .theme-toggle-sun-ray {
-    height: 0.64rem;
-  }
 }
 
 [data-theme='light'] .form-field {

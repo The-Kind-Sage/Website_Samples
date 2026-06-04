@@ -6,7 +6,7 @@ type Props = {
   className?: string;
 };
 
-const sunRays = Array.from({ length: 12 }, (_, i) => i * 30);
+const sunRays = Array.from({ length: 8 }, (_, i) => i * 45);
 
 const OrbitModeToggle = ({ isDark, onToggle, className = '' }: Props) => {
   const modeClass = isDark ? 'theme-toggle-dark' : 'theme-toggle-light';
@@ -18,17 +18,21 @@ const OrbitModeToggle = ({ isDark, onToggle, className = '' }: Props) => {
       data-cursor="interactive"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-pressed={isDark}
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.96 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
       className={`theme-toggle-reference ${modeClass} ${className}`}
     >
-      <span className="theme-toggle-art" aria-hidden="true">
+      <motion.span
+        className="theme-toggle-art"
+        aria-hidden="true"
+        animate={{ x: isDark ? 23 : 0, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+      >
         {isDark ? (
           <span className="theme-toggle-moon">
-            <span className="theme-toggle-star theme-toggle-star-one">★</span>
-            <span className="theme-toggle-star theme-toggle-star-two">★</span>
-            <span className="theme-toggle-star theme-toggle-star-three">★</span>
+            <span className="theme-toggle-star theme-toggle-star-one" />
+            <span className="theme-toggle-star theme-toggle-star-two" />
+            <span className="theme-toggle-star theme-toggle-star-three" />
           </span>
         ) : (
           <span className="theme-toggle-sun">
@@ -36,13 +40,18 @@ const OrbitModeToggle = ({ isDark, onToggle, className = '' }: Props) => {
               <span
                 key={rotation}
                 className="theme-toggle-sun-ray"
-                style={{ transform: `translate(-50%, -50%) rotate(${rotation}deg) translateY(-19px)` }}
+                style={{ transform: `translate(-50%, -50%) rotate(${rotation}deg) translateY(-10px)` }}
               />
             ))}
           </span>
         )}
-      </span>
-      <span className="theme-toggle-knob" aria-hidden="true" />
+      </motion.span>
+      <motion.span
+        className="theme-toggle-knob"
+        aria-hidden="true"
+        animate={{ x: isDark ? 0 : 28 }}
+        transition={{ type: 'spring', stiffness: 520, damping: 34, mass: 0.55 }}
+      />
     </motion.button>
   );
 };
