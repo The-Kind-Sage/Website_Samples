@@ -34,6 +34,26 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/';
 const DB_NAME = process.env.MONGODB_DB_NAME || 'portfolio';
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 
+function readEnv(name) {
+  const value = process.env[name];
+  return typeof value === 'string' && value.trim() ? value.trim() : '';
+}
+
+function getBlobAuthStatus() {
+  const hasReadWriteToken = !!readEnv('BLOB_READ_WRITE_TOKEN');
+  const hasStoreId = !!readEnv('BLOB_STORE_ID');
+  const hasOidcToken = !!readEnv('VERCEL_OIDC_TOKEN');
+  const canUseOidc = hasStoreId && (hasOidcToken || process.env.VERCEL === '1');
+
+  return {
+    hasReadWriteToken,
+    hasStoreId,
+    hasOidcToken,
+    canUploadToBlob: hasReadWriteToken || canUseOidc,
+    authMode: hasReadWriteToken ? 'read-write-token' : canUseOidc ? 'oidc' : null,
+  };
+}
+
 let connectionPromise = null;
 
 const ensureConnection = async () => {
@@ -381,8 +401,9 @@ const uploadMemory = multer({
 
 // Helper function to handle file upload either locally or to Vercel Blob
 async function handleFileUpload(file, folderName) {
-  // 1. If running on Vercel and Vercel Blob Token is set, upload to Vercel Blob
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  // 1. If Vercel Blob credentials are available, upload to Vercel Blob.
+  // The SDK supports either BLOB_READ_WRITE_TOKEN or OIDC with BLOB_STORE_ID.
+  if (getBlobAuthStatus().canUploadToBlob) {
     const filename = `${folderName}/${Date.now()}-${file.originalname}`;
     const blob = await put(filename, file.buffer, {
       access: 'public',
@@ -483,16 +504,16 @@ app.get('/api/_debug_env', (req, res) => {
   try {
     const uriSet = !!process.env.MONGODB_URI;
     const dbNameSet = !!process.env.MONGODB_DB_NAME;
-    const blobTokenSet = !!process.env.BLOB_READ_WRITE_TOKEN;
-    const blobTokenPrefix = process.env.BLOB_READ_WRITE_TOKEN
-      ? process.env.BLOB_READ_WRITE_TOKEN.substring(0, 10) + '...'
-      : null;
+    const blobAuth = getBlobAuthStatus();
     res.json({
       ok: true,
       mongodbUriSet: uriSet,
       mongodbDbNameSet: dbNameSet,
-      blobTokenSet,
-      blobTokenPrefix,
+      blobTokenSet: blobAuth.hasReadWriteToken,
+      blobStoreIdSet: blobAuth.hasStoreId,
+      vercelOidcTokenSet: blobAuth.hasOidcToken,
+      blobCanUpload: blobAuth.canUploadToBlob,
+      blobAuthMode: blobAuth.authMode,
       nodeEnv: process.env.NODE_ENV || null,
       isVercel: process.env.VERCEL === '1',
     });
