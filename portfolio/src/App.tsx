@@ -366,44 +366,6 @@ const PortfolioContent = () => {
 
         {/* ══════ HOME ══════ */}
         <section id="home" className="home-hero-section min-h-[100dvh] flex items-center section-pad pt-20 sm:pt-24 lg:pt-20 relative overflow-x-clip">
-          {/* Framing Lines */}
-          <div className="home-frame-container">
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="frame-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(255,255,255,0.8)" />
-                  <stop offset="50%" stopColor="rgba(168,85,247,0.6)" />
-                  <stop offset="100%" stopColor="rgba(255,255,255,0.8)" />
-                </linearGradient>
-              </defs>
-              {/* Top left to bottom left */}
-              <path className="frame-line" d="M 60 60 L 60 840" />
-              {/* Top right to bottom right */}
-              <path className="frame-line" d="M 1380 60 L 1380 840" />
-              {/* Top left to top right */}
-              <path className="frame-line" d="M 60 60 L 1380 60" />
-              {/* Bottom left to bottom right */}
-              <path className="frame-line" d="M 60 840 L 1380 840" />
-              {/* Diagonal accent - top left corner detail */}
-              <path className="frame-line frame-line-delayed" d="M 60 60 L 120 120" />
-              {/* Diagonal accent - bottom right corner detail */}
-              <path className="frame-line frame-line-delayed" d="M 1320 780 L 1380 840" />
-            </svg>
-            {/* Corner brackets */}
-            <div className="corner-bracket top-left" />
-            <div className="corner-bracket top-right" />
-            <div className="corner-bracket bottom-left" />
-            <div className="corner-bracket bottom-right" />
-            {/* Floating particles */}
-            <div className="home-particle" style="top: 15%; left: 10%; animation-delay: 0s;" />
-            <div className="home-particle" style="top: 30%; left: 85%; animation-delay: 1s;" />
-            <div className="home-particle" style="top: 60%; left: 15%; animation-delay: 2s;" />
-            <div className="home-particle" style="top: 75%; left: 80%; animation-delay: 3s;" />
-            <div className="home-particle" style="top: 45%; left: 5%; animation-delay: 4s;" />
-            <div className="home-particle" style="top: 85%; left: 25%; animation-delay: 5s;" />
-          </div>
-          {/* Scan line effect */}
-          <div className="home-scan-line" />
           <div className="section-container home-hero-grid grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center justify-items-center min-w-0">
             {/* Left — introduction */}
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -425,17 +387,17 @@ const PortfolioContent = () => {
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ delay: 1, duration: 0.5 }} className="home-hero-actions flex flex-col gap-3 w-full max-w-full sm:flex-row sm:flex-wrap sm:gap-4 items-start sm:items-center">
-                <ActionButton variant="primary" className="home-hero-cta home-hero-cta-primary home-glow-btn" onClick={() => scrollToSection(3)}
+                <ActionButton variant="primary" className="home-hero-cta home-hero-cta-primary" onClick={() => scrollToSection(3)}
                   icon={<ArrowUpRight size={16} className="shrink-0" />}>
                   {homeData?.ctaPrimary || HOME_DEFAULTS.ctaPrimary}
                 </ActionButton>
                 {hasCv ? (
                   <ActionLink variant="secondary" href={normalizeUrl(cvUrl!)} download external={false}
-                    className="home-hero-cta home-hero-cta-secondary home-glow-btn-secondary" icon={<Download size={16} className="shrink-0" />}>
+                    className="home-hero-cta home-hero-cta-secondary" icon={<Download size={16} className="shrink-0" />}>
                     {homeData?.ctaSecondary || HOME_DEFAULTS.ctaSecondary}
                   </ActionLink>
                 ) : (
-                  <ActionButton variant="secondary" className="home-hero-cta home-hero-cta-secondary home-glow-btn-secondary" onClick={scrollToContact} icon={<Mail size={16} className="shrink-0" />}>
+                  <ActionButton variant="secondary" className="home-hero-cta home-hero-cta-secondary" onClick={scrollToContact} icon={<Mail size={16} className="shrink-0" />}>
                     {homeData?.ctaSecondary || 'GET IN TOUCH'}
                   </ActionButton>
                 )}
@@ -444,7 +406,7 @@ const PortfolioContent = () => {
               <div className="home-hero-stats grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full min-w-0 mt-8 sm:mt-16">
                 {stats.map((stat: { value: string; label: string }) => (
                   <TiltCard key={stat.label} intensity={6} className="min-w-0">
-                    <div className={`glass rounded-2xl sm:rounded-3xl p-3 sm:p-5 text-center sm:text-left border min-w-0 home-stat-card ${tc.border}`}>
+                    <div className={`glass rounded-2xl sm:rounded-3xl p-3 sm:p-5 text-center sm:text-left border min-w-0 ${tc.border}`}>
                       <CountUpStat value={stat.value} label={stat.label} />
                     </div>
                   </TiltCard>
@@ -459,7 +421,7 @@ const PortfolioContent = () => {
               className="home-portrait-wrap relative flex w-full items-center justify-center order-1 lg:order-2">
               <ParallaxLayer depth={0.015} className="home-portrait-shell w-full max-w-[420px] sm:max-w-[480px] mx-auto">
                 <div className="home-portrait-lines" aria-hidden />
-                <div className="hero-portrait-frame home-portrait-image portrait-frame home-portrait-glow aspect-[4/5] w-full">
+                <div className="hero-portrait-frame home-portrait-image portrait-frame aspect-[4/5] w-full">
                   <img src={heroImage} alt="Professional portrait"
                     className="w-full h-full object-cover" loading="eager" />
                 </div>
