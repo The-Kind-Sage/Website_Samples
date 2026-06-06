@@ -419,13 +419,13 @@ const PortfolioContent = () => {
             <motion.div initial={{ opacity: 0, x: 40, scale: 0.96 }} whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="home-portrait-wrap relative flex w-full items-center justify-center order-1 lg:order-2">
-              <ParallaxLayer depth={0.015} className="home-portrait-shell w-full max-w-[420px] sm:max-w-[480px] mx-auto">
+              <div className="home-portrait-shell relative w-full max-w-[420px] sm:max-w-[480px] mx-auto">
                 <div className="home-portrait-lines" aria-hidden />
                 <div className="hero-portrait-frame home-portrait-image portrait-frame aspect-[4/5] w-full">
                   <img src={heroImage} alt="Professional portrait"
                     className="w-full h-full object-cover" loading="eager" />
                 </div>
-              </ParallaxLayer>
+              </div>
             </motion.div>
           </div>
         </section>
