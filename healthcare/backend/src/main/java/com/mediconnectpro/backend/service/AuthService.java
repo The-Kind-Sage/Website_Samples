@@ -24,6 +24,13 @@ public class AuthService {
 
     @Transactional
     public AuthDtos.AuthResponse signUp(AuthDtos.SignUpRequest request) {
+        String requestedUserType = request.getUserType() == null ? "" : request.getUserType().toUpperCase();
+
+        if (!requestedUserType.equals("PATIENT") && !requestedUserType.equals("PROVIDER")) {
+            // Explicitly block admin creation from signup
+            throw new IllegalArgumentException("Invalid signup role. Only PATIENT and PROVIDER signups are allowed.");
+        }
+
         userRepository.findByEmail(request.getEmail()).ifPresent(u -> {
             throw new IllegalArgumentException("Email already registered");
         });
@@ -33,13 +40,13 @@ public class AuthService {
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
         user.setPhone(request.getPhone());
-        user.setUserType(User.UserType.valueOf(request.getUserType().toUpperCase()));
+        user.setUserType(User.UserType.valueOf(requestedUserType));
         user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
 
         userRepository.save(user);
 
         // If signing up as a provider, create a provider record
-        if ("PROVIDER".equals(request.getUserType().toUpperCase())) {
+        if ("PROVIDER".equals(requestedUserType)) {
             Provider provider = new Provider();
             provider.setName(user.getFirstName() + " " + user.getLastName());
             provider.setEmail(user.getEmail());
