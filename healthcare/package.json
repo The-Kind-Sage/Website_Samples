@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "backend": "mvn -f backend/pom.xml spring-boot:run",
+    "backend:build": "mvn -f backend/pom.xml -q package -DskipTests",
+    "backend:clean": "mvn -f backend/pom.xml clean"
   },
   "dependencies": {
     "clsx": "2.1.1",
