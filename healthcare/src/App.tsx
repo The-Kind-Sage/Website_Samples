@@ -1803,7 +1803,6 @@ switch (userRole) {
                   >
                     <option value="patient">Patient</option>
                     <option value="provider">Healthcare Provider</option>
-                    <option value="admin">Healthcare Administrator</option>
                   </select>
                 </div>
                 
