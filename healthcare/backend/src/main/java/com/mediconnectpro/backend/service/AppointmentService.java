@@ -4,6 +4,7 @@ import com.mediconnectpro.backend.dto.AppointmentDtos;
 import com.mediconnectpro.backend.model.Appointment;
 import com.mediconnectpro.backend.model.User;
 import com.mediconnectpro.backend.repository.AppointmentRepository;
+import com.mediconnectpro.backend.repository.ProviderRepository;
 import com.mediconnectpro.backend.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,12 +18,17 @@ public class AppointmentService {
 
     private final AppointmentRepository appointmentRepository;
     private final UserRepository userRepository;
+    private final ProviderRepository providerRepository;
 
-    public AppointmentService(AppointmentRepository appointmentRepository, UserRepository userRepository) {
+    public AppointmentService(AppointmentRepository appointmentRepository, UserRepository userRepository, ProviderRepository providerRepository) {
         this.appointmentRepository = appointmentRepository;
         this.userRepository = userRepository;
+        this.providerRepository = providerRepository;
     }
 
+    // =========================
+    // CREATE APPOINTMENT
+    // =========================
     @Transactional
     public AppointmentDtos.AppointmentResponse create(AppointmentDtos.CreateAppointmentRequest request) {
         User patient = userRepository.findById(request.getPatientId())
@@ -36,17 +42,21 @@ public class AppointmentService {
         appointment.setStartTime(request.getStartTime());
         appointment.setEndTime(request.getEndTime());
         appointment.setNotes(request.getNotes());
-        
-        // ✅ Convert String to Enum, default to PENDING
-        appointment.setStatus(Appointment.Status.fromString(request.getStatus()));
+
+        // NEW appointments always start as PENDING
+        // (You can also rely on the default value in Appointment entity)
+        appointment.setStatus(Appointment.Status.PENDING);
 
         appointmentRepository.save(appointment);
-        return AppointmentDtos.AppointmentResponse.fromEntity(appointment);
+        return createAppointmentResponse(appointment);
     }
 
+    // =========================
+    // QUERY METHODS
+    // =========================
     public List<AppointmentDtos.AppointmentResponse> all() {
         return appointmentRepository.findAll().stream()
-                .map(AppointmentDtos.AppointmentResponse::fromEntity)
+                .map(this::createAppointmentResponse)
                 .collect(Collectors.toList());
     }
 
@@ -54,7 +64,7 @@ public class AppointmentService {
         User patient = userRepository.findById(patientId)
                 .orElseThrow(() -> new IllegalArgumentException("Patient not found"));
         return appointmentRepository.findByPatient(patient).stream()
-                .map(AppointmentDtos.AppointmentResponse::fromEntity)
+                .map(this::createAppointmentResponse)
                 .collect(Collectors.toList());
     }
 
@@ -62,7 +72,7 @@ public class AppointmentService {
         User provider = userRepository.findById(providerId)
                 .orElseThrow(() -> new IllegalArgumentException("Provider not found"));
         return appointmentRepository.findByProvider(provider).stream()
-                .map(AppointmentDtos.AppointmentResponse::fromEntity)
+                .map(this::createAppointmentResponse)
                 .collect(Collectors.toList());
     }
 
@@ -70,35 +80,37 @@ public class AppointmentService {
         User provider = userRepository.findById(providerId)
                 .orElseThrow(() -> new IllegalArgumentException("Provider not found"));
         return appointmentRepository.findByProviderAndStartTimeBetween(provider, from, to).stream()
-                .map(AppointmentDtos.AppointmentResponse::fromEntity)
+                .map(this::createAppointmentResponse)
                 .collect(Collectors.toList());
     }
 
-    // ========== NEW METHODS FOR ADMIN DASHBOARD ==========
+    // Handle provider ID from providers table (if needed)
+    public List<AppointmentDtos.AppointmentResponse> byProviderId(Long providerId) {
+        return appointmentRepository.findAll().stream()
+                .filter(apt -> apt.getProvider() != null && apt.getProvider().getId().equals(providerId))
+                .map(this::createAppointmentResponse)
+                .collect(Collectors.toList());
+    }
 
-    /**
-     * Update appointment status
-     * @param id Appointment ID
-     * @param status New status as String (converted to Enum)
-     * @return Updated appointment response
-     */
+    // =========================
+    // STATUS UPDATE (ADMIN/DOCTOR)
+    // =========================
     @Transactional
     public AppointmentDtos.AppointmentResponse updateStatus(Long id, String status) {
         Appointment appointment = appointmentRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Appointment not found with id: " + id));
-        
-        // ✅ Convert String to Enum
+
+        // Convert String -> Enum safely (you added fromString in Appointment.Status)
         Appointment.Status statusEnum = Appointment.Status.fromString(status);
         appointment.setStatus(statusEnum);
-        
+
         Appointment updated = appointmentRepository.save(appointment);
-        return AppointmentDtos.AppointmentResponse.fromEntity(updated);
+        return createAppointmentResponse(updated);
     }
 
-    /**
-     * Delete an appointment by ID
-     * @param id Appointment ID to delete
-     */
+    // =========================
+    // DELETE
+    // =========================
     @Transactional
     public void delete(Long id) {
         if (!appointmentRepository.existsById(id)) {
@@ -107,23 +119,18 @@ public class AppointmentService {
         appointmentRepository.deleteById(id);
     }
 
-    /**
-     * Get a single appointment by ID
-     * @param id Appointment ID
-     * @return Appointment response
-     */
+    // =========================
+    // GET BY ID
+    // =========================
     public AppointmentDtos.AppointmentResponse getById(Long id) {
         Appointment appointment = appointmentRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Appointment not found with id: " + id));
-        return AppointmentDtos.AppointmentResponse.fromEntity(appointment);
+        return createAppointmentResponse(appointment);
     }
 
-    /**
-     * Update an appointment
-     * @param id Appointment ID
-     * @param request Update request
-     * @return Updated appointment response
-     */
+    // =========================
+    // UPDATE (EXCLUDING STATUS)
+    // =========================
     @Transactional
     public AppointmentDtos.AppointmentResponse update(Long id, AppointmentDtos.CreateAppointmentRequest request) {
         Appointment appointment = appointmentRepository.findById(id)
@@ -153,12 +160,52 @@ public class AppointmentService {
             appointment.setNotes(request.getNotes());
         }
 
-        if (request.getStatus() != null) {
-            // ✅ Convert String to Enum
-            appointment.setStatus(Appointment.Status.fromString(request.getStatus()));
-        }
+        // ❌ We do NOT read status from request here because CreateAppointmentRequest has no status field.
+        // Status is managed via updateStatus(...) or reschedule(...)
 
         Appointment updated = appointmentRepository.save(appointment);
-        return AppointmentDtos.AppointmentResponse.fromEntity(updated);
+        return createAppointmentResponse(updated);
+    }
+
+    // =========================
+    // RESCHEDULE (PATIENT)
+    // =========================
+    @Transactional
+    public AppointmentDtos.AppointmentResponse reschedule(Long id, LocalDateTime start, LocalDateTime end) {
+        Appointment appointment = appointmentRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Appointment not found with id: " + id));
+
+        appointment.setStartTime(start);
+        appointment.setEndTime(end);
+        // After reschedule, set status back to PENDING
+        appointment.setStatus(Appointment.Status.PENDING);
+
+        appointmentRepository.save(appointment);
+        return createAppointmentResponse(appointment);
+    }
+
+    // =========================
+    // HELPER METHODS
+    // =========================
+    private AppointmentDtos.AppointmentResponse createAppointmentResponse(Appointment appointment) {
+        AppointmentDtos.AppointmentResponse response = new AppointmentDtos.AppointmentResponse();
+        response.setId(appointment.getId());
+        response.setPatientId(appointment.getPatient().getId());
+        response.setPatientName(appointment.getPatient().getFirstName() + " " + appointment.getPatient().getLastName());
+        response.setProviderId(appointment.getProvider().getId());
+        
+        // Get provider name from Provider table instead of User table
+        String providerName = providerRepository.findAll().stream()
+                .filter(p -> p.getUserId() != null && p.getUserId().equals(appointment.getProvider().getId()))
+                .map(p -> p.getName())
+                .findFirst()
+                .orElse(appointment.getProvider().getFirstName() + " " + appointment.getProvider().getLastName());
+        
+        response.setProviderName(providerName);
+        response.setStartTime(appointment.getStartTime());
+        response.setEndTime(appointment.getEndTime());
+        response.setStatus(appointment.getStatus().name());
+        response.setNotes(appointment.getNotes());
+        return response;
     }
 }

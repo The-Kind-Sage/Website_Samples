@@ -5,8 +5,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { App } from "./App";
 import PatientBooking from './pages/PatientBooking';
 import AdminDashboard from './pages/AdminDashboard';
+import ProviderDashboard from './pages/ProviderDashboard';
 
-// Protected Route Component
 const ProtectedRoute = ({ 
   children, 
   allowedRoles 
@@ -24,19 +24,16 @@ const ProtectedRoute = ({
     const user = JSON.parse(stored);
     const userRole = (user.userType || user.role || 'PATIENT').toUpperCase();
     
-    // If no specific roles required, allow any logged in user
     if (!allowedRoles || allowedRoles.length === 0) {
       return <>{children}</>;
     }
     
-    // Check if user has required role
     if (allowedRoles.map(r => r.toUpperCase()).includes(userRole)) {
       return <>{children}</>;
     } else {
-      // Redirect to appropriate dashboard based on role
       if (userRole === 'ADMIN') {
         return <Navigate to="/admin" replace />;
-      } else if (userRole === 'PROVIDER') {
+      } else if (userRole === 'PROVIDER' || userRole === 'DOCTOR') {
         return <Navigate to="/provider" replace />;
       } else {
         return <Navigate to="/book" replace />;
@@ -52,10 +49,8 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        {/* Public Route - Landing Page */}
         <Route path="/" element={<App />} />
         
-        {/* Patient Dashboard */}
         <Route 
           path="/book" 
           element={
@@ -65,13 +60,11 @@ createRoot(document.getElementById("root")!).render(
           } 
         />
         
-        {/* Support old patient-dashboard URL */}
         <Route 
           path="/patient-dashboard" 
           element={<Navigate to="/book" replace />} 
         />
         
-        {/* Admin Dashboard */}
         <Route 
           path="/admin" 
           element={
@@ -81,17 +74,15 @@ createRoot(document.getElementById("root")!).render(
           } 
         />
         
-        {/* Provider Dashboard (if you have one) */}
         <Route 
           path="/provider" 
           element={
-            <ProtectedRoute allowedRoles={['PROVIDER']}>
-              <div>Provider Dashboard - Coming Soon</div>
+            <ProtectedRoute allowedRoles={['PROVIDER', 'DOCTOR']}>
+              <ProviderDashboard />
             </ProtectedRoute>
           } 
         />
         
-        {/* Catch all - redirect to home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

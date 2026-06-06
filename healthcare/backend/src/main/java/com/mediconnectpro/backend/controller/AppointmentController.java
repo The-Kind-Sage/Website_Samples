@@ -80,4 +80,22 @@ public class AppointmentController {
         appointmentService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+
+// Add this new endpoint
+@GetMapping("/by-provider/{providerId}")
+public ResponseEntity<List<AppointmentDtos.AppointmentResponse>> byProviderId(@PathVariable Long providerId) {
+    return ResponseEntity.ok(appointmentService.byProviderId(providerId));
 }
+
+
+@PutMapping("/{id}/reschedule")
+public ResponseEntity<AppointmentDtos.AppointmentResponse> reschedule(
+        @PathVariable Long id,
+        @RequestBody AppointmentDtos.RescheduleRequest request) {
+    return ResponseEntity.ok(
+            appointmentService.reschedule(id, request.getStartTime(), request.getEndTime())
+    );
+}
+}
+

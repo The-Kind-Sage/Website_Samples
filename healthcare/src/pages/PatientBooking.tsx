@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { postAppointment, getAllProviders, getAppointmentsByPatient, updateAppointmentStatus } from '../utils/api';
+import { postAppointment, getAllProviders, getAppointmentsByPatient, updateAppointmentStatus, rescheduleAppointment, getPatientMedicalRecords } from '../utils/api';
+
 
 export default function PatientBooking() {
   const navigate = useNavigate();
@@ -13,6 +14,7 @@ export default function PatientBooking() {
   // Data States
   const [providers, setProviders] = useState<any[]>([]);
   const [appointments, setAppointments] = useState<any[]>([]);
+  const [medicalRecords, setMedicalRecords] = useState<any[]>([]);
 
   // Form States
   const [form, setForm] = useState({ 
@@ -21,6 +23,8 @@ export default function PatientBooking() {
     notes: '', 
     duration: '30' 
   });
+
+
 
   // Reschedule Modal State
   const [reschedule, setReschedule] = useState<{ id: number | null; time: string }>({ 
@@ -66,38 +70,58 @@ export default function PatientBooking() {
     }
   }, [successMsg]);
 
-  const loadData = async (userId: number) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [providersData, appointmentsData] = await Promise.all([
-        getAllProviders(),
-        getAppointmentsByPatient(userId)
-      ]);
-
-      console.log('Loaded providers:', providersData);
-      console.log('Loaded appointments:', appointmentsData);
-
-      setProviders(providersData || []);
-      
-      // Format appointments
-      const formattedApts = (appointmentsData || []).map((apt: any) => ({
-        ...apt,
-        displayDate: apt.startTime ? new Date(apt.startTime).toLocaleDateString() : 'N/A',
-        displayTime: apt.startTime ? new Date(apt.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A',
-        providerName: apt.providerName || `Provider #${apt.providerId}`,
-        status: apt.status || 'Pending'
-      }));
-      
-      setAppointments(formattedApts);
-    } catch (err: any) {
-      console.error('Load error:', err);
-      setError('Failed to load data. Please try again.');
-    } finally {
-      setLoading(false);
+  // Load medical records when records tab is selected
+  useEffect(() => {
+    if (activeTab === 'records' && user && medicalRecords.length === 0) {
+      getPatientMedicalRecords(user.id)
+        .then(data => setMedicalRecords(data || []))
+        .catch(err => {
+          console.error('Failed to load medical records:', err);
+          setMedicalRecords([]);
+        });
     }
-  };
+  }, [activeTab, user, medicalRecords.length]);
 
+  const loadData = async (userId: number) => {
+  setLoading(true);
+  setError(null);
+  try {
+    const [providersData, appointmentsData] = await Promise.all([
+      getAllProviders(),
+      getAppointmentsByPatient(userId)
+    ]);
+
+    console.log('Loaded providers:', providersData);
+    console.log('Loaded appointments:', appointmentsData);
+
+    setProviders(providersData || []);
+
+    const formattedApts = (appointmentsData || []).map((apt: any) => ({
+      ...apt,
+      displayDate: apt.startTime ? new Date(apt.startTime).toLocaleDateString() : 'N/A',
+      displayTime: apt.startTime ? new Date(apt.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A',
+      providerName: apt.providerName || `Provider #${apt.providerId}`,
+      status: apt.status || 'Pending'
+    }));
+    setAppointments(formattedApts);
+
+    // Load medical records separately for the records tab
+    if (activeTab === 'records') {
+      try {
+        const recordsData = await getPatientMedicalRecords(userId);
+        setMedicalRecords(recordsData || []);
+      } catch (err) {
+        console.error('Failed to load medical records:', err);
+        setMedicalRecords([]);
+      }
+    }
+  } catch (err: any) {
+    console.error('Load error:', err);
+    setError('Failed to load data. Please try again.');
+  } finally {
+    setLoading(false);
+  }
+};
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -134,26 +158,33 @@ export default function PatientBooking() {
   };
 
   const handleReschedule = async () => {
-    if (!reschedule.id || !reschedule.time) {
-      setError('Please select a new time.');
-      return;
-    }
+  if (!reschedule.id || !reschedule.time) {
+    setError('Please select a new time.');
+    return;
+  }
 
-    setLoading(true);
-    setError(null);
+  setLoading(true);
+  setError(null);
 
-    try {
-      await updateAppointmentStatus(reschedule.id, "Pending");
-      setSuccessMsg(`Appointment #${reschedule.id} rescheduled successfully!`);
-      setReschedule({ id: null, time: '' });
-      await loadData(user.id);
-    } catch (err: any) {
-      console.error('Reschedule error:', err);
-      setError('Failed to reschedule: ' + (err.message || 'Unknown error'));
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    const start = new Date(reschedule.time);
+    const end = new Date(start.getTime() + parseInt(form.duration || '30') * 60000);
+
+    await rescheduleAppointment(
+      reschedule.id,
+      start.toISOString(),
+      end.toISOString()
+    );
+
+    setSuccessMsg(`Appointment #${reschedule.id} rescheduled successfully!`);
+    setReschedule({ id: null, time: '' });
+    await loadData(user.id);
+  } catch (err: any) {
+    setError('Failed to reschedule: ' + (err.message || 'Unknown error'));
+  } finally {
+    setLoading(false);
+  }
+};
 
   const handleCancelAppointment = async () => {
     if (!showCancelConfirm) return;
@@ -303,16 +334,106 @@ export default function PatientBooking() {
             </svg>
             My Appointments
           </button>
-          <button 
-            className="tab-link refresh-btn" 
-            onClick={() => loadData(user.id)}
-            style={{ marginLeft: 'auto', flex: 'none', maxWidth: '120px' }}
-          >
-            ↻ Refresh
-          </button>
+
+
+ {/* ✅ NEW TAB */}
+  <button 
+    className={activeTab === 'records' ? 'tab-link active' : 'tab-link'} 
+    onClick={() => setActiveTab('records')}
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+      <polyline points="14 2 14 8 20 8" />
+      <line x1="16" y1="13" x2="8" y2="13" />
+      <line x1="16" y1="17" x2="8" y2="17" />
+    </svg>
+    Medical Reports
+  </button>
+
+  <button 
+    className="tab-link refresh-btn" 
+    onClick={() => loadData(user.id)}
+    style={{ marginLeft: 'auto', flex: 'none', maxWidth: '120px' }}
+  >
+    ↻ Refresh
+  </button>
         </nav>
 
         <section className="tab-panel-container">
+
+
+
+
+        {activeTab === 'records' && (
+          <div className="history-section">
+            <div className="history-header">
+              <h2>My Medical Reports</h2>
+              <p>View diagnoses, prescriptions, and notes from your doctor</p>
+            </div>
+
+            {medicalRecords.length === 0 ? (
+              <div className="empty-state">
+                <div className="empty-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                </div>
+                <h3>No Medical Reports Yet</h3>
+                <p>Once your doctor creates a medical report, it will appear here.</p>
+              </div>
+            ) : (
+              <div className="appointments-grid">
+                {medicalRecords.map((rec: any) => (
+                  <div key={rec.id} className="appointment-card">
+                    <div className="apt-card-header">
+                      <span className="apt-id">Report #{rec.id}</span>
+                      <span className="status-pill completed">Medical Record</span>
+                    </div>
+                    
+                    <div className="apt-card-body">
+                      <div className="apt-doctor">
+                        <div className="doctor-avatar-small">
+                          {rec.doctorName?.charAt(0) || 'D'}
+                        </div>
+                        <div>
+                          <h4>Dr. {rec.doctorName}</h4>
+                          <p>{new Date(rec.createdAt).toLocaleDateString()}</p>
+                        </div>
+                      </div>
+
+                      {rec.diagnosis && (
+                        <div className="apt-notes">
+                          <strong>Diagnosis:</strong>
+                          <p>{rec.diagnosis}</p>
+                        </div>
+                      )}
+
+                      {rec.prescription && (
+                        <div className="apt-notes" style={{ marginTop: '0.75rem' }}>
+                          <strong>Prescription:</strong>
+                          <p>{rec.prescription}</p>
+                        </div>
+                      )}
+
+                      {rec.notes && (
+                        <div className="apt-notes" style={{ marginTop: '0.75rem' }}>
+                          <strong>Notes:</strong>
+                          <p>{rec.notes}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+
+
+
+
           
           {/* OVERVIEW PANEL */}
           {activeTab === 'overview' && (
@@ -462,7 +583,7 @@ export default function PatientBooking() {
                     >
                       <option value="">Choose a doctor...</option>
                       {providers.map((doc: any) => (
-                        <option key={doc.id} value={doc.id}>
+                        <option key={doc.id} value={doc.userId}>
                           Dr. {doc.name} - {doc.specialty || 'General Practice'}
                         </option>
                       ))}
@@ -561,7 +682,7 @@ export default function PatientBooking() {
                       </div>
                       <button 
                         className="select-btn"
-                        onClick={() => setForm({...form, providerId: doc.id.toString()})}
+                        onClick={() => setForm({...form, providerId: doc.userId.toString()})}
                       >
                         Select
                       </button>
@@ -677,8 +798,14 @@ export default function PatientBooking() {
               )}
             </div>
           )}
-        </section>
+          </section>
       </main>
+
+
+
+
+
+
 
       {/* Reschedule Modal */}
       {reschedule.id && (
@@ -735,3 +862,5 @@ export default function PatientBooking() {
     </div>
   );
 }
+
+

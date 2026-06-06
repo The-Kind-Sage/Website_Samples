@@ -7,7 +7,11 @@ import {
   addProvider, 
   deleteProvider,
   updateAppointmentStatus,
-  deleteAppointment
+  deleteAppointment,
+  getAllPatientsAdmin,      // ✅ NEW
+  updatePatientAdmin,       // ✅ NEW
+  deletePatientAdmin,       // ✅ NEW
+  getReportSummary          // ✅ NEW
 } from '../utils/api';
 
 export default function AdminDashboard() {
@@ -20,6 +24,15 @@ export default function AdminDashboard() {
   const [filteredAppointments, setFilteredAppointments] = useState<any[]>([]);
   const [providers, setProviders] = useState<any[]>([]);
   const [selectedProviderAppointments, setSelectedProviderAppointments] = useState<any[]>([]);
+
+
+
+const [patients, setPatients] = useState<any[]>([]);             // ✅ list of patients
+const [report, setReport] = useState<any | null>(null);          // ✅ summary report
+const [editingPatient, setEditingPatient] = useState<any | null>(null); // ✅ patient being edited
+const [showPatientModal, setShowPatientModal] = useState(false);       // ✅ edit modal toggle
+const [showPatientDeleteId, setShowPatientDeleteId] = useState<number | null>(null); // ✅ delete confirm
+
   
   const [loading, setLoading] = useState(false); 
   const [detailsLoading, setDetailsLoading] = useState(false);
@@ -81,31 +94,38 @@ export default function AdminDashboard() {
   }, [successMsg]);
 
   const loadAllData = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [aptData, provData] = await Promise.all([
-        getAllAppointments(),
-        getAllProviders()
-      ]);
+  setLoading(true);
+  setError(null);
+  try {
+    // ✅ Destructure all 4 results
+    const [aptData, provData, patientData, reportData] = await Promise.all([
+      getAllAppointments(),    // appointments
+      getAllProviders(),       // providers
+      getAllPatientsAdmin(),   // patients
+      getReportSummary()       // summary report
+    ]);
 
-      const formattedApts = (aptData || []).map((apt: any) => ({
-        ...apt,
-        displayDate: apt.startTime ? new Date(apt.startTime).toLocaleDateString() : 'N/A',
-        displayTime: apt.startTime ? new Date(apt.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A',
-        doctorName: apt.providerName || `Provider #${apt.providerId}`,
-        patientName: apt.patientName || `Patient #${apt.patientId}`,
-        status: apt.status || 'Pending'
-      }));
+    const formattedApts = (aptData || []).map((apt: any) => ({
+      ...apt,
+      displayDate: apt.startTime ? new Date(apt.startTime).toLocaleDateString() : 'N/A',
+      displayTime: apt.startTime ? new Date(apt.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A',
+      doctorName: apt.providerName || `Provider #${apt.providerId}`,
+      patientName: apt.patientName || `Patient #${apt.patientId}`,
+      status: apt.status || 'Pending'
+    }));
 
-      setAppointments(formattedApts);
-      setProviders(provData || []);
-    } catch (err: any) {
-      setError("Failed to load data. Please check if backend is running.");
-    } finally {
-      setTimeout(() => setLoading(false), 300);
-    }
-  };
+    setAppointments(formattedApts);
+    setProviders(provData || []);
+    setPatients(patientData || []);   // ✅ now defined
+    setReport(reportData || null);    // ✅ now defined
+
+  } catch (err: any) {
+    console.error('Load error:', err);
+    setError("Failed to load data. Please check if backend is running.");
+  } finally {
+    setTimeout(() => setLoading(false), 300);
+  }
+};
 
   useEffect(() => {
     let result = [...appointments];
@@ -174,6 +194,47 @@ export default function AdminDashboard() {
       setLoading(false);
     }
   };
+
+
+const handleSavePatient = async () => {
+  if (!editingPatient) return;
+  setLoading(true);
+  setError(null);
+  try {
+    await updatePatientAdmin(editingPatient.id, {
+      firstName: editingPatient.firstName,
+      lastName: editingPatient.lastName,
+      phone: editingPatient.phone,
+    });
+    setSuccessMsg('Patient updated successfully');
+    setShowPatientModal(false);
+    setEditingPatient(null);
+    await loadAllData();
+  } catch (err: any) {
+    setError('Failed to update patient: ' + (err.message || 'Unknown error'));
+  } finally {
+    setLoading(false);
+  }
+};
+
+const handleDeletePatient = async () => {
+  if (!showPatientDeleteId) return;
+  setLoading(true);
+  setError(null);
+  try {
+    await deletePatientAdmin(showPatientDeleteId);
+    setSuccessMsg('Patient deleted successfully');
+    setShowPatientDeleteId(null);
+    await loadAllData();
+  } catch (err: any) {
+    setError('Failed to delete patient: ' + (err.message || 'Unknown error'));
+  } finally {
+    setLoading(false);
+  }
+};
+
+
+
 
   const executeDelete = async () => {
     if (showDeleteConfirm === null) return;
@@ -270,7 +331,7 @@ export default function AdminDashboard() {
       <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
     </svg>
   </div>
-  MediConnect <span>Admin Panel</span>
+  MediConnect <span>Officer Panel</span>
 </div>
         <div className="nav-user">
           <div className="user-avatar">
@@ -349,20 +410,198 @@ export default function AdminDashboard() {
             </svg>
             Providers
           </button>
-          <button 
-            className="tab-link refresh-btn" 
-            onClick={loadAllData}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <polyline points="23 4 23 10 17 10" />
-              <polyline points="1 20 1 14 7 14" />
-              <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
-            </svg>
-            Refresh
-          </button>
-        </nav>
+
+
+ {/* ✅ NEW: Patients tab */}
+  <button 
+    className={activeTab === 'patients' ? 'tab-link active' : 'tab-link'} 
+    onClick={() => setActiveTab('patients')}
+  >
+    Manage Patients
+  </button>
+
+  {/* ✅ NEW: Reports tab */}
+  <button 
+    className={activeTab === 'reports' ? 'tab-link active' : 'tab-link'} 
+    onClick={() => setActiveTab('reports')}
+  >
+    Reports
+  </button>
+
+  <button
+    onClick={loadAllData}
+    disabled={loading}
+    className="ml-auto px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium flex items-center gap-2"
+  >
+    {loading ? '⟳' : '↻'} Refresh
+  </button>
+</nav>
+
+
+       
 
         <section className="tab-panel-container">
+
+
+
+          {/* REPORTS TAB - GENERATE REPORTS */}
+{!loading && activeTab === 'reports' && (
+  <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+    <h2 className="text-lg font-bold text-gray-800 mb-4">System Reports</h2>
+    {report ? (
+      <div className="grid md:grid-cols-3 gap-4">
+        <div className="overview-card">
+          <h4>Total Patients</h4>
+          <div className="stat-value">{report.totalPatients}</div>
+        </div>
+        <div className="overview-card">
+          <h4>Total Doctors</h4>
+          <div className="stat-value color-indigo">{report.totalDoctors}</div>
+        </div>
+        <div className="overview-card">
+          <h4>Total Appointments</h4>
+          <div className="stat-value color-blue">{report.totalAppointments}</div>
+        </div>
+        <div className="overview-card">
+          <h4>Completed Appointments</h4>
+          <div className="stat-value color-green">{report.completedAppointments}</div>
+        </div>
+        <div className="overview-card">
+          <h4>Cancelled Appointments</h4>
+          <div className="stat-value color-indigo">{report.cancelledAppointments}</div>
+        </div>
+      </div>
+    ) : (
+      <p className="text-gray-500">No report data available.</p>
+    )}
+  </div>
+)}
+
+
+{/* PATIENTS TAB - MANAGE PATIENTS */}
+{!loading && activeTab === 'patients' && (
+  <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="p-6 border-b border-gray-100 flex justify-between items-center">
+      <div>
+        <h2 className="text-lg font-bold text-gray-800">Manage Patients</h2>
+        <p className="text-sm text-gray-500">View, edit, and remove patient accounts</p>
+      </div>
+    </div>
+
+    <div className="overflow-x-auto">
+      {patients.length === 0 ? (
+        <p className="text-gray-500 text-center py-12">No patients found</p>
+      ) : (
+        <table className="w-full">
+          <thead className="bg-gray-50">
+            <tr>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-200">
+            {patients.map((patient: any) => (
+              <tr key={patient.id} className="hover:bg-gray-50">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#{patient.id}</td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  {patient.firstName} {patient.lastName}
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  {patient.email}
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  {patient.phone || '—'}
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm">
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => { setEditingPatient(patient); setShowPatientModal(true); }}
+                      className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium hover:bg-blue-200"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => setShowPatientDeleteId(patient.id)}
+                      className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium hover:bg-red-200"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  </div>
+)}
+
+
+
+
+{/* Patient Edit Modal */}
+{showPatientModal && editingPatient && (
+  <div className="modal-overlay-bg">
+    <div className="modal-dialog-box">
+      <div className="modal-header">
+        <h3>Edit Patient #{editingPatient.id}</h3>
+        <button className="close-modal" onClick={() => { setShowPatientModal(false); setEditingPatient(null); }}>×</button>
+      </div>
+      <div className="modal-body form-grid">
+        <div className="field">
+          <label>First Name</label>
+          <input
+            value={editingPatient.firstName || ''}
+            onChange={(e) => setEditingPatient({ ...editingPatient, firstName: e.target.value })}
+          />
+        </div>
+        <div className="field">
+          <label>Last Name</label>
+          <input
+            value={editingPatient.lastName || ''}
+            onChange={(e) => setEditingPatient({ ...editingPatient, lastName: e.target.value })}
+          />
+        </div>
+        <div className="field">
+          <label>Phone</label>
+          <input
+            value={editingPatient.phone || ''}
+            onChange={(e) => setEditingPatient({ ...editingPatient, phone: e.target.value })}
+          />
+        </div>
+      </div>
+      <div className="modal-footer">
+        <button className="btn-secondary" onClick={() => { setShowPatientModal(false); setEditingPatient(null); }}>Cancel</button>
+        <button className="btn-primary" onClick={handleSavePatient}>Save Changes</button>
+      </div>
+    </div>
+  </div>
+)}
+
+{/* Patient Delete Confirmation */}
+{showPatientDeleteId !== null && (
+  <div className="modal-overlay-bg">
+    <div className="modal-dialog-box delete-confirm">
+      <div className="modal-header">Delete Patient</div>
+      <div className="modal-body">
+        <p>Are you sure you want to delete patient <strong>#{showPatientDeleteId}</strong>?</p>
+        <p className="warning-text">⚠️ This action cannot be undone.</p>
+      </div>
+      <div className="modal-footer">
+        <button className="btn-secondary" onClick={() => setShowPatientDeleteId(null)}>Cancel</button>
+        <button className="btn-danger" onClick={handleDeletePatient}>Delete</button>
+      </div>
+    </div>
+  </div>
+)}
+
+
+
+
           
           {/* OVERVIEW PANEL */}
           {activeTab === 'overview' && (

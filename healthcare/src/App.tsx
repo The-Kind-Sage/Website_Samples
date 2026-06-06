@@ -1471,15 +1471,22 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
       onClose();
 
       // Then navigate based on role
-      if (userRole === 'ADMIN') {
-        navigate('/admin');
-      } else if (userRole === 'PROVIDER') {
-        navigate('/provider');
-      } else {
-        navigate('/book');
-      }
+     // Navigate based on role
+switch (userRole) {
+  case 'ADMIN':
+    navigate('/admin');
+    break;
+  case 'PROVIDER':
+  case 'DOCTOR':
+    navigate('/provider');
+    break;
+  case 'PATIENT':
+  default:
+    navigate('/book');
+    break;
+}
       
-    } else {
+ } else {
       // Sign up
       const res = await fetch(`${baseUrl}/signup`, {
         method: 'POST',
@@ -1781,7 +1788,7 @@ const AuthPage = ({ onClose, initialTab = 'signin' }: { onClose: () => void; ini
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    placeholder="+977 981234567890"
+                    placeholder="+977 9812345678"
                     className="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
                   />
                 </div>

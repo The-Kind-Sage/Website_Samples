@@ -15,5 +15,13 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "src"),
     },
+    
+  },
+  // TO give permission to everyone with link
+   server: {
+    allowedHosts: true,
+     proxy: {
+    '/api': 'http://localhost:8080', // Replace 3000 with your backend port
+  }
   },
 });
