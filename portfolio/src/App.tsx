@@ -51,7 +51,7 @@ import MouseSpotlight from './components/interactive/MouseSpotlight';
 import ParallaxLayer from './components/interactive/ParallaxLayer';
 import TiltCard from './components/interactive/TiltCard';
 
-const HERO_PORTRAIT = 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=750&fit=crop&crop=faces&auto=format&q=80';
+const HERO_PORTRAIT = '/uploads/images/about.jpg';
 
 import type { LucideIcon } from 'lucide-react';
 

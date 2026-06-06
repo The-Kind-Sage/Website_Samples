@@ -674,6 +674,21 @@ body,
   position: relative;
   overflow: hidden;
   border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(255, 255, 255, 0.3),
+    0 0 40px rgba(255, 255, 255, 0.15),
+    inset 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='light'] .hero-portrait-frame {
+  border-color: rgba(15, 23, 42, 0.5);
+  box-shadow:
+    0 0 8px rgba(15, 23, 42, 0.2),
+    0 0 20px rgba(15, 23, 42, 0.12),
+    0 0 40px rgba(15, 23, 42, 0.06),
+    inset 0 0 8px rgba(15, 23, 42, 0.05);
 }
 
 .hero-portrait-frame::before {
@@ -699,6 +714,129 @@ body,
 
 .hero-portrait-frame:hover img {
   transform: scale(1.04);
+}
+
+/* ─── Glowing CTA buttons ─── */
+.home-hero-cta-primary button,
+.home-hero-cta-primary a {
+  box-shadow:
+    0 0 12px rgba(139, 92, 246, 0.5),
+    0 0 28px rgba(139, 92, 246, 0.25),
+    0 0 48px rgba(139, 92, 246, 0.12);
+  transition: box-shadow 0.35s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.home-hero-cta-primary button:hover,
+.home-hero-cta-primary a:hover {
+  box-shadow:
+    0 0 16px rgba(139, 92, 246, 0.7),
+    0 0 36px rgba(139, 92, 246, 0.35),
+    0 0 60px rgba(139, 92, 246, 0.18);
+}
+
+[data-theme='light'] .home-hero-cta-primary button,
+[data-theme='light'] .home-hero-cta-primary a {
+  box-shadow:
+    0 0 12px rgba(99, 102, 241, 0.3),
+    0 0 28px rgba(99, 102, 241, 0.15),
+    0 0 48px rgba(99, 102, 241, 0.06);
+}
+
+[data-theme='light'] .home-hero-cta-primary button:hover,
+[data-theme='light'] .home-hero-cta-primary a:hover {
+  box-shadow:
+    0 0 16px rgba(99, 102, 241, 0.45),
+    0 0 36px rgba(99, 102, 241, 0.2),
+    0 0 60px rgba(99, 102, 241, 0.1);
+}
+
+.home-hero-cta-secondary button,
+.home-hero-cta-secondary a {
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.2),
+    0 0 24px rgba(255, 255, 255, 0.1),
+    0 0 40px rgba(255, 255, 255, 0.05);
+  transition: box-shadow 0.35s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.home-hero-cta-secondary button:hover,
+.home-hero-cta-secondary a:hover {
+  box-shadow:
+    0 0 14px rgba(255, 255, 255, 0.35),
+    0 0 32px rgba(255, 255, 255, 0.15),
+    0 0 52px rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='light'] .home-hero-cta-secondary button,
+[data-theme='light'] .home-hero-cta-secondary a {
+  box-shadow:
+    0 0 10px rgba(15, 23, 42, 0.12),
+    0 0 24px rgba(15, 23, 42, 0.06),
+    0 0 40px rgba(15, 23, 42, 0.03);
+}
+
+[data-theme='light'] .home-hero-cta-secondary button:hover,
+[data-theme='light'] .home-hero-cta-secondary a:hover {
+  box-shadow:
+    0 0 14px rgba(15, 23, 42, 0.2),
+    0 0 32px rgba(15, 23, 42, 0.1),
+    0 0 52px rgba(15, 23, 42, 0.05);
+}
+
+/* ─── Neon title glow ─── */
+.home-title-neon {
+  text-shadow:
+    0 0 8px rgba(236, 72, 153, 0.6),
+    0 0 20px rgba(139, 92, 246, 0.4),
+    0 0 40px rgba(99, 102, 241, 0.25);
+}
+
+[data-theme='light'] .home-title-neon {
+  text-shadow:
+    0 0 8px rgba(168, 85, 247, 0.3),
+    0 0 20px rgba(99, 102, 241, 0.2),
+    0 0 40px rgba(59, 130, 246, 0.1);
+}
+
+/* ─── Portrait frame glow pulse ─── */
+@keyframes portrait-glow-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.hero-portrait-frame {
+  animation: portrait-glow-pulse 4s ease-in-out infinite;
+}
+
+[data-theme='light'] .hero-portrait-frame {
+  animation: none;
+}
+
+/* ─── Portrait decorative lines ─── */
+.home-portrait-lines {
+  position: absolute;
+  inset: -12px;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='light'] .home-portrait-lines {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+/* ─── Floating cards glow ─── */
+.home-floating-card {
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.15),
+    0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='light'] .home-floating-card {
+  box-shadow:
+    0 0 8px rgba(15, 23, 42, 0.08),
+    0 0 20px rgba(15, 23, 42, 0.04);
 }
 
 /* ─── Staggered card entry ─── */
