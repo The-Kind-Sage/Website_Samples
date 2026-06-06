@@ -425,19 +425,6 @@ const PortfolioContent = () => {
                   <img src={heroImage} alt="Professional portrait"
                     className="w-full h-full object-cover" loading="eager" />
                 </div>
-                {/* Floating accent cards around the portrait */}
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}
-                  className={`home-floating-card home-role-card absolute -bottom-4 -left-6 glass rounded-2xl px-5 py-3 border ${tc.border} shadow-xl`}>
-                  <div className="text-xs font-mono tracking-widest opacity-50">ROLE</div>
-                  <div className="text-sm font-semibold mt-0.5">{aboutData?.role || SITE.role}</div>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5 }}
-                  className={`home-floating-card home-work-card absolute -top-3 -right-4 glass rounded-2xl px-4 py-2.5 border ${tc.border} shadow-xl`}>
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-emerald-400 avail-dot" />
-                    <span className="text-xs font-mono tracking-wider">OPEN TO WORK</span>
-                  </div>
-                </motion.div>
               </ParallaxLayer>
             </motion.div>
           </div>
