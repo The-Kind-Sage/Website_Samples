@@ -1,4 +1,5 @@
-export const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:8080/api' : '/api';
+const FALLBACK_API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:8080/api' : '/api';
+export const API_BASE = (import.meta as any).env?.VITE_API_BASE ?? FALLBACK_API_BASE;
 
 /**
  * Helper to ensure dates are in the format Java LocalDateTime expects: YYYY-MM-DDTHH:mm:ss
