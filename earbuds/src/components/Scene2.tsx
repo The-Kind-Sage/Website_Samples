@@ -24,20 +24,7 @@ export default function Scene2() {
       </div>
 
       <motion.div style={{ y, opacity, marginLeft: 'auto', marginRight: 'auto' }} className="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-        {/* Scene label */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-8 sm:mb-12 flex items-center gap-3 justify-center"
-        >
-          <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-cyber-orange" />
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-cyber-orange/70 font-medium font-[Space_Grotesk]">
-            Scene 02 — The Levitation & Split
-          </span>
-          <div className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-cyber-orange" />
-        </motion.div>
+
 
         {/* Heading */}
         <motion.h2
@@ -82,11 +69,13 @@ export default function Scene2() {
 
               {/* Floating animation */}
               <div style={{ animation: 'float 6s ease-in-out infinite' }}>
-                <img
-                  src="/images/earbuds-floating.png"
-                  alt="AURORA Earbuds Levitating"
-                  className="w-full max-w-lg xl:max-w-xl mx-auto h-auto object-contain drop-shadow-[0_25px_60px_rgba(0,212,170,0.2)]"
-                />
+                <div className="relative w-full max-w-lg xl:max-w-xl mx-auto" style={{ maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 35%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 35%, transparent 100%)' }}>
+                  <img
+                    src="/images/earbuds-floating.png"
+                    alt="AURORA Earbuds Levitating"
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
               </div>
 
               {/* Magnetic field rings */}
@@ -120,11 +109,13 @@ export default function Scene2() {
               </div>
 
               <div style={{ animation: 'float 8s ease-in-out infinite' }}>
-                <img
-                  src="/images/earbud-exploded.png"
-                  alt="AURORA Deconstructed View"
-                  className="w-full max-w-lg xl:max-w-xl mx-auto h-auto object-contain drop-shadow-[0_25px_60px_rgba(255,107,44,0.12)]"
-                />
+                <div className="relative w-full max-w-lg xl:max-w-xl mx-auto" style={{ maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 35%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 35%, transparent 100%)' }}>
+                  <img
+                    src="/images/earbud-exploded.png"
+                    alt="AURORA Deconstructed View"
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
               </div>
 
 
@@ -132,26 +123,7 @@ export default function Scene2() {
           </motion.div>
         </div>
 
-        {/* Camera metadata strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="mt-20 sm:mt-28 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
-        >
-          {[
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 11-6.219-8.56"/><polyline points="21 3 21 9 15 9"/></svg>), label: '45° Orbital', color: 'text-cyber-orange/60' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>), label: '180° Rotation', color: 'text-teal/60' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>), label: 'Ray Traced', color: 'text-white/40' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>), label: '0:03 — 0:07', color: 'text-copper/60' },
-          ].map((item, i) => (
-            <span key={i} className={`flex items-center gap-2 text-[10px] sm:text-xs ${item.color} font-mono`}>
-              {item.icon}
-              {item.label}
-            </span>
-          ))}
-        </motion.div>
+
       </motion.div>
     </section>
   );

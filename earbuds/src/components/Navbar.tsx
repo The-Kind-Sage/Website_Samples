@@ -27,7 +27,7 @@ export default function Navbar() {
               <circle cx="12" cy="14" r="2" fill="currentColor" />
             </svg>
           </div>
-          <span className="text-white font-bold text-base sm:text-lg tracking-[0.15em] font-[Space_Grotesk]">
+          <span className="text-white font-bold text-base sm:text-lg tracking-[0.15em] font-[Space_Grotesk] leading-none">
             AURORA
           </span>
         </a>
@@ -49,7 +49,7 @@ export default function Navbar() {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="hidden md:block px-5 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-teal to-teal-dark text-black hover:shadow-[0_0_30px_rgba(0,212,170,0.3)] transition-shadow duration-300"
+          className="hidden md:block px-5 py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-teal to-teal-dark text-black leading-none hover:shadow-[0_0_30px_rgba(0,212,170,0.3)] transition-shadow duration-300"
         >
           Pre-Order
         </motion.button>

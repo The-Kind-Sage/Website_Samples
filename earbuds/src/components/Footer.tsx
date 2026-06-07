@@ -41,7 +41,7 @@ export default function Footer() {
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-3">
               <div className="h-px w-10 bg-gradient-to-r from-transparent to-teal/40" />
-              <span className="text-xs uppercase tracking-[0.3em] text-teal/60 font-[Space_Grotesk]">
+              <span className="text-xs uppercase tracking-[0.3em] text-teal/60 font-[Space_Grotesk] leading-none">
                 Ready to experience it
               </span>
               <div className="h-px w-10 bg-gradient-to-l from-transparent to-teal/40" />
@@ -63,14 +63,14 @@ export default function Footer() {
               <motion.button
                 whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(0,212,170,0.3)' }}
                 whileTap={{ scale: 0.97 }}
-                className="px-10 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base tracking-wide whitespace-nowrap"
+                className="px-10 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base tracking-wide leading-none whitespace-nowrap"
               >
                 Pre-Order — $299
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-10 py-4 rounded-full border border-white/10 text-white/50 font-medium text-base hover:bg-white/[0.05] transition-colors whitespace-nowrap"
+                className="px-10 py-4 rounded-full border border-white/10 text-white/50 font-medium text-base leading-none hover:bg-white/[0.05] transition-colors whitespace-nowrap"
               >
                 Join Waitlist
               </motion.button>
@@ -138,7 +138,7 @@ export default function Footer() {
               transition={{ duration: 0.6, delay: 0.1 * (ci + 1) }}
             >
               <h4
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50 font-[Space_Grotesk]"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50 font-[Space_Grotesk] leading-none"
                 style={{ marginBottom: '28px' }}
               >
                 {category}
@@ -148,7 +148,7 @@ export default function Footer() {
                   <li key={li}>
                     <a
                       href={link.href}
-                      className="text-sm sm:text-base text-white/35 hover:text-teal transition-colors duration-200"
+                      className="text-sm sm:text-base text-white/35 leading-relaxed hover:text-teal transition-colors duration-200"
                     >
                       {link.label}
                     </a>
@@ -180,7 +180,7 @@ export default function Footer() {
             </div>
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-teal/50 animate-pulse" />
-              <span className="text-xs text-white/20 font-mono">
+              <span className="text-xs text-white/20 font-[Space_Grotesk] leading-none">
                 Photorealistic · Ray Traced · 60fps
               </span>
             </div>

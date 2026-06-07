@@ -52,7 +52,7 @@ export default function HeroSection() {
           className="mb-6 sm:mb-8 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm"
         >
           <span className="w-2 h-2 rounded-full bg-teal animate-pulse" />
-          <span className="text-[10px] sm:text-xs text-white/50 uppercase tracking-[0.2em] font-[Space_Grotesk]">
+          <span className="text-[10px] sm:text-xs text-white/50 uppercase tracking-[0.2em] font-[Space_Grotesk] leading-none">
             Premium Wireless Earbuds
           </span>
         </motion.div>
@@ -90,7 +90,7 @@ export default function HeroSection() {
             href="#scene1"
             whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(0,212,170,0.3)' }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-semibold text-sm tracking-wide inline-flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-semibold text-sm tracking-wide leading-none inline-flex items-center justify-center gap-2"
           >
             <span>Experience the Reveal</span>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -100,7 +100,7 @@ export default function HeroSection() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/10 text-white/60 font-medium text-sm tracking-wide hover:bg-white/5 transition-colors"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/10 text-white/60 font-medium text-sm tracking-wide leading-none hover:bg-white/5 transition-colors"
           >
             Pre-Order — $299
           </motion.button>
@@ -121,14 +121,13 @@ export default function HeroSection() {
             <div className="w-[50%] h-[50%] bg-cyber-orange/[0.04] rounded-full blur-[100px] translate-x-[20%]" />
           </div>
 
-          <img
-            src="/images/case-open.png"
-            alt="AURORA"
-            className="relative w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto h-auto object-contain drop-shadow-[0_40px_100px_rgba(0,212,170,0.15)]"
-          />
-
-          {/* Reflective floor */}
-          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black via-black/80 to-transparent" />
+          <div className="relative w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto" style={{ maskImage: 'radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 100%)' }}>
+            <img
+              src="/images/case-open.png"
+              alt="AURORA"
+              className="w-full h-auto object-contain"
+            />
+          </div>
         </motion.div>
       </div>
 
@@ -139,7 +138,7 @@ export default function HeroSection() {
         transition={{ duration: 1, delay: 2.8 }}
         className="relative z-10 mt-10 sm:mt-14 flex items-center justify-center gap-3 w-full max-w-sm px-4"
       >
-        <span className="text-[10px] text-white/30 font-mono shrink-0">0:00</span>
+        <span className="text-[10px] text-white/30 font-[Space_Grotesk] leading-none shrink-0">0:00</span>
         <div className="relative flex-1 h-0.5 bg-white/10 rounded-full overflow-hidden">
           <motion.div
             className="absolute left-0 top-0 h-full bg-gradient-to-r from-teal to-cyber-orange rounded-full"
@@ -147,23 +146,7 @@ export default function HeroSection() {
             transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
           />
         </div>
-        <span className="text-[10px] text-white/30 font-mono shrink-0">0:15</span>
-      </motion.div>
-
-      {/* Scene indicators */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 3 }}
-        className="relative z-10 mt-6 flex justify-center gap-4 sm:gap-8 text-[9px] sm:text-[10px] text-white/20 uppercase tracking-[0.15em] sm:tracking-widest"
-      >
-        <span>Monolith</span>
-        <span className="text-white/10">·</span>
-        <span>Levitation</span>
-        <span className="text-white/10">·</span>
-        <span>Sonic Blast</span>
-        <span className="text-white/10">·</span>
-        <span>Hero</span>
+        <span className="text-[10px] text-white/30 font-[Space_Grotesk] leading-none shrink-0">0:15</span>
       </motion.div>
 
       {/* Scroll indicator */}
@@ -173,7 +156,7 @@ export default function HeroSection() {
         transition={{ delay: 3.5 }}
         className="relative z-10 mt-10 sm:mt-14 mb-6 flex flex-col items-center gap-3"
       >
-        <span className="text-[9px] text-white/25 uppercase tracking-[0.3em]">Scroll to explore</span>
+        <span className="text-[9px] text-white/25 uppercase tracking-[0.3em] font-[Space_Grotesk] leading-none">Scroll to explore</span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}

@@ -33,20 +33,7 @@ export default function Scene3() {
       </div>
 
       <motion.div style={{ y, opacity, marginLeft: 'auto', marginRight: 'auto' }} className="relative z-10 flex flex-col items-center w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Scene label */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-8 sm:mb-12 flex items-center justify-center gap-3"
-        >
-          <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-teal-glow" />
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-teal-glow/70 font-medium font-[Space_Grotesk]">
-            Scene 03 — The Sonic Blast
-          </span>
-          <div className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-teal-glow" />
-        </motion.div>
+
 
         {/* Heading */}
         <motion.h2
@@ -99,20 +86,22 @@ export default function Scene3() {
           />
 
           {/* Earbud image — LARGE */}
-          <motion.img
-            src="/images/earbud-front.png"
-            alt="AURORA Sonic Blast"
-            className="relative w-full max-w-xl sm:max-w-2xl lg:max-w-3xl xl:max-w-4xl mx-auto h-auto object-contain z-10 drop-shadow-[0_20px_60px_rgba(0,212,170,0.12)]"
-            animate={hasBlasted ? {
-              x: [0, -4, 4, -2, 2, 0],
-              y: [0, -2, 2, -1, 1, 0],
-            } : {}}
-            transition={{
-              duration: 0.4,
-              repeat: hasBlasted ? Infinity : 0,
-              repeatDelay: 3,
-            }}
-          />
+          <div className="relative w-full max-w-xl sm:max-w-2xl lg:max-w-3xl xl:max-w-4xl mx-auto z-10" style={{ maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 35%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 35%, transparent 100%)' }}>
+            <motion.img
+              src="/images/earbud-front.png"
+              alt="AURORA Sonic Blast"
+              className="w-full h-auto object-contain"
+              animate={hasBlasted ? {
+                x: [0, -4, 4, -2, 2, 0],
+                y: [0, -2, 2, -1, 1, 0],
+              } : {}}
+              transition={{
+                duration: 0.4,
+                repeat: hasBlasted ? Infinity : 0,
+                repeatDelay: 3,
+              }}
+            />
+          </div>
 
           {/* Geometric soundwave overlay */}
           <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
@@ -154,7 +143,7 @@ export default function Scene3() {
             { value: '24-bit', label: 'Hi-Res Audio' },
             { value: '360°', label: 'Spatial Audio' },
           ].map((feat, i) => (
-            <div key={i} className="text-center p-4 sm:p-6 rounded-xl border border-white/[0.04] bg-white/[0.01]">
+            <div key={i} className="text-center p-5 sm:p-8 rounded-xl border border-white/[0.04] bg-white/[0.01]">
               <p className="text-xl sm:text-2xl font-bold font-[Space_Grotesk] bg-gradient-to-r from-teal to-teal-glow bg-clip-text text-transparent">
                 {feat.value}
               </p>
@@ -163,26 +152,7 @@ export default function Scene3() {
           ))}
         </motion.div>
 
-        {/* Camera metadata */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="mt-20 sm:mt-28 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
-        >
-          {[
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>), label: 'Strobe Flash', color: 'text-cyber-orange/60' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>), label: 'Frontal Macro', color: 'text-teal/60' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12c0 0 2-4 5-4s4 4 5 4 2-4 5-4 5 4 5 4"/></svg>), label: 'Bass Impact', color: 'text-white/40' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>), label: '0:07 — 0:11', color: 'text-copper/60' },
-          ].map((item, i) => (
-            <span key={i} className={`flex items-center gap-2 text-[10px] sm:text-xs ${item.color} font-mono`}>
-              {item.icon}
-              {item.label}
-            </span>
-          ))}
-        </motion.div>
+
       </motion.div>
     </section>
   );

@@ -32,20 +32,7 @@ export default function Scene4() {
       </motion.div>
 
       <motion.div style={{ y, opacity, marginLeft: 'auto', marginRight: 'auto' }} className="relative z-10 flex flex-col items-center w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Scene label */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-8 sm:mb-12 flex items-center justify-center gap-3"
-        >
-          <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-white/30" />
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-white/50 font-medium font-[Space_Grotesk]">
-            Scene 04 — The Hero Lineup
-          </span>
-          <div className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-white/30" />
-        </motion.div>
+
 
         {/* Hero product — FULL WIDTH */}
         <motion.div
@@ -63,11 +50,13 @@ export default function Scene4() {
             <div className="w-[30%] h-[30%] bg-teal/[0.04] rounded-full blur-[80px]" />
           </div>
 
-          <img
-            src="/images/hero-final.jpeg"
-            alt="AURORA Hero Shot"
-            className="w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl mx-auto h-auto object-contain drop-shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
-          />
+          <div className="relative w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl mx-auto" style={{ maskImage: 'radial-gradient(ellipse 90% 85% at 50% 45%, black 30%, transparent 95%)', WebkitMaskImage: 'radial-gradient(ellipse 90% 85% at 50% 45%, black 30%, transparent 95%)' }}>
+            <img
+              src="/images/hero-final.jpeg"
+              alt="AURORA Hero Shot"
+              className="w-full h-auto object-contain"
+            />
+          </div>
 
           {/* Reflection */}
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[70%] h-16 sm:h-24 bg-gradient-to-b from-white/[0.02] to-transparent blur-sm rounded-full" />
@@ -91,7 +80,7 @@ export default function Scene4() {
             whileInView={{ opacity: 1, letterSpacing: '0.3em' }}
             viewport={{ once: true }}
             transition={{ duration: 1.5, delay: 0.8 }}
-            className="text-base sm:text-lg md:text-xl text-white/45 font-light mt-4 sm:mt-6 uppercase tracking-[0.3em] font-[Space_Grotesk]"
+            className="text-base sm:text-lg md:text-xl text-white/45 font-light mt-5 sm:mt-7 uppercase tracking-[0.3em] font-[Space_Grotesk] leading-relaxed"
           >
             Sound Unbound
           </motion.p>
@@ -103,44 +92,25 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="mt-12 sm:mt-20 flex flex-col sm:flex-row gap-4 sm:gap-5 items-center"
+          className="mt-14 sm:mt-22 flex flex-col sm:flex-row gap-4 sm:gap-5 items-center"
         >
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 50px rgba(0,212,170,0.3)' }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-sm sm:text-base tracking-wide"
+            className="w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-sm sm:text-base tracking-wide leading-none"
           >
             Pre-Order Now — $299
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-10 py-4 rounded-full border border-white/10 text-white/50 font-medium text-sm sm:text-base hover:bg-white/5 transition-colors"
+            className="w-full sm:w-auto px-10 py-4 rounded-full border border-white/10 text-white/50 font-medium text-sm sm:text-base leading-none hover:bg-white/5 transition-colors"
           >
             Watch Full Animation
           </motion.button>
         </motion.div>
 
-        {/* Camera metadata */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 1.2 }}
-          className="mt-20 sm:mt-28 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
-        >
-          {[
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>), label: 'Premium Spotlight', color: 'text-white/30' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>), label: 'Symmetrical', color: 'text-white/30' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>), label: 'Eye-Level', color: 'text-white/30' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>), label: '0:11 — 0:15', color: 'text-white/30' },
-          ].map((item, i) => (
-            <span key={i} className={`flex items-center gap-2 text-[10px] sm:text-xs ${item.color} font-mono`}>
-              {item.icon}
-              {item.label}
-            </span>
-          ))}
-        </motion.div>
+
       </motion.div>
     </section>
   );

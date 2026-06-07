@@ -28,20 +28,7 @@ export default function Scene1() {
       <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-obsidian-light/20 to-transparent" />
 
       <motion.div style={{ y, opacity, scale, marginLeft: 'auto', marginRight: 'auto' }} className="relative z-10 flex flex-col items-center w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Scene label */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-8 sm:mb-12 flex items-center justify-center gap-3"
-        >
-          <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-teal" />
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-teal/70 font-medium font-[Space_Grotesk]">
-            Scene 01 — The Monolith Rise
-          </span>
-          <div className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-teal" />
-        </motion.div>
+
 
         {/* Scene heading */}
         <motion.h2
@@ -81,16 +68,18 @@ export default function Scene1() {
             <div className="w-[70%] h-[50%] bg-teal/[0.08] rounded-full blur-[100px]" />
           </div>
 
-          <motion.img
-            src="/images/case-closed.png"
-            alt="AURORA Charging Case"
-            className="relative w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl mx-auto h-auto object-contain drop-shadow-[0_30px_80px_rgba(0,212,170,0.15)]"
-            whileInView={{
-              filter: ['brightness(0.2)', 'brightness(1)'],
-            }}
-            viewport={{ once: true }}
-            transition={{ duration: 2.5, ease: 'easeOut' }}
-          />
+          <div className="relative w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl mx-auto" style={{ maskImage: 'radial-gradient(ellipse 85% 80% at 50% 50%, black 35%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 85% 80% at 50% 50%, black 35%, transparent 100%)' }}>
+            <motion.img
+              src="/images/case-closed.png"
+              alt="AURORA Charging Case"
+              className="w-full h-auto object-contain"
+              whileInView={{
+                filter: ['brightness(0.2)', 'brightness(1)'],
+              }}
+              viewport={{ once: true }}
+              transition={{ duration: 2.5, ease: 'easeOut' }}
+            />
+          </div>
 
           {/* LED pulse indicator */}
           <motion.div
@@ -116,26 +105,7 @@ export default function Scene1() {
           />
         </motion.div>
 
-        {/* Camera metadata strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="mt-20 sm:mt-28 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
-        >
-          {[
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>), label: 'ECU Macro', color: 'text-teal/60' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>), label: '85mm f/1.4', color: 'text-white/40' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>), label: '60fps', color: 'text-cyber-orange/60' },
-            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>), label: '0:00 — 0:03', color: 'text-copper/60' },
-          ].map((item, i) => (
-            <span key={i} className={`flex items-center gap-2 text-[10px] sm:text-xs ${item.color} font-mono`}>
-              {item.icon}
-              {item.label}
-            </span>
-          ))}
-        </motion.div>
+
       </motion.div>
     </section>
   );

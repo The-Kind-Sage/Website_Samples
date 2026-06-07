@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 const features = [
   {
     number: '01',
-    icon: (<svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>),
+    icon: (<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>),
     title: 'Adaptive ANC',
     description: 'AI-powered noise cancellation that learns your environment and adjusts in real-time for pure, uninterrupted sound.',
     stat: '40dB',
@@ -17,7 +17,7 @@ const features = [
   },
   {
     number: '02',
-    icon: (<svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>),
+    icon: (<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>),
     title: '8-Hour Playback',
     description: 'All-day battery with 32 extra hours in the case. 10-minute fast charge = 2 hours of playback.',
     stat: '40h',
@@ -30,7 +30,7 @@ const features = [
   },
   {
     number: '03',
-    icon: (<svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><path d="M2 12h20"/></svg>),
+    icon: (<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><path d="M2 12h20"/></svg>),
     title: 'Spatial Audio 360°',
     description: 'Head-tracked spatial audio with dynamic positioning for a cinema-grade immersive experience.',
     stat: '360°',
@@ -43,7 +43,7 @@ const features = [
   },
   {
     number: '04',
-    icon: (<svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6.5 6.5l11 11"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M8.5 8.5l7 7"/><circle cx="12" cy="12" r="1"/></svg>),
+    icon: (<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6.5 6.5l11 11"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M8.5 8.5l7 7"/><circle cx="12" cy="12" r="1"/></svg>),
     title: 'Seamless Multi-Connect',
     description: 'Bluetooth 5.4 LE Audio — instant switching between phone, laptop, and tablet with zero lag.',
     stat: '5.4',
@@ -56,7 +56,7 @@ const features = [
   },
   {
     number: '05',
-    icon: (<svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>),
+    icon: (<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>),
     title: 'IPX5 Rated',
     description: 'Sweat, rain, intense workouts — sealed precision engineering built for every environment.',
     stat: 'IPX5',
@@ -69,7 +69,7 @@ const features = [
   },
   {
     number: '06',
-    icon: (<svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>),
+    icon: (<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>),
     title: 'Crystal Voice Calls',
     description: '6-mic array with AI suppression — your voice cuts through clearly even in the loudest environments.',
     stat: '6×',
@@ -137,12 +137,12 @@ function FeatureCard({
       <div
         className="relative h-full rounded-3xl overflow-hidden"        style={{
           background: hovered
-            ? `${feature.bgGlow}, #0f0f0f`
-            : '#0c0c0c',
+            ? `${feature.bgGlow}, linear-gradient(135deg, #0f0f0f 0%, #0a0a0a 100%)`
+            : 'linear-gradient(135deg, #0d0d0d 0%, #0a0a0a 100%)',
           border: `1px solid ${hovered ? feature.border : 'rgba(255,255,255,0.06)'}`,
           boxShadow: hovered
             ? `0 30px 80px -20px ${feature.glow}, inset 0 1px 0 rgba(255,255,255,0.06)`
-            : 'inset 0 1px 0 rgba(255,255,255,0.03)',
+            : `0 8px 32px -8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04)`,
           transition: 'background 0.5s ease, border-color 0.3s ease, box-shadow 0.5s ease',
         }}
       >
@@ -164,93 +164,80 @@ function FeatureCard({
           style={{ background: `linear-gradient(90deg, transparent, ${feature.accent}, transparent)` }}
         />
 
-        <div className={`relative z-10 flex flex-col justify-between h-full ${large ? 'p-10 sm:p-12' : 'p-7 sm:p-8'}`}>
+        <div className={`relative z-10 flex flex-col items-center justify-center h-full text-center ${large ? 'p-11 sm:p-14 gap-6' : 'p-9 sm:p-11 gap-5'}`}>
 
-          {/* Top row: icon + tag + number */}
-          <div className="flex items-start justify-between mb-6">
-            {/* Icon bubble */}
-            <motion.div
-              className="flex items-center justify-center rounded-2xl text-white/60"
-              animate={{
-                background: hovered
-                  ? `radial-gradient(circle, ${feature.glow}, rgba(255,255,255,0.06))`
-                  : 'rgba(255,255,255,0.05)',
-                borderColor: hovered ? feature.border : 'rgba(255,255,255,0.07)',
-                color: hovered ? feature.accent : 'rgba(255,255,255,0.6)',
-              }}
-              transition={{ duration: 0.4 }}
-              style={{
-                width: large ? 64 : 52,
-                height: large ? 64 : 52,
-                border: '1px solid',
-              }}
-            >
-              {feature.icon}
-            </motion.div>
+          {/* Icon bubble — centered */}
+          <motion.div
+            className="flex items-center justify-center rounded-2xl mb-2"
+            animate={{
+              background: hovered
+                ? `radial-gradient(circle, ${feature.glow}, rgba(255,255,255,0.08))`
+                : `${feature.glow.replace('0.18', '0.08')}`,
+              borderColor: hovered ? feature.border : `${feature.border.replace('0.25', '0.15')}`,
+              color: hovered ? '#fff' : feature.accent,
+            }}
+            transition={{ duration: 0.4 }}
+            style={{
+              width: large ? 60 : 48,
+              height: large ? 60 : 48,
+              border: '1px solid',
+            }}
+          >
+            {feature.icon}
+          </motion.div>
 
-            {/* Tag + number stack */}
-            <div className="flex flex-col items-end gap-1.5">
-              <span
-                className="text-[10px] font-mono tracking-[0.15em]"
-                style={{ color: hovered ? feature.accent : 'rgba(255,255,255,0.12)', transition: 'color 0.3s' }}
-              >
-                {feature.number}
-              </span>
-              <span
-                className="text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 rounded-full border"
-                style={{
-                  color: hovered ? feature.accent : 'rgba(255,255,255,0.25)',
-                  borderColor: hovered ? feature.border : 'rgba(255,255,255,0.08)',
-                  background: hovered ? feature.glow : 'transparent',
-                  transition: 'all 0.3s ease',
-                }}
-              >
-                {feature.tag}
-              </span>
-            </div>
-          </div>
+          {/* Tag — centered */}
+          <span
+            className="text-[10px] uppercase tracking-[0.12em] px-3 py-1 rounded-full border"
+            style={{
+              color: hovered ? feature.accent : 'rgba(255,255,255,0.25)',
+              borderColor: hovered ? feature.border : 'rgba(255,255,255,0.08)',
+              background: hovered ? feature.glow : 'transparent',
+              transition: 'all 0.3s ease',
+            }}
+          >
+            {feature.tag}
+          </span>
 
-          {/* Title */}
+          {/* Title — centered */}
           <h3
-            className={`font-bold font-[Space_Grotesk] leading-tight mb-3 transition-colors duration-300 ${large ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'}`}
-            style={{ color: hovered ? '#fff' : 'rgba(255,255,255,0.85)' }}
+            className={`font-bold font-[Space_Grotesk] leading-tight transition-colors duration-300 ${large ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'}`}
+            style={{ color: hovered ? '#fff' : 'rgba(255,255,255,0.88)' }}
           >
             {feature.title}
           </h3>
 
-          {/* Description */}
+          {/* Description — centered */}
           <p
-            className={`leading-relaxed mb-8 transition-colors duration-300 ${large ? 'text-base' : 'text-sm'}`}
-            style={{ color: hovered ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.3)' }}
+            className={`leading-relaxed max-w-[260px] transition-colors duration-300 ${large ? 'text-sm' : 'text-[13px]'}`}
+            style={{ color: hovered ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.32)' }}
           >
             {feature.description}
           </p>
 
-          {/* Stat block at bottom */}
-          <div>
+          {/* Stat block — centered */}
+          <div className="mt-auto flex flex-col items-center gap-1 pt-4">
             <div
-              className="h-px mb-5"
+              className="w-12 h-px"
               style={{
                 background: hovered
-                  ? `linear-gradient(90deg, ${feature.accent}50, transparent)`
+                  ? `linear-gradient(90deg, transparent, ${feature.accent}60, transparent)`
                   : 'rgba(255,255,255,0.06)',
                 transition: 'background 0.4s ease',
               }}
             />
-            <div className="flex items-baseline gap-2">
-              <span
-                className={`font-bold font-[Space_Grotesk] leading-none transition-all duration-300 ${large ? 'text-5xl sm:text-6xl' : 'text-4xl'}`}
-                style={{ color: hovered ? feature.accent : 'rgba(255,255,255,0.15)' }}
-              >
-                {feature.stat}
-              </span>
-              <span
-                className="text-xs uppercase tracking-[0.12em] transition-colors duration-300"
-                style={{ color: hovered ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.18)' }}
-              >
-                {feature.statLabel}
-              </span>
-            </div>
+            <span
+              className={`font-bold font-[Space_Grotesk] leading-none transition-all duration-300 ${large ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'}`}
+              style={{ color: hovered ? feature.accent : 'rgba(255,255,255,0.12)' }}
+            >
+              {feature.stat}
+            </span>
+            <span
+              className="text-[11px] sm:text-xs uppercase tracking-[0.12em] transition-colors duration-300"
+              style={{ color: hovered ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.15)' }}
+            >
+              {feature.statLabel}
+            </span>
           </div>
         </div>
       </div>
@@ -268,18 +255,22 @@ export default function FeaturesSection() {
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-            opacity: 0.6,
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+            opacity: 0.7,
           }}
         />
-        {/* Central glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(0,212,170,0.06) 0%, transparent 70%)', filter: 'blur(60px)' }} />
+        {/* Central teal glow */}
+        <div className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[800px] rounded-full"
+          style={{ background: 'radial-gradient(ellipse, rgba(0,212,170,0.08) 0%, transparent 60%)', filter: 'blur(80px)' }} />
+        {/* Bottom orange accent */}
+        <div className="absolute bottom-[10%] right-[15%] w-[600px] h-[500px] rounded-full"
+          style={{ background: 'radial-gradient(ellipse, rgba(255,107,44,0.05) 0%, transparent 65%)', filter: 'blur(60px)' }} />
+        {/* Top line accent */}
         <div className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: 'linear-gradient(90deg, transparent, rgba(0,212,170,0.2), transparent)' }} />
+          style={{ background: 'linear-gradient(90deg, transparent, rgba(0,212,170,0.25), transparent)' }} />
         <div className="absolute bottom-0 left-0 right-0 h-px"
-          style={{ background: 'linear-gradient(90deg, transparent, rgba(0,212,170,0.1), transparent)' }} />
+          style={{ background: 'linear-gradient(90deg, transparent, rgba(0,212,170,0.12), transparent)' }} />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8" style={{ margin: '0 auto' }}>
@@ -295,7 +286,7 @@ export default function FeaturesSection() {
         >
           <div className="inline-flex items-center gap-3" style={{ marginBottom: '24px' }}>
             <div className="h-px w-12 bg-gradient-to-r from-transparent to-teal/50" />
-            <span className="text-xs uppercase tracking-[0.3em] text-teal/60 font-medium font-[Space_Grotesk]">
+            <span className="text-xs uppercase tracking-[0.3em] text-teal/60 font-medium font-[Space_Grotesk] leading-none">
               Why AURORA
             </span>
             <div className="h-px w-12 bg-gradient-to-l from-transparent to-teal/50" />
@@ -347,7 +338,7 @@ export default function FeaturesSection() {
         {/* Desktop bento */}
         <div
           className="hidden md:grid gap-6 sm:gap-7"
-          style={{ gridTemplateColumns: 'repeat(3, 1fr)', gridAutoRows: 'auto' }}
+          style={{ gridTemplateColumns: 'repeat(3, 1fr)', gridAutoRows: 'minmax(300px, 1fr)' }}
         >
           {/* Card 01 — tall hero card (col 1, rows 1-2) */}
           <div style={{ gridColumn: '1', gridRow: '1 / 3' }}>
@@ -385,7 +376,9 @@ export default function FeaturesSection() {
         {/* Mobile: simple 1-col stack */}
         <div className="flex flex-col gap-6 md:hidden">
           {features.map((f, i) => (
-            <FeatureCard key={i} feature={f} index={i} />
+            <div key={i} style={{ minHeight: '320px' }}>
+              <FeatureCard feature={f} index={i} />
+            </div>
           ))}
         </div>
 
@@ -399,13 +392,13 @@ export default function FeaturesSection() {
           style={{ marginTop: '100px', gap: '24px' }}
         >
           <div className="h-px w-40" style={{ background: 'linear-gradient(90deg, transparent, rgba(0,212,170,0.3), transparent)' }} />
-          <p className="text-sm text-white/30 font-[Space_Grotesk] tracking-widest uppercase">
+          <p className="text-sm text-white/30 font-[Space_Grotesk] tracking-widest uppercase leading-none">
             All features. Zero compromise.
           </p>
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 60px rgba(0,212,170,0.3)' }}
             whileTap={{ scale: 0.97 }}
-            className="px-12 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base tracking-wide"
+            className="px-12 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base tracking-wide leading-none"
           >
             Pre-Order Now — $299
           </motion.button>
@@ -473,60 +466,60 @@ function WideFeatureCard({ feature, index }: { feature: (typeof features)[0]; in
           style={{ background: `linear-gradient(90deg, transparent 10%, ${feature.accent}, transparent 90%)` }}
         />
 
-        <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
-          {/* Left: icon + title + desc */}
-          <div className="flex items-start gap-6 flex-1">
-            <motion.div
-              className="shrink-0 flex items-center justify-center rounded-2xl text-white/60"
-              animate={{
-                background: hovered ? `radial-gradient(circle, ${feature.glow}, rgba(255,255,255,0.05))` : 'rgba(255,255,255,0.05)',
-                borderColor: hovered ? feature.border : 'rgba(255,255,255,0.07)',
-                color: hovered ? feature.accent : 'rgba(255,255,255,0.6)',
-              }}
-              style={{ width: 72, height: 72, border: '1px solid' }}
-            >
-              {feature.icon}
-            </motion.div>
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <h3
-                  className="text-2xl sm:text-3xl font-bold font-[Space_Grotesk] transition-colors duration-300"
-                  style={{ color: hovered ? '#fff' : 'rgba(255,255,255,0.85)' }}
-                >
-                  {feature.title}
-                </h3>
-                <span
-                  className="text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 rounded-full border"
-                  style={{
-                    color: hovered ? feature.accent : 'rgba(255,255,255,0.25)',
-                    borderColor: hovered ? feature.border : 'rgba(255,255,255,0.08)',
-                    background: hovered ? feature.glow : 'transparent',
-                    transition: 'all 0.3s',
-                  }}
-                >
-                  {feature.tag}
-                </span>
-              </div>
-              <p
-                className="text-base leading-relaxed max-w-xl transition-colors duration-300"
-                style={{ color: hovered ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.3)' }}
+        <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12 text-center">
+          {/* Icon */}
+          <motion.div
+            className="shrink-0 flex items-center justify-center rounded-2xl"
+            animate={{
+              background: hovered ? `radial-gradient(circle, ${feature.glow}, rgba(255,255,255,0.06))` : `${feature.glow.replace('0.18', '0.08')}`,
+              borderColor: hovered ? feature.border : `${feature.border.replace('0.25', '0.15')}`,
+              color: hovered ? '#fff' : feature.accent,
+            }}
+            style={{ width: 56, height: 56, border: '1px solid' }}
+          >
+            {feature.icon}
+          </motion.div>
+
+          {/* Text content */}
+          <div className="flex-1">
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <h3
+                className="text-xl sm:text-2xl font-bold font-[Space_Grotesk] transition-colors duration-300"
+                style={{ color: hovered ? '#fff' : 'rgba(255,255,255,0.88)' }}
               >
-                {feature.description}
-              </p>
+                {feature.title}
+              </h3>
+              <span
+                className="text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 rounded-full border"
+                style={{
+                  color: hovered ? feature.accent : 'rgba(255,255,255,0.25)',
+                  borderColor: hovered ? feature.border : 'rgba(255,255,255,0.08)',
+                  background: hovered ? feature.glow : 'transparent',
+                  transition: 'all 0.3s',
+                }}
+              >
+                {feature.tag}
+              </span>
             </div>
+            <p
+              className="text-[13px] leading-relaxed max-w-xl mx-auto transition-colors duration-300"
+              style={{ color: hovered ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.32)' }}
+            >
+              {feature.description}
+            </p>
           </div>
 
-          {/* Right: big stat */}
-          <div className="shrink-0 text-right">
+          {/* Stat */}
+          <div className="shrink-0">
             <div
-              className="text-6xl sm:text-7xl font-bold font-[Space_Grotesk] leading-none transition-all duration-300"
+              className="text-5xl sm:text-6xl font-bold font-[Space_Grotesk] leading-none transition-all duration-300"
               style={{ color: hovered ? feature.accent : 'rgba(255,255,255,0.12)' }}
             >
               {feature.stat}
             </div>
             <div
               className="text-xs uppercase tracking-[0.15em] mt-2 transition-colors duration-300"
-              style={{ color: hovered ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.18)' }}
+              style={{ color: hovered ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.15)' }}
             >
               {feature.statLabel}
             </div>
