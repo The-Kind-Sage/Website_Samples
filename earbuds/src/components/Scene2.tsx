@@ -15,7 +15,7 @@ export default function Scene2() {
     <section
       ref={ref}
       id="scene2"
-      className="relative min-h-screen py-24 sm:py-36 overflow-hidden"
+      className="relative min-h-[110vh] py-32 sm:py-48 overflow-hidden"
     >
       {/* Ambient lighting */}
       <div className="absolute inset-0 pointer-events-none">
@@ -30,7 +30,7 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-3 sm:mb-5 flex items-center gap-3 justify-center"
+          className="mb-5 sm:mb-8 flex items-center gap-3 justify-center"
         >
           <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-cyber-orange" />
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-cyber-orange/70 font-medium font-[Space_Grotesk]">
@@ -45,7 +45,7 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-3 sm:mb-5"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-5 sm:mb-8"
         >
           <span className="text-white">Engineered </span>
           <span className="bg-gradient-to-r from-cyber-orange to-copper-light bg-clip-text text-transparent">Beyond</span>
@@ -58,7 +58,7 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-xl mx-auto mb-12 sm:mb-16 px-4"
+          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-xl mx-auto mb-16 sm:mb-24 px-4"
         >
           Driven by invisible magnetic force, the earbuds levitate from the case.
           The translucent shell separates mid-air, revealing copper drivers and precision microchips.
@@ -176,7 +176,7 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.6, duration: 0.6 }}
-          className="mt-12 sm:mt-16 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
+          className="mt-16 sm:mt-24 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
         >
           {[
             { icon: '◉', label: '45° Orbital', color: 'text-cyber-orange/60' },

@@ -17,7 +17,7 @@ export default function Scene3() {
     <section
       ref={ref}
       id="scene3"
-      className="relative min-h-screen py-24 sm:py-36 flex items-center justify-center overflow-hidden"
+      className="relative min-h-[110vh] py-32 sm:py-48 flex items-center justify-center overflow-hidden"
     >
       {/* Orange strobe flash */}
       <motion.div
@@ -39,7 +39,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-3 sm:mb-5 flex items-center justify-center gap-3"
+          className="mb-5 sm:mb-8 flex items-center justify-center gap-3"
         >
           <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-teal-glow" />
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-teal-glow/70 font-medium font-[Space_Grotesk]">
@@ -54,7 +54,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-3 sm:mb-5"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-5 sm:mb-8"
         >
           <span className="bg-gradient-to-r from-teal via-teal-glow to-cyber-orange bg-clip-text text-transparent">
             Feel the Impact
@@ -66,7 +66,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-lg mx-auto mb-10 sm:mb-14 px-4"
+          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-lg mx-auto mb-14 sm:mb-20 px-4"
         >
           A visible, geometric 3D soundwave pulses from the earbud tip directly toward you.
           The camera reacts with a violent shake to simulate raw bass impact.
@@ -146,7 +146,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-12 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 w-full max-w-3xl mx-auto"
+          className="mt-16 sm:mt-24 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full max-w-3xl mx-auto"
         >
           {[
             { value: '40dB', label: 'Active Noise Cancellation' },
@@ -169,7 +169,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.8, duration: 0.6 }}
-          className="mt-10 sm:mt-14 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
+          className="mt-14 sm:mt-20 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
         >
           {[
             { icon: '⚡', label: 'Strobe Flash', color: 'text-cyber-orange/60' },

@@ -39,7 +39,7 @@ const storyboardScenes = [
 
 export default function SpecsSection() {
   return (
-    <section id="specs" className="relative py-24 sm:py-36 overflow-hidden">
+    <section id="specs" className="relative py-32 sm:py-48 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-obsidian/50 to-black" />
       </div>
@@ -51,7 +51,7 @@ export default function SpecsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12 sm:mb-16"
+          className="text-center mb-16 sm:mb-24"
         >
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-teal/60 font-medium font-[Space_Grotesk]">
             Technical Details

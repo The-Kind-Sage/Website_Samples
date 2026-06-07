@@ -15,7 +15,7 @@ export default function Scene4() {
   return (
     <section
       ref={ref}
-      className="relative min-h-screen py-24 sm:py-36 flex items-center justify-center overflow-hidden"
+      className="relative min-h-[110vh] py-32 sm:py-48 flex items-center justify-center overflow-hidden"
     >
       {/* Spotlight cone */}
       <motion.div
@@ -38,7 +38,7 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-3 sm:mb-5 flex items-center justify-center gap-3"
+          className="mb-5 sm:mb-8 flex items-center justify-center gap-3"
         >
           <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-white/30" />
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-white/50 font-medium font-[Space_Grotesk]">
@@ -79,7 +79,7 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 sm:mt-14 text-center"
+          className="mt-14 sm:mt-20 text-center"
         >
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold font-[Space_Grotesk] tracking-tighter text-white leading-[0.9]">
             AeroPulse{' '}
@@ -104,7 +104,7 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="mt-8 sm:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4 items-center"
+          className="mt-10 sm:mt-16 flex flex-col sm:flex-row gap-3 sm:gap-4 items-center"
         >
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 50px rgba(0,212,170,0.3)' }}
@@ -128,7 +128,7 @@ export default function Scene4() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 1.2 }}
-          className="mt-10 sm:mt-14 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
+          className="mt-14 sm:mt-20 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
         >
           {[
             { icon: '◎', label: 'Premium Spotlight', color: 'text-white/30' },
