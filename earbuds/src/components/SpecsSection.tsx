@@ -39,43 +39,50 @@ const storyboardScenes = [
 
 export default function SpecsSection() {
   return (
-    <section id="specs" className="relative py-32 sm:py-48 overflow-hidden">
+    <section id="specs" className="relative w-full overflow-hidden" style={{ paddingTop: '140px', paddingBottom: '160px' }}>
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-obsidian/50 to-black" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] max-w-[800px] max-h-[800px] bg-teal/[0.025] rounded-full blur-[250px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
+      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+
+        {/* ── Section header ── */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16 sm:mb-24"
+          className="text-center"
+          style={{ marginBottom: '96px' }}
         >
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-teal/60 font-medium font-[Space_Grotesk]">
-            Technical Details
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight mt-3 text-white">
+          <div className="inline-flex items-center gap-3 mb-6">
+            <div className="h-px w-10 bg-gradient-to-r from-transparent to-teal/40" />
+            <span className="text-xs uppercase tracking-[0.3em] text-teal/60 font-medium font-[Space_Grotesk]">
+              Technical Details
+            </span>
+            <div className="h-px w-10 bg-gradient-to-l from-transparent to-teal/40" />
+          </div>
+          <h2 className="text-5xl sm:text-6xl md:text-7xl font-bold font-[Space_Grotesk] tracking-tight text-white" style={{ marginBottom: '24px' }}>
             Specifications
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-white/35 max-w-lg mx-auto">
+          <p className="text-base sm:text-lg text-white/40 max-w-xl mx-auto leading-relaxed">
             Every detail engineered for uncompromising audio quality and premium craftsmanship.
           </p>
         </motion.div>
 
-        {/* Storyboard timeline */}
+        {/* ── Storyboard timeline ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-14 sm:mb-18"
+          style={{ marginBottom: '100px' }}
         >
-          <h3 className="text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-widest text-white/25 mb-6 sm:mb-8 text-center font-[Space_Grotesk]">
+          <p className="text-xs uppercase tracking-[0.25em] text-white/25 text-center font-[Space_Grotesk]" style={{ marginBottom: '40px' }}>
             Animation Storyboard
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {storyboardScenes.map((scene, i) => (
               <motion.div
                 key={i}
@@ -85,15 +92,14 @@ export default function SpecsSection() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="group"
               >
-                <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500">
-                  <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br ${scene.color} flex items-center justify-center mb-3 sm:mb-4`}>
-                    <span className="text-[10px] sm:text-xs font-bold text-black">{i + 1}</span>
+                <div className="p-7 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500">
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${scene.color} flex items-center justify-center`} style={{ marginBottom: '20px' }}>
+                    <span className="text-sm font-bold text-black">{i + 1}</span>
                   </div>
-                  <p className="text-[9px] sm:text-[10px] font-mono text-white/25 mb-1">{scene.time}</p>
-                  <h4 className="text-xs sm:text-sm font-semibold text-white/70 font-[Space_Grotesk] leading-tight">{scene.name}</h4>
-                  <p className="text-[9px] sm:text-[11px] text-white/25 mt-1.5 sm:mt-2 leading-relaxed">{scene.shot}</p>
-
-                  <div className="mt-3 sm:mt-4 h-0.5 rounded-full bg-white/[0.04] overflow-hidden">
+                  <p className="text-[11px] font-mono text-white/30" style={{ marginBottom: '8px' }}>{scene.time}</p>
+                  <h4 className="text-base font-semibold text-white/75 font-[Space_Grotesk]" style={{ marginBottom: '8px' }}>{scene.name}</h4>
+                  <p className="text-sm text-white/30 leading-relaxed" style={{ marginBottom: '20px' }}>{scene.shot}</p>
+                  <div className="h-[2px] rounded-full bg-white/[0.05] overflow-hidden">
                     <motion.div
                       className={`h-full rounded-full bg-gradient-to-r ${scene.color}`}
                       initial={{ width: '0%' }}
@@ -108,8 +114,8 @@ export default function SpecsSection() {
           </div>
         </motion.div>
 
-        {/* Specs grid — 3 columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+        {/* ── Specs grid ── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16">
           {specs.map((group, gi) => (
             <motion.div
               key={gi}
@@ -118,10 +124,15 @@ export default function SpecsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: gi * 0.15 }}
             >
-              <h3 className="text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-widest text-white/30 mb-4 sm:mb-5 font-[Space_Grotesk] font-semibold">
-                {group.category}
-              </h3>
-              <div className="space-y-3">
+              {/* Category heading */}
+              <div className="flex items-center gap-3" style={{ marginBottom: '28px' }}>
+                <div className="w-1 h-5 rounded-full bg-gradient-to-b from-teal to-teal-dark" />
+                <h3 className="text-xs uppercase tracking-[0.2em] text-white/40 font-[Space_Grotesk] font-semibold">
+                  {group.category}
+                </h3>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {group.items.map((item, ii) => (
                   <motion.div
                     key={ii}
@@ -129,13 +140,14 @@ export default function SpecsSection() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: gi * 0.15 + ii * 0.08 }}
-                    className="flex items-center justify-between p-3.5 sm:p-4 rounded-xl border border-white/[0.04] bg-white/[0.015] hover:bg-white/[0.035] hover:border-white/[0.08] transition-all duration-300 group"
+                    className="group flex items-center justify-between rounded-xl border border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/[0.1] transition-all duration-300"
+                    style={{ padding: '18px 20px' }}
                   >
-                    <div className="min-w-0 mr-3">
-                      <p className="text-xs sm:text-sm text-white/60 font-medium leading-tight">{item.label}</p>
-                      <p className="text-[10px] sm:text-[11px] text-white/25 mt-0.5 leading-tight truncate">{item.detail}</p>
+                    <div>
+                      <p className="text-sm sm:text-base text-white/70 font-medium" style={{ marginBottom: '4px' }}>{item.label}</p>
+                      <p className="text-xs text-white/30 leading-snug">{item.detail}</p>
                     </div>
-                    <span className="text-xs sm:text-sm font-semibold text-teal/70 font-[Space_Grotesk] group-hover:text-teal transition-colors shrink-0">
+                    <span className="text-sm sm:text-base font-bold text-teal/70 font-[Space_Grotesk] group-hover:text-teal transition-colors shrink-0 ml-4">
                       {item.value}
                     </span>
                   </motion.div>
@@ -144,6 +156,7 @@ export default function SpecsSection() {
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

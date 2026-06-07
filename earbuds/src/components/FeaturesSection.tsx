@@ -252,7 +252,7 @@ function FeatureCard({ feature, index }: { feature: typeof features[0]; index: n
 
 export default function FeaturesSection() {
   return (
-    <section className="relative py-32 sm:py-48 overflow-hidden">
+    <section className="relative w-full py-32 sm:py-48 overflow-hidden">
       {/* Background atmosphere */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal/20 to-transparent" />

@@ -13,7 +13,7 @@ import SceneDivider from './components/SceneDivider';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-black text-white overflow-x-hidden">
+    <div className="relative min-h-screen bg-black text-white overflow-x-hidden w-full" style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
       {/* Global effects */}
       <DustParticles />
       <FilmGrain />

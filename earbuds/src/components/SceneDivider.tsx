@@ -17,7 +17,7 @@ export default function SceneDivider({ fromColor = 'teal', toColor = 'cyber-oran
   const to = colorMap[toColor] || colorMap['cyber-orange'];
 
   return (
-    <div className="relative py-8 flex items-center justify-center">
+    <div className="relative w-full py-8 flex items-center justify-center">
       <motion.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}

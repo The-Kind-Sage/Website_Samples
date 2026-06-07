@@ -15,7 +15,7 @@ export default function Scene2() {
     <section
       ref={ref}
       id="scene2"
-      className="relative min-h-[110vh] py-32 sm:py-48 overflow-hidden"
+      className="relative w-full min-h-[110vh] py-32 sm:py-48 flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Ambient lighting */}
       <div className="absolute inset-0 pointer-events-none">
@@ -23,7 +23,7 @@ export default function Scene2() {
         <div className="absolute bottom-[20%] left-0 w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-cyber-orange/[0.05] rounded-full blur-[200px]" />
       </div>
 
-      <motion.div style={{ y, opacity }} className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.div style={{ y, opacity }} className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
         {/* Scene label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -65,7 +65,7 @@ export default function Scene2() {
         </motion.p>
 
         {/* Two-panel layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mt-2">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mt-2">
           {/* Left — Floating earbuds (LARGE) */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}

@@ -15,7 +15,7 @@ export default function Scene4() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[110vh] py-32 sm:py-48 flex items-center justify-center overflow-hidden"
+      className="relative w-full min-h-[110vh] py-32 sm:py-48 flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Spotlight cone */}
       <motion.div
@@ -31,7 +31,7 @@ export default function Scene4() {
         />
       </motion.div>
 
-      <motion.div style={{ y, opacity }} className="relative z-10 flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6">
+      <motion.div style={{ y, opacity }} className="relative z-10 flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Scene label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
