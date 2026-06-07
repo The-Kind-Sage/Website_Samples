@@ -31,7 +31,7 @@ export default function Scene4() {
         />
       </motion.div>
 
-      <motion.div style={{ y, opacity }} className="relative z-10 flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.div style={{ y, opacity, marginLeft: 'auto', marginRight: 'auto' }} className="relative z-10 flex flex-col items-center w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Scene label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

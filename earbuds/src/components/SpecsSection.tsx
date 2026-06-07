@@ -45,7 +45,7 @@ export default function SpecsSection() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] max-w-[800px] max-h-[800px] bg-teal/[0.025] rounded-full blur-[250px]" />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="relative z-10 w-full max-w-6xl px-6 sm:px-8 lg:px-12" style={{ margin: '0 auto' }}>
 
         {/* ── Section header ── */}
         <motion.div

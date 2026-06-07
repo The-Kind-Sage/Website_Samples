@@ -30,7 +30,7 @@ export default function Footer() {
 
       {/* ── CTA strip ── */}
       <div className="border-b border-white/[0.07]">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12" style={{ paddingTop: '100px', paddingBottom: '100px' }}>
+        <div className="w-full max-w-6xl px-6 sm:px-8 lg:px-12" style={{ margin: '0 auto', paddingTop: '100px', paddingBottom: '100px' }}>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -80,7 +80,7 @@ export default function Footer() {
       </div>
 
       {/* ── Main footer grid ── */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12" style={{ paddingTop: '88px', paddingBottom: '88px' }}>
+      <div className="w-full max-w-6xl px-6 sm:px-8 lg:px-12" style={{ margin: '0 auto', paddingTop: '88px', paddingBottom: '88px' }}>
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
 
           {/* Brand column */}
@@ -154,7 +154,7 @@ export default function Footer() {
 
       {/* ── Bottom bar ── */}
       <div className="border-t border-white/[0.05]">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12" style={{ paddingTop: '32px', paddingBottom: '32px' }}>
+        <div className="w-full max-w-6xl px-6 sm:px-8 lg:px-12" style={{ margin: '0 auto', paddingTop: '32px', paddingBottom: '32px' }}>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
             <p className="text-sm text-white/20 text-center sm:text-left">
               © 2026 AeroPulse Audio Inc. All rights reserved.

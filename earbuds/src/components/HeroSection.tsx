@@ -43,7 +43,7 @@ export default function HeroSection() {
       />
 
       {/* Content */}
-      <div className="relative z-10 text-center w-full max-w-5xl mx-auto pt-24 sm:pt-28 px-4 sm:px-6">
+      <div className="relative z-10 text-center w-full max-w-5xl pt-24 sm:pt-28 px-4 sm:px-6" style={{ margin: '0 auto' }}>
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}

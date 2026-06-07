@@ -32,7 +32,7 @@ export default function Scene3() {
         <div className="absolute top-1/3 left-1/3 w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-teal/[0.03] rounded-full blur-[150px]" />
       </div>
 
-      <motion.div style={{ y, opacity }} className="relative z-10 flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.div style={{ y, opacity, marginLeft: 'auto', marginRight: 'auto' }} className="relative z-10 flex flex-col items-center w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Scene label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

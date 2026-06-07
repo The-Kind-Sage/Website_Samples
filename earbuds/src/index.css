@@ -27,6 +27,12 @@ body,
   min-height: 100vh;
 }
 
+/* Force all max-width containers to always center */
+[class*="max-w-"] {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;

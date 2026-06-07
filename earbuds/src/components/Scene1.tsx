@@ -27,7 +27,7 @@ export default function Scene1() {
       {/* Reflective floor */}
       <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-obsidian-light/20 to-transparent" />
 
-      <motion.div style={{ y, opacity, scale }} className="relative z-10 flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.div style={{ y, opacity, scale, marginLeft: 'auto', marginRight: 'auto' }} className="relative z-10 flex flex-col items-center w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Scene label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
