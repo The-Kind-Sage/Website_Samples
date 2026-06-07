@@ -64,17 +64,7 @@ export default function HeroSection() {
           transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold font-[Space_Grotesk] tracking-tighter leading-[0.9]"
         >
-          <span className="text-white">Aero</span>
-          <span className="bg-gradient-to-r from-teal via-teal-glow to-teal bg-clip-text text-transparent">Pulse</span>
-          <br />
-          <motion.span
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 1.3 }}
-            className="text-white/90"
-          >
-            Neo
-          </motion.span>
+          <span className="bg-gradient-to-r from-teal via-teal-glow to-teal bg-clip-text text-transparent">AURORA</span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -82,7 +72,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.6 }}
-          className="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl text-white/40 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed px-4"
+          className="mt-8 sm:mt-10 text-base sm:text-lg md:text-xl text-white/40 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed px-4"
         >
           Matte obsidian. Copper circuitry. Sound unbound.
           <br className="hidden sm:block" />
@@ -94,7 +84,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 2 }}
-          className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center"
+          className="mt-10 sm:mt-14 flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center items-center"
         >
           <motion.a
             href="#scene1"
@@ -103,8 +93,8 @@ export default function HeroSection() {
             className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-semibold text-sm tracking-wide inline-flex items-center justify-center gap-2"
           >
             <span>Experience the Reveal</span>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 5v14M19 12l-7 7-7-7" />
             </svg>
           </motion.a>
           <motion.button
@@ -121,7 +111,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 80, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.6, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-12 sm:mt-16 w-full"
+          className="relative mt-16 sm:mt-24 w-full"
         >
           {/* Glow behind image */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -133,7 +123,7 @@ export default function HeroSection() {
 
           <img
             src="/images/case-open.png"
-            alt="AeroPulse Neo"
+            alt="AURORA"
             className="relative w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto h-auto object-contain drop-shadow-[0_40px_100px_rgba(0,212,170,0.15)]"
           />
 
@@ -147,7 +137,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2.8 }}
-        className="relative z-10 mt-6 sm:mt-10 flex items-center justify-center gap-3 w-full max-w-sm px-4"
+        className="relative z-10 mt-10 sm:mt-14 flex items-center justify-center gap-3 w-full max-w-sm px-4"
       >
         <span className="text-[10px] text-white/30 font-mono shrink-0">0:00</span>
         <div className="relative flex-1 h-0.5 bg-white/10 rounded-full overflow-hidden">
@@ -165,7 +155,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 3 }}
-        className="relative z-10 mt-4 flex justify-center gap-4 sm:gap-8 text-[9px] sm:text-[10px] text-white/20 uppercase tracking-[0.15em] sm:tracking-widest"
+        className="relative z-10 mt-6 flex justify-center gap-4 sm:gap-8 text-[9px] sm:text-[10px] text-white/20 uppercase tracking-[0.15em] sm:tracking-widest"
       >
         <span>Monolith</span>
         <span className="text-white/10">·</span>
@@ -181,7 +171,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.5 }}
-        className="relative z-10 mt-8 sm:mt-10 mb-4 flex flex-col items-center gap-2"
+        className="relative z-10 mt-10 sm:mt-14 mb-6 flex flex-col items-center gap-3"
       >
         <span className="text-[9px] text-white/25 uppercase tracking-[0.3em]">Scroll to explore</span>
         <motion.div

@@ -17,7 +17,7 @@ export default function Scene3() {
     <section
       ref={ref}
       id="scene3"
-      className="relative w-full min-h-[110vh] py-32 sm:py-48 flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full min-h-[110vh] py-40 sm:py-56 flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Orange strobe flash */}
       <motion.div
@@ -39,7 +39,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-5 sm:mb-8 flex items-center justify-center gap-3"
+          className="mb-8 sm:mb-12 flex items-center justify-center gap-3"
         >
           <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-teal-glow" />
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-teal-glow/70 font-medium font-[Space_Grotesk]">
@@ -54,7 +54,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-5 sm:mb-8"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-8 sm:mb-12"
         >
           <span className="bg-gradient-to-r from-teal via-teal-glow to-cyber-orange bg-clip-text text-transparent">
             Feel the Impact
@@ -66,7 +66,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-lg mx-auto mb-14 sm:mb-20 px-4"
+          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-lg mx-auto mb-20 sm:mb-28 px-4"
         >
           A visible, geometric 3D soundwave pulses from the earbud tip directly toward you.
           The camera reacts with a violent shake to simulate raw bass impact.
@@ -101,7 +101,7 @@ export default function Scene3() {
           {/* Earbud image — LARGE */}
           <motion.img
             src="/images/earbud-front.png"
-            alt="AeroPulse Neo Sonic Blast"
+            alt="AURORA Sonic Blast"
             className="relative w-full max-w-xl sm:max-w-2xl lg:max-w-3xl xl:max-w-4xl mx-auto h-auto object-contain z-10 drop-shadow-[0_20px_60px_rgba(0,212,170,0.12)]"
             animate={hasBlasted ? {
               x: [0, -4, 4, -2, 2, 0],
@@ -146,7 +146,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-16 sm:mt-24 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full max-w-3xl mx-auto"
+          className="mt-20 sm:mt-28 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-8 w-full max-w-3xl mx-auto"
         >
           {[
             { value: '40dB', label: 'Active Noise Cancellation' },
@@ -154,7 +154,7 @@ export default function Scene3() {
             { value: '24-bit', label: 'Hi-Res Audio' },
             { value: '360°', label: 'Spatial Audio' },
           ].map((feat, i) => (
-            <div key={i} className="text-center p-3 sm:p-4 rounded-xl border border-white/[0.04] bg-white/[0.01]">
+            <div key={i} className="text-center p-4 sm:p-6 rounded-xl border border-white/[0.04] bg-white/[0.01]">
               <p className="text-xl sm:text-2xl font-bold font-[Space_Grotesk] bg-gradient-to-r from-teal to-teal-glow bg-clip-text text-transparent">
                 {feat.value}
               </p>
@@ -169,16 +169,16 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.8, duration: 0.6 }}
-          className="mt-14 sm:mt-20 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
+          className="mt-20 sm:mt-28 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
         >
           {[
-            { icon: '⚡', label: 'Strobe Flash', color: 'text-cyber-orange/60' },
-            { icon: '◉', label: 'Frontal Macro', color: 'text-teal/60' },
-            { icon: '〰', label: 'Bass Impact', color: 'text-white/40' },
-            { icon: '◷', label: '0:07 — 0:11', color: 'text-copper/60' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>), label: 'Strobe Flash', color: 'text-cyber-orange/60' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>), label: 'Frontal Macro', color: 'text-teal/60' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12c0 0 2-4 5-4s4 4 5 4 2-4 5-4 5 4 5 4"/></svg>), label: 'Bass Impact', color: 'text-white/40' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>), label: '0:07 — 0:11', color: 'text-copper/60' },
           ].map((item, i) => (
-            <span key={i} className={`flex items-center gap-1.5 text-[10px] sm:text-xs ${item.color} font-mono`}>
-              <span>{item.icon}</span>
+            <span key={i} className={`flex items-center gap-2 text-[10px] sm:text-xs ${item.color} font-mono`}>
+              {item.icon}
               {item.label}
             </span>
           ))}

@@ -39,7 +39,7 @@ const storyboardScenes = [
 
 export default function SpecsSection() {
   return (
-    <section id="specs" className="relative w-full overflow-hidden" style={{ paddingTop: '140px', paddingBottom: '160px' }}>
+    <section id="specs" className="relative w-full overflow-hidden" style={{ paddingTop: '160px', paddingBottom: '180px' }}>
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-obsidian/50 to-black" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] max-w-[800px] max-h-[800px] bg-teal/[0.025] rounded-full blur-[250px]" />
@@ -77,12 +77,12 @@ export default function SpecsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          style={{ marginBottom: '100px' }}
+          style={{ marginBottom: '110px' }}
         >
-          <p className="text-xs uppercase tracking-[0.25em] text-white/25 text-center font-[Space_Grotesk]" style={{ marginBottom: '40px' }}>
+          <p className="text-xs uppercase tracking-[0.25em] text-white/25 text-center font-[Space_Grotesk]" style={{ marginBottom: '48px' }}>
             Animation Storyboard
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {storyboardScenes.map((scene, i) => (
               <motion.div
                 key={i}
@@ -92,7 +92,7 @@ export default function SpecsSection() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="group"
               >
-                <div className="p-7 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500">
+                <div className="p-8 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500">
                   <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${scene.color} flex items-center justify-center`} style={{ marginBottom: '20px' }}>
                     <span className="text-sm font-bold text-black">{i + 1}</span>
                   </div>
@@ -115,7 +115,7 @@ export default function SpecsSection() {
         </motion.div>
 
         {/* ── Specs grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
           {specs.map((group, gi) => (
             <motion.div
               key={gi}
@@ -125,14 +125,14 @@ export default function SpecsSection() {
               transition={{ duration: 0.8, delay: gi * 0.15 }}
             >
               {/* Category heading */}
-              <div className="flex items-center gap-3" style={{ marginBottom: '28px' }}>
+              <div className="flex items-center gap-3" style={{ marginBottom: '32px' }}>
                 <div className="w-1 h-5 rounded-full bg-gradient-to-b from-teal to-teal-dark" />
                 <h3 className="text-xs uppercase tracking-[0.2em] text-white/40 font-[Space_Grotesk] font-semibold">
                   {group.category}
                 </h3>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 {group.items.map((item, ii) => (
                   <motion.div
                     key={ii}
@@ -141,7 +141,7 @@ export default function SpecsSection() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: gi * 0.15 + ii * 0.08 }}
                     className="group flex items-center justify-between rounded-xl border border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/[0.1] transition-all duration-300"
-                    style={{ padding: '18px 20px' }}
+                    style={{ padding: '20px 22px' }}
                   >
                     <div>
                       <p className="text-sm sm:text-base text-white/70 font-medium" style={{ marginBottom: '4px' }}>{item.label}</p>

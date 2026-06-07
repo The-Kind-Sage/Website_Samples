@@ -20,12 +20,15 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-10 lg:px-12 py-4 sm:py-5 bg-gradient-to-b from-black/90 via-black/60 to-transparent backdrop-blur-md"
       >
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal to-cyber-orange flex items-center justify-center">
-            <span className="text-[10px] font-bold text-black font-[Space_Grotesk]">AP</span>
+        <a href="#" className="flex items-center gap-2.5 shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal to-teal-glow flex items-center justify-center shadow-[0_0_20px_rgba(0,212,170,0.2)]">
+            <svg className="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2L2 19h20L12 2z" />
+              <circle cx="12" cy="14" r="2" fill="currentColor" />
+            </svg>
           </div>
-          <span className="text-white font-bold text-base sm:text-lg tracking-tight font-[Space_Grotesk]">
-            AeroPulse
+          <span className="text-white font-bold text-base sm:text-lg tracking-[0.15em] font-[Space_Grotesk]">
+            AURORA
           </span>
         </a>
 

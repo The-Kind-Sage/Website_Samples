@@ -15,7 +15,7 @@ export default function Scene2() {
     <section
       ref={ref}
       id="scene2"
-      className="relative w-full min-h-[110vh] py-32 sm:py-48 flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full min-h-[110vh] py-40 sm:py-56 flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Ambient lighting */}
       <div className="absolute inset-0 pointer-events-none">
@@ -30,7 +30,7 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-5 sm:mb-8 flex items-center gap-3 justify-center"
+          className="mb-8 sm:mb-12 flex items-center gap-3 justify-center"
         >
           <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-cyber-orange" />
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-cyber-orange/70 font-medium font-[Space_Grotesk]">
@@ -45,7 +45,7 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-5 sm:mb-8"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-8 sm:mb-12"
         >
           <span className="text-white">Engineered </span>
           <span className="bg-gradient-to-r from-cyber-orange to-copper-light bg-clip-text text-transparent">Beyond</span>
@@ -58,14 +58,14 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-xl mx-auto mb-16 sm:mb-24 px-4"
+          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-xl mx-auto mb-20 sm:mb-28 px-4"
         >
           Driven by invisible magnetic force, the earbuds levitate from the case.
           The translucent shell separates mid-air, revealing copper drivers and precision microchips.
         </motion.p>
 
         {/* Two-panel layout */}
-        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mt-2">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center mt-4">
           {/* Left — Floating earbuds (LARGE) */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -84,7 +84,7 @@ export default function Scene2() {
               <div style={{ animation: 'float 6s ease-in-out infinite' }}>
                 <img
                   src="/images/earbuds-floating.png"
-                  alt="AeroPulse Neo Earbuds Levitating"
+                  alt="AURORA Earbuds Levitating"
                   className="w-full max-w-lg xl:max-w-xl mx-auto h-auto object-contain drop-shadow-[0_25px_60px_rgba(0,212,170,0.2)]"
                 />
               </div>
@@ -122,50 +122,12 @@ export default function Scene2() {
               <div style={{ animation: 'float 8s ease-in-out infinite' }}>
                 <img
                   src="/images/earbud-exploded.png"
-                  alt="AeroPulse Neo Deconstructed View"
+                  alt="AURORA Deconstructed View"
                   className="w-full max-w-lg xl:max-w-xl mx-auto h-auto object-contain drop-shadow-[0_25px_60px_rgba(255,107,44,0.12)]"
                 />
               </div>
 
-              {/* Component labels */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="absolute top-[18%] left-[5%] sm:left-[8%]"
-              >
-                <div className="flex items-center gap-2">
-                  <div className="w-6 sm:w-10 h-px bg-copper" />
-                  <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.15em] text-copper/80 whitespace-nowrap font-medium">Copper Drivers</span>
-                </div>
-              </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 1, duration: 0.6 }}
-                className="absolute top-[45%] right-[5%] sm:right-[8%]"
-              >
-                <div className="flex items-center gap-2">
-                  <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.15em] text-teal/80 whitespace-nowrap font-medium">Smoked Glass</span>
-                  <div className="w-6 sm:w-10 h-px bg-teal" />
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 1.2, duration: 0.6 }}
-                className="absolute bottom-[22%] left-[5%] sm:left-[8%]"
-              >
-                <div className="flex items-center gap-2">
-                  <div className="w-6 sm:w-10 h-px bg-cyber-orange" />
-                  <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.15em] text-cyber-orange/80 whitespace-nowrap font-medium">Microchips</span>
-                </div>
-              </motion.div>
             </div>
           </motion.div>
         </div>
@@ -176,16 +138,16 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.6, duration: 0.6 }}
-          className="mt-16 sm:mt-24 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
+          className="mt-20 sm:mt-28 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
         >
           {[
-            { icon: '◉', label: '45° Orbital', color: 'text-cyber-orange/60' },
-            { icon: '↻', label: '180° Rotation', color: 'text-teal/60' },
-            { icon: '◈', label: 'Ray Traced', color: 'text-white/40' },
-            { icon: '◷', label: '0:03 — 0:07', color: 'text-copper/60' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 11-6.219-8.56"/><polyline points="21 3 21 9 15 9"/></svg>), label: '45° Orbital', color: 'text-cyber-orange/60' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>), label: '180° Rotation', color: 'text-teal/60' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>), label: 'Ray Traced', color: 'text-white/40' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>), label: '0:03 — 0:07', color: 'text-copper/60' },
           ].map((item, i) => (
-            <span key={i} className={`flex items-center gap-1.5 text-[10px] sm:text-xs ${item.color} font-mono`}>
-              <span>{item.icon}</span>
+            <span key={i} className={`flex items-center gap-2 text-[10px] sm:text-xs ${item.color} font-mono`}>
+              {item.icon}
               {item.label}
             </span>
           ))}

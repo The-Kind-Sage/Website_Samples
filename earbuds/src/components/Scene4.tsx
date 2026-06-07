@@ -15,7 +15,7 @@ export default function Scene4() {
   return (
     <section
       ref={ref}
-      className="relative w-full min-h-[110vh] py-32 sm:py-48 flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full min-h-[110vh] py-40 sm:py-56 flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Spotlight cone */}
       <motion.div
@@ -38,7 +38,7 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-5 sm:mb-8 flex items-center justify-center gap-3"
+          className="mb-8 sm:mb-12 flex items-center justify-center gap-3"
         >
           <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-white/30" />
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-white/50 font-medium font-[Space_Grotesk]">
@@ -65,7 +65,7 @@ export default function Scene4() {
 
           <img
             src="/images/hero-final.jpeg"
-            alt="AeroPulse Neo Hero Shot"
+            alt="AURORA Hero Shot"
             className="w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl mx-auto h-auto object-contain drop-shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
           />
 
@@ -79,12 +79,11 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 sm:mt-20 text-center"
+          className="mt-20 sm:mt-28 text-center"
         >
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold font-[Space_Grotesk] tracking-tighter text-white leading-[0.9]">
-            AeroPulse{' '}
             <span className="bg-gradient-to-r from-teal to-teal-glow bg-clip-text text-transparent">
-              Neo
+              AURORA
             </span>
           </h1>
           <motion.p
@@ -92,7 +91,7 @@ export default function Scene4() {
             whileInView={{ opacity: 1, letterSpacing: '0.3em' }}
             viewport={{ once: true }}
             transition={{ duration: 1.5, delay: 0.8 }}
-            className="text-base sm:text-lg md:text-xl text-white/45 font-light mt-3 sm:mt-5 uppercase tracking-[0.3em] font-[Space_Grotesk]"
+            className="text-base sm:text-lg md:text-xl text-white/45 font-light mt-4 sm:mt-6 uppercase tracking-[0.3em] font-[Space_Grotesk]"
           >
             Sound Unbound
           </motion.p>
@@ -104,7 +103,7 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="mt-10 sm:mt-16 flex flex-col sm:flex-row gap-3 sm:gap-4 items-center"
+          className="mt-12 sm:mt-20 flex flex-col sm:flex-row gap-4 sm:gap-5 items-center"
         >
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 50px rgba(0,212,170,0.3)' }}
@@ -128,16 +127,16 @@ export default function Scene4() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 1.2 }}
-          className="mt-14 sm:mt-20 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
+          className="mt-20 sm:mt-28 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
         >
           {[
-            { icon: '◎', label: 'Premium Spotlight', color: 'text-white/30' },
-            { icon: '⊞', label: 'Symmetrical', color: 'text-white/30' },
-            { icon: '◈', label: 'Eye-Level', color: 'text-white/30' },
-            { icon: '◷', label: '0:11 — 0:15', color: 'text-white/30' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>), label: 'Premium Spotlight', color: 'text-white/30' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>), label: 'Symmetrical', color: 'text-white/30' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>), label: 'Eye-Level', color: 'text-white/30' },
+            { icon: (<svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>), label: '0:11 — 0:15', color: 'text-white/30' },
           ].map((item, i) => (
-            <span key={i} className={`flex items-center gap-1.5 text-[10px] sm:text-xs ${item.color} font-mono`}>
-              <span>{item.icon}</span>
+            <span key={i} className={`flex items-center gap-2 text-[10px] sm:text-xs ${item.color} font-mono`}>
+              {item.icon}
               {item.label}
             </span>
           ))}
