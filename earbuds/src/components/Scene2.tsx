@@ -15,7 +15,7 @@ export default function Scene2() {
     <section
       ref={ref}
       id="scene2"
-      className="relative w-full min-h-[110vh] py-40 sm:py-56 flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full py-48 sm:py-64 flex flex-col items-center overflow-hidden"
     >
       {/* Ambient lighting */}
       <div className="absolute inset-0 pointer-events-none">
@@ -32,7 +32,7 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-8 sm:mb-12"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-12 sm:mb-16"
         >
           <span className="text-white">Engineered </span>
           <span className="bg-gradient-to-r from-cyber-orange to-copper-light bg-clip-text text-transparent">Beyond</span>

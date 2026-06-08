@@ -17,7 +17,7 @@ export default function Scene3() {
     <section
       ref={ref}
       id="scene3"
-      className="relative w-full min-h-[110vh] py-40 sm:py-56 flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full py-48 sm:py-64 flex flex-col items-center overflow-hidden"
     >
       {/* Orange strobe flash */}
       <motion.div
@@ -41,7 +41,7 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-8 sm:mb-12"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-12 sm:mb-16"
         >
           <span className="bg-gradient-to-r from-teal via-teal-glow to-cyber-orange bg-clip-text text-transparent">
             Feel the Impact

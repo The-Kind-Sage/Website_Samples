@@ -15,7 +15,7 @@ export default function Scene4() {
   return (
     <section
       ref={ref}
-      className="relative w-full min-h-[110vh] py-40 sm:py-56 flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full py-48 sm:py-64 flex flex-col items-center overflow-hidden"
     >
       {/* Spotlight cone */}
       <motion.div
@@ -68,7 +68,7 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-20 sm:mt-28 text-center"
+          className="mt-24 sm:mt-32 text-center"
         >
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold font-[Space_Grotesk] tracking-tighter text-white leading-[0.9]">
             <span className="bg-gradient-to-r from-teal to-teal-glow bg-clip-text text-transparent">
@@ -92,7 +92,7 @@ export default function Scene4() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="mt-14 sm:mt-22 flex flex-col sm:flex-row gap-4 sm:gap-5 items-center"
+          className="mt-16 sm:mt-24 flex flex-col sm:flex-row gap-5 sm:gap-6 items-center"
         >
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 50px rgba(0,212,170,0.3)' }}

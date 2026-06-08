@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pb-8">
+    <section className="relative w-full flex flex-col items-center overflow-hidden px-4 sm:px-6" style={{ paddingTop: '160px', paddingBottom: '120px' }}>
       {/* Background gradients */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-obsidian to-black" />
@@ -43,13 +43,13 @@ export default function HeroSection() {
       />
 
       {/* Content */}
-      <div className="relative z-10 text-center w-full max-w-5xl pt-32 sm:pt-40 px-4 sm:px-6" style={{ margin: '0 auto' }}>
+      <div className="relative z-10 text-center w-full max-w-5xl px-4 sm:px-6" style={{ margin: '0 auto' }}>
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="mb-6 sm:mb-8 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm"
+          className="mb-12 sm:mb-16 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm"
         >
           <span className="w-2 h-2 rounded-full bg-teal animate-pulse" />
           <span className="text-[10px] sm:text-xs text-white/50 uppercase tracking-[0.2em] font-[Space_Grotesk] leading-none">
@@ -73,7 +73,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.6 }}
-          className="mt-10 sm:mt-14 text-base sm:text-lg md:text-xl text-white/40 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed px-4"
+          className="mt-14 sm:mt-20 text-base sm:text-lg md:text-xl text-white/40 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed px-4"
         >
           Matte obsidian. Copper circuitry. Sound unbound.
           <br className="hidden sm:block" />
@@ -85,7 +85,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 2 }}
-          className="mt-12 sm:mt-16 flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center items-center"
+          className="mt-16 sm:mt-20 flex flex-col sm:flex-row gap-5 sm:gap-6 justify-center items-center"
         >
           <motion.a
             href="#scene1"
@@ -112,7 +112,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 80, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.6, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-20 sm:mt-28 w-full"
+          className="relative mt-24 sm:mt-32 w-full"
         >
           {/* Glow behind image */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -137,7 +137,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2.8 }}
-        className="relative z-10 mt-10 sm:mt-14 flex items-center justify-center gap-3 w-full max-w-sm px-4"
+        className="relative z-10 mt-20 sm:mt-28 flex items-center justify-center gap-3 w-full max-w-sm px-4"
       >
         <span className="text-[10px] text-white/30 font-[Space_Grotesk] leading-none shrink-0">0:00</span>
         <div className="relative flex-1 h-0.5 bg-white/10 rounded-full overflow-hidden">
@@ -155,7 +155,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.5 }}
-        className="relative z-10 mt-10 sm:mt-14 mb-6 flex flex-col items-center gap-3"
+        className="relative z-10 mt-16 sm:mt-20 mb-6 flex flex-col items-center gap-3"
       >
         <span className="text-[9px] text-white/25 uppercase tracking-[0.3em] font-[Space_Grotesk] leading-none">Scroll to explore</span>
         <motion.div

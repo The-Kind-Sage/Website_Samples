@@ -30,13 +30,13 @@ export default function Footer() {
 
       {/* ── CTA strip ── */}
       <div className="border-b border-white/[0.07]">
-        <div className="w-full max-w-6xl px-6 sm:px-8 lg:px-12" style={{ margin: '0 auto', paddingTop: '120px', paddingBottom: '120px' }}>
+        <div className="w-full max-w-6xl px-6 sm:px-8 lg:px-12" style={{ margin: '0 auto', paddingTop: '140px', paddingBottom: '140px' }}>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="flex flex-col items-center text-center gap-10"
+            className="flex flex-col items-center text-center gap-14"
           >
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-3">
@@ -59,7 +59,7 @@ export default function Footer() {
               Be the first to experience AURORA. Pre-order now and get free express shipping worldwide.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto" style={{ marginTop: '12px' }}>
+            <div className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto" style={{ marginTop: '8px' }}>
               <motion.button
                 whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(0,212,170,0.3)' }}
                 whileTap={{ scale: 0.97 }}
