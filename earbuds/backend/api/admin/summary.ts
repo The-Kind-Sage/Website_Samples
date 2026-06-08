@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import jwt from 'jsonwebtoken';
+import { ensureAdminSummaryTable, insertAdminSummary, getLatestAdminSummary } from '../../db';
 
 type JwtPayload = {
   sub: string;
@@ -16,7 +17,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const JWT_SECRET = process.env.JWT_SECRET;
-  if (!JWT_SECRET) {
+  const DATABASE_URL = process.env.DATABASE_URL;
+
+  if (!JWT_SECRET || !DATABASE_URL) {
     res.status(500).json({ ok: false, error: 'Server misconfigured' });
     return;
   }
@@ -35,17 +38,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return;
     }
 
-    // Placeholder data (safe for now)
+    // Persist summary to Postgres and return the inserted/latest row
+    await ensureAdminSummaryTable();
+
+    const inserted = await insertAdminSummary({
+      uptimeSeconds: Math.floor(process.uptime()),
+      adminEmail: decoded.email,
+      generatedAt: new Date().toISOString(),
+    });
+
+    // Keep response consistent with the existing frontend expectations
     res.status(200).json({
       ok: true,
       summary: {
-        uptimeSeconds: Math.floor(process.uptime()),
-        adminEmail: decoded.email,
-        generatedAt: new Date().toISOString(),
+        uptimeSeconds: inserted.uptime_seconds,
+        adminEmail: inserted.admin_email,
+        generatedAt: inserted.generated_at,
       },
     });
-  } catch {
+  } catch (e) {
+    // If token is invalid, keep original behavior
     res.status(401).json({ ok: false, error: 'Invalid token' });
   }
 }
+
+// Fallback: if you later want "latest without inserting", you can use getLatestAdminSummary()
 

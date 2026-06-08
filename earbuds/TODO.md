@@ -1,28 +1,12 @@
- TODO — Backend + Admin + Vercel
+# TODO - PostgreSQL integration
 
-- [x] Create backend folder structure for Vercel serverless functions
-  - [x] Add backend/api/admin/login
-  - [x] Add backend/api/admin/me
-  - [x] Add backend/api/admin/summary
-- [x] Add backend/api/admin/logout
-
-
-- [x] Create admin UI pages in React
-  - [x] Add src/pages/Admin.tsx (protected)
-  - [x] Add src/pages/AdminLogin.tsx
-
-- [x] Wire /admin route in existing Vite SPA
-  - [x] Update src/App.tsx to render /admin based on window.location.pathname
-
-- [x] Add API client utilities
-- [x] Add src/utils/api.ts (fetch wrapper + JWT)
-
-- [x] Add Vercel configuration
-  - [x] Add vercel.json rewrites for /api/* to backend/api/*
-
-- [x] Add environment variables example
-  - [x] Add .env.example
-- [ ] Update package.json scripts if needed
-- [ ] Smoke test locally (dev + build)
-- [ ] Final checklist for Vercel deploy compatibility
-
+- [ ] Add `pg` dependency
+- [ ] Create `backend/db.ts` with a `Pool` using `process.env.DATABASE_URL`
+- [ ] Update `backend/api/admin/summary.ts` to persist summary to Postgres and return saved/latest row
+- [ ] Install dependencies (`npm install`)
+- [ ] Run `npm run build`
+- [ ] Verify via curl:
+  - [ ] POST /api/admin/login returns token (happy + wrong creds)
+  - [ ] GET /api/admin/me with token
+  - [ ] GET /api/admin/summary with token returns DB-backed data
+- [ ] Verify frontend: open `/admin`, login, confirm Summary renders
