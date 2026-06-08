@@ -26,12 +26,19 @@ function getToken() {
   }
 }
 
+function getInitialAdminPath() {
+  return typeof window !== 'undefined' ? window.location.pathname : '/';
+}
+
+
 export default function App() {
-  const adminPath = typeof window !== 'undefined' ? isAdminPath() : false;
+  const initialPath = getInitialAdminPath();
+  const adminPath = initialPath === '/admin';
   if (adminPath) {
     const token = getToken();
     return token ? <Admin /> : <AdminLogin />;
   }
+
 
   return (
     <div className="relative min-h-screen bg-black text-white overflow-x-hidden w-full">
