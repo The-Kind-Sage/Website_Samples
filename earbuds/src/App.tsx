@@ -11,7 +11,28 @@ import DustParticles from './components/DustParticles';
 import FilmGrain from './components/FilmGrain';
 import SceneDivider from './components/SceneDivider';
 
+import Admin from './pages/Admin';
+import AdminLogin from './pages/AdminLogin';
+
+function isAdminPath() {
+  return window.location.pathname === '/admin';
+}
+
+function getToken() {
+  try {
+    return localStorage.getItem('admin_token') || '';
+  } catch {
+    return '';
+  }
+}
+
 export default function App() {
+  const adminPath = typeof window !== 'undefined' ? isAdminPath() : false;
+  if (adminPath) {
+    const token = getToken();
+    return token ? <Admin /> : <AdminLogin />;
+  }
+
   return (
     <div className="relative min-h-screen bg-black text-white overflow-x-hidden w-full">
       {/* Global effects */}
@@ -53,3 +74,4 @@ export default function App() {
     </div>
   );
 }
+
