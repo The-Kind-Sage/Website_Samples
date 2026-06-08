@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import DustParticles from './components/DustParticles';
 import FilmGrain from './components/FilmGrain';
 import SceneDivider from './components/SceneDivider';
+import SoundToggle from './components/SoundToggle';
 
 import Admin from './pages/Admin';
 import AdminLogin from './pages/AdminLogin';
@@ -78,6 +79,9 @@ export default function App() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Sound toggle */}
+      <SoundToggle />
     </div>
   );
 }
