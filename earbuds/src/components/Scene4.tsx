@@ -97,14 +97,14 @@ export default function Scene4() {
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 50px rgba(0,212,170,0.3)' }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-sm sm:text-base tracking-wide leading-none"
+            className="w-full sm:w-auto px-12 py-5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-sm sm:text-base tracking-wide leading-none"
           >
             Pre-Order Now — $299
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-10 py-4 rounded-full border border-white/10 text-white/50 font-medium text-sm sm:text-base leading-none hover:bg-white/5 transition-colors"
+            className="w-full sm:w-auto px-12 py-5 rounded-full border border-white/10 text-white/50 font-medium text-sm sm:text-base leading-none hover:bg-white/5 transition-colors"
           >
             Watch Full Animation
           </motion.button>

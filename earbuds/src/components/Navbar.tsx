@@ -49,7 +49,7 @@ export default function Navbar() {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="hidden md:block px-5 py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-teal to-teal-dark text-black leading-none hover:shadow-[0_0_30px_rgba(0,212,170,0.3)] transition-shadow duration-300"
+          className="hidden md:block px-7 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-teal to-teal-dark text-black leading-none hover:shadow-[0_0_30px_rgba(0,212,170,0.3)] transition-shadow duration-300"
         >
           Pre-Order
         </motion.button>
@@ -106,7 +106,7 @@ export default function Navbar() {
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ delay: 0.35 }}
                 onClick={() => setMobileOpen(false)}
-                className="mt-4 px-8 py-3 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base"
+                className="mt-4 px-10 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base"
               >
                 Pre-Order — $299
               </motion.button>

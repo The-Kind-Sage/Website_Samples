@@ -43,7 +43,7 @@ export default function HeroSection() {
       />
 
       {/* Content */}
-      <div className="relative z-10 text-center w-full max-w-5xl pt-24 sm:pt-28 px-4 sm:px-6" style={{ margin: '0 auto' }}>
+      <div className="relative z-10 text-center w-full max-w-5xl pt-32 sm:pt-40 px-4 sm:px-6" style={{ margin: '0 auto' }}>
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -62,7 +62,8 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold font-[Space_Grotesk] tracking-tighter leading-[0.9]"
+          className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold font-[Space_Grotesk] tracking-tighter leading-[0.9]"
+          style={{ textShadow: '0 0 40px rgba(0,212,170,0.35), 0 0 80px rgba(0,212,170,0.15)' }}
         >
           <span className="bg-gradient-to-r from-teal via-teal-glow to-teal bg-clip-text text-transparent">AURORA</span>
         </motion.h1>
@@ -72,7 +73,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.6 }}
-          className="mt-8 sm:mt-10 text-base sm:text-lg md:text-xl text-white/40 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed px-4"
+          className="mt-10 sm:mt-14 text-base sm:text-lg md:text-xl text-white/40 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed px-4"
         >
           Matte obsidian. Copper circuitry. Sound unbound.
           <br className="hidden sm:block" />
@@ -84,13 +85,13 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 2 }}
-          className="mt-10 sm:mt-14 flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center items-center"
+          className="mt-12 sm:mt-16 flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center items-center"
         >
           <motion.a
             href="#scene1"
             whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(0,212,170,0.3)' }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-semibold text-sm tracking-wide leading-none inline-flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-10 py-5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-semibold text-sm tracking-wide leading-none inline-flex items-center justify-center gap-2"
           >
             <span>Experience the Reveal</span>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -100,7 +101,7 @@ export default function HeroSection() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/10 text-white/60 font-medium text-sm tracking-wide leading-none hover:bg-white/5 transition-colors"
+            className="w-full sm:w-auto px-10 py-5 rounded-full border border-white/10 text-white/60 font-medium text-sm tracking-wide leading-none hover:bg-white/5 transition-colors"
           >
             Pre-Order — $299
           </motion.button>
@@ -111,7 +112,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 80, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.6, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-16 sm:mt-24 w-full"
+          className="relative mt-20 sm:mt-28 w-full"
         >
           {/* Glow behind image */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

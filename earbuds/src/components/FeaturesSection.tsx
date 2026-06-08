@@ -398,7 +398,7 @@ export default function FeaturesSection() {
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 60px rgba(0,212,170,0.3)' }}
             whileTap={{ scale: 0.97 }}
-            className="px-12 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base tracking-wide leading-none"
+            className="px-14 py-5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base tracking-wide leading-none"
           >
             Pre-Order Now — $299
           </motion.button>

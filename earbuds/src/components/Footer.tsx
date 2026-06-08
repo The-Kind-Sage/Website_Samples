@@ -63,14 +63,14 @@ export default function Footer() {
               <motion.button
                 whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(0,212,170,0.3)' }}
                 whileTap={{ scale: 0.97 }}
-                className="px-10 py-4 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base tracking-wide leading-none whitespace-nowrap"
+                className="px-12 py-5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-bold text-base tracking-wide leading-none whitespace-nowrap"
               >
                 Pre-Order — $299
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-10 py-4 rounded-full border border-white/10 text-white/50 font-medium text-base leading-none hover:bg-white/[0.05] transition-colors whitespace-nowrap"
+                className="px-12 py-5 rounded-full border border-white/10 text-white/50 font-medium text-base leading-none hover:bg-white/[0.05] transition-colors whitespace-nowrap"
               >
                 Join Waitlist
               </motion.button>
