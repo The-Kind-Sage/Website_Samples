@@ -20,6 +20,7 @@
     "@tailwindcss/vite": "4.1.17",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.19.17",
+    "@types/pg": "^8.20.0",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@vercel/node": "^5.8.12",
