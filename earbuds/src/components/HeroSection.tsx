@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full flex flex-col items-center overflow-hidden px-4 sm:px-6" style={{ paddingTop: '160px', paddingBottom: '120px' }}>
+    <section className="relative w-full flex flex-col items-center overflow-hidden px-4 sm:px-6" style={{ paddingTop: '80px', paddingBottom: '120px' }}>
       {/* Background gradients */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-obsidian to-black" />
@@ -62,10 +62,10 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold font-[Space_Grotesk] tracking-tighter leading-[0.9]"
+          className="space2 text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold font-[Space_Grotesk] tracking-tighter leading-[0.9]"
           style={{ textShadow: '0 0 40px rgba(0,212,170,0.35), 0 0 80px rgba(0,212,170,0.15)' }}
         >
-          <span className="bg-gradient-to-r from-teal via-teal-glow to-teal bg-clip-text text-transparent">AURORA</span>
+          <span className=" space2 bg-gradient-to-r from-teal via-teal-glow to-teal bg-clip-text text-transparent">AURORA</span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -75,9 +75,9 @@ export default function HeroSection() {
           transition={{ duration: 1, delay: 1.6 }}
           className="mt-14 sm:mt-20 text-base sm:text-lg md:text-xl text-white/40 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed px-4"
         >
-          Matte obsidian. Copper circuitry. Sound unbound.
+          Matte black. Copper circuitry. Sound unbound.
           <br className="hidden sm:block" />
-          A cinematic product reveal in four acts.
+          That takes you to a new cinematic world
         </motion.p>
 
         {/* CTA Buttons */}
@@ -91,7 +91,7 @@ export default function HeroSection() {
             href="#scene1"
             whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(0,212,170,0.3)' }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-10 py-5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-semibold text-sm tracking-wide leading-none inline-flex items-center justify-center gap-2"
+            className="space2rem w-full sm:w-auto px-10 py-5 rounded-full bg-gradient-to-r from-teal to-teal-dark text-black font-semibold text-sm tracking-wide leading-none inline-flex items-center justify-center gap-2"
           >
             <span>Experience the Reveal</span>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -101,7 +101,7 @@ export default function HeroSection() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-10 py-5 rounded-full border border-white/10 text-white/60 font-medium text-sm tracking-wide leading-none hover:bg-white/5 transition-colors"
+            className="space2rem w-full sm:w-auto px-10 py-5 rounded-full border border-white/10 text-white/60 font-medium text-sm tracking-wide leading-none hover:bg-white/5 transition-colors"
           >
             Pre-Order — $299
           </motion.button>

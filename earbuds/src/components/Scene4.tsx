@@ -15,7 +15,7 @@ export default function Scene4() {
   return (
     <section
       ref={ref}
-      className="relative w-full py-48 sm:py-64 flex flex-col items-center overflow-hidden"
+      className=".marginup5 relative w-full py-48 sm:py-64 flex flex-col items-center overflow-hidden"
     >
       {/* Spotlight cone */}
       <motion.div

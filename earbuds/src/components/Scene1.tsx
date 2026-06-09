@@ -49,10 +49,9 @@ export default function Scene1() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-xl mx-auto mb-20 sm:mb-28 px-4"
+          className="space2 text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-xl mx-auto mb-20 sm:mb-28 px-4"
         >
-          The charging case sits on a dark, reflective surface. The lid snaps open in slow motion
-          as a faint teal LED light pulses from inside, casting sharp shadows.
+          Crafted with a sleek matte finish and durable materials, these earbuds combine a professional look with a tough, premium feel.
         </motion.p>
 
         {/* Product image — FULL WIDTH */}

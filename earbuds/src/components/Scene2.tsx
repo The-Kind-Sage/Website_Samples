@@ -32,7 +32,7 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-12 sm:mb-16"
+          className=" space4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Space_Grotesk] tracking-tight text-center mb-12 sm:mb-16"
         >
           <span className="text-white">Engineered </span>
           <span className="bg-gradient-to-r from-cyber-orange to-copper-light bg-clip-text text-transparent">Beyond</span>
@@ -45,10 +45,9 @@ export default function Scene2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-xl mx-auto mb-20 sm:mb-28 px-4"
+          className="space3down1up text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-xl mx-auto mb-20 sm:mb-28 px-4"
         >
-          Driven by invisible magnetic force, the earbuds levitate from the case.
-          The translucent shell separates mid-air, revealing copper drivers and precision microchips.
+          Inside, advanced audio chips and custom drivers work together to deliver deep bass and crystal-clear sound.
         </motion.p>
 
         {/* Two-panel layout */}

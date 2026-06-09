@@ -27,6 +27,14 @@ body,
   min-height: 100vh;
 }
 
+.marginup5 {margin-top: 5rem}
+.space3down1up{margin-bottom: 3rem;margin-top: 1rem;}
+.space2rem{margin: 2rem;}
+.space3 { margin: 3rem; }
+.space4 { margin: 4rem; }
+.space2{ margin-bottom: 2rem; }
+.space { margin: 1rem; }
+
 /* Force all max-width containers to always center */
 [class*="max-w-"] {
   margin-left: auto;

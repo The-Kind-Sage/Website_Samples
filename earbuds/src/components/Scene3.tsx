@@ -53,10 +53,9 @@ export default function Scene3() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-lg mx-auto mb-20 sm:mb-28 px-4"
+          className="space3down1up text-white/40 text-sm sm:text-base leading-relaxed text-center max-w-lg mx-auto mb-20 sm:mb-28 px-4"
         >
-          A visible, geometric 3D soundwave pulses from the earbud tip directly toward you.
-          The camera reacts with a violent shake to simulate raw bass impact.
+          Experience deep, punching bass balanced with crisp highs that make every instrument sound clear and alive.
         </motion.p>
 
         {/* Earbud with soundwave — FULL WIDTH */}
