@@ -21,13 +21,13 @@ import ingBlackberry3 from "@/assets/ing-blackberry-3.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Freshify — Real Fruit. Real Flavour." },
+      { title: "Freshfru - Real Fruit. Real Flavour" },
       {
         name: "description",
         content:
           "Freshify smoothie bowls — handcrafted from premium whole ingredients. Four flavours, zero fillers.",
       },
-      { property: "og:title", content: "Freshify — Real Fruit. Real Flavour." },
+      { property: "og:title", content: "Freshfru - Real Fruit. Real Flavour" },
       {
         property: "og:description",
         content:
