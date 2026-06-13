@@ -1,7 +1,8 @@
 {
   "rewrites": [
-    { "source": "/favicon.ico", "destination": "/public/favicon.ico" },
-    { "source": "/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/(.*)", "destination": "/" }
+    {
+      "source": "/((?!.*\\.).*)",
+      "destination": "/"
+    }
   ]
 }
