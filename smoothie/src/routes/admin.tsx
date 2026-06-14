@@ -58,46 +58,18 @@ function AdminPage() {
   );
 }
 
-// ── Auth screen (login + signup tabs) ────────────────────────────────────────
+// ── Auth screen (login only) ──────────────────────────────────────────────────
 
 function AuthScreen({ onLogin }: { onLogin: () => void }) {
-  const [mode, setMode]         = useState<"login" | "signup">("login");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [confirm,  setConfirm]  = useState("");
   const [error,    setError]    = useState("");
-  const [info,     setInfo]     = useState("");
   const [loading,  setLoading]  = useState(false);
-
-  function switchMode(m: "login" | "signup") {
-    setMode(m); setError(""); setInfo("");
-    setUsername(""); setPassword(""); setConfirm("");
-  }
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
-    setError(""); setInfo(""); setLoading(true);
+    setError(""); setLoading(true);
     try {
-      const data = await apiPost("/api/auth/login", { username, password });
-      localStorage.setItem("ff_token", data.token);
-      onLogin();
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      // Parse JSON error body if present
-      try { const j = JSON.parse(msg); setError(j.error ?? msg); }
-      catch { setError(msg); }
-    } finally { setLoading(false); }
-  }
-
-  async function handleSignup(e: React.FormEvent) {
-    e.preventDefault();
-    setError(""); setInfo("");
-    if (password !== confirm) { setError("Passwords don't match."); return; }
-    if (password.length < 6)  { setError("Min 6 characters for password."); return; }
-    setLoading(true);
-    try {
-      await apiPost("/api/auth/signup", { username, password });
-      setInfo("Account created! Signing you in…");
       const data = await apiPost("/api/auth/login", { username, password });
       localStorage.setItem("ff_token", data.token);
       onLogin();
@@ -115,40 +87,16 @@ function AuthScreen({ onLogin }: { onLogin: () => void }) {
         <div className="login-card">
           <div className="login-logo">FRESHFRU</div>
           <p className="login-sub">Admin Panel</p>
-
-          <div className="login-tabs">
-            <button className={mode === "login"  ? "ltab active" : "ltab"} onClick={() => switchMode("login")}>Sign in</button>
-            <button className={mode === "signup" ? "ltab active" : "ltab"} onClick={() => switchMode("signup")}>Create account</button>
-          </div>
-
-          {mode === "login" ? (
-            <form onSubmit={handleLogin} className="login-form">
-              <label>Username
-                <input type="text" value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" required />
-              </label>
-              <label>Password
-                <input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required />
-              </label>
-              {error && <p className="login-error">{error}</p>}
-              <button type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in"}</button>
-            </form>
-          ) : (
-            <form onSubmit={handleSignup} className="login-form">
-              <label>Username
-                <input type="text" value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" required />
-              </label>
-              <label>Password
-                <input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="new-password" required />
-              </label>
-              <label>Confirm password
-                <input type="password" value={confirm} onChange={e => setConfirm(e.target.value)} autoComplete="new-password" required />
-              </label>
-              {error && <p className="login-error">{error}</p>}
-              {info  && <p className="login-info">{info}</p>}
-              <button type="submit" disabled={loading}>{loading ? "Creating…" : "Create account"}</button>
-            </form>
-          )}
-
+          <form onSubmit={handleLogin} className="login-form">
+            <label>Username
+              <input type="text" value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" required />
+            </label>
+            <label>Password
+              <input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required />
+            </label>
+            {error && <p className="login-error">{error}</p>}
+            <button type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in"}</button>
+          </form>
           <a href="/" className="login-back">← Back to site</a>
         </div>
       </div>
@@ -371,21 +319,7 @@ html, body { height: 100%; background: #0d0a1e; }
   backdrop-filter: blur(20px);
 }
 .login-logo { font-weight: 700; font-size: 22px; letter-spacing: 0.2em; color: #fff; margin-bottom: 4px; text-align: center; }
-.login-sub  { font-size: 13px; color: rgba(255,255,255,0.4); text-align: center; margin-bottom: 24px; }
-
-.login-tabs {
-  display: flex; gap: 4px;
-  background: rgba(255,255,255,0.05); border-radius: 12px; padding: 4px;
-  margin-bottom: 24px;
-}
-.ltab {
-  flex: 1; padding: 9px; border: none; background: none; cursor: pointer;
-  border-radius: 9px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.45);
-  transition: background 0.2s, color 0.2s;
-}
-.ltab:hover  { color: #fff; }
-.ltab.active { background: rgba(255,255,255,0.12); color: #fff; }
-
+.login-sub  { font-size: 13px; color: rgba(255,255,255,0.4); text-align: center; margin-bottom: 28px; }
 .login-form { display: flex; flex-direction: column; gap: 14px; }
 .login-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.65); }
 .login-form input {
@@ -395,7 +329,6 @@ html, body { height: 100%; background: #0d0a1e; }
 }
 .login-form input:focus { border-color: rgba(255,255,255,0.35); }
 .login-error { font-size: 13px; color: #ff7b7b; word-break: break-word; }
-.login-info  { font-size: 13px; color: #7bffb0; }
 .login-form button {
   margin-top: 4px; padding: 13px; border-radius: 12px; border: none; cursor: pointer;
   background: #fff; color: #1c1840; font-size: 14px; font-weight: 600;
