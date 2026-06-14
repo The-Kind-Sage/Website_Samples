@@ -5,7 +5,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:3002";
+const API = import.meta.env.VITE_API_URL ?? "";
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 

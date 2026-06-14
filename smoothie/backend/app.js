@@ -10,7 +10,7 @@ import pool from "./config/database.js";
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
+app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
 // ── Auto-seed on startup ──────────────────────────────────────────────────────
