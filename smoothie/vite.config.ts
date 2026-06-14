@@ -12,4 +12,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  nitro: {
+    // Use the Vercel preset so Nitro outputs a Vercel-compatible serverless function
+    preset: "vercel",
+  },
 });
