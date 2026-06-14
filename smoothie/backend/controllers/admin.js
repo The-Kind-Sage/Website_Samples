@@ -1,6 +1,31 @@
 import bcrypt from "bcryptjs";
 import { User } from "../models/User.js";
 import { Content } from "../models/Content.js";
+import { query } from "../config/database.js";
+
+// ── Password ──────────────────────────────────────────────────────────────────
+
+export async function changePassword(req, res) {
+  const { currentPassword, newPassword } = req.body ?? {};
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ error: "currentPassword and newPassword are required" });
+  }
+  try {
+    const { rows } = await query("SELECT * FROM users WHERE id = $1", [req.user.id]);
+    const user = rows[0];
+    if (!user) return res.status(404).json({ error: "User not found" });
+
+    const valid = await bcrypt.compare(currentPassword, user.password);
+    if (!valid) return res.status(401).json({ error: "Current password is incorrect" });
+
+    const hashed = await bcrypt.hash(newPassword, 12);
+    await query("UPDATE users SET password = $1 WHERE id = $2", [hashed, req.user.id]);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to change password" });
+  }
+}
 
 // ── Users ────────────────────────────────────────────────────────────────────
 
