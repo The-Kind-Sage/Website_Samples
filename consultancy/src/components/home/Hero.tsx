@@ -147,19 +147,24 @@ export function Hero() {
                 Visa approved · Spring intake
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* country flag circles — bottom right of hero */}
-        <div className="mt-16 flex flex-wrap items-end justify-center lg:justify-end gap-x-6 gap-y-4">
-          {COUNTRIES.map((c) => (
-            <div key={c.name} className="flex flex-col items-center gap-2">
-              <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-foreground/15 bg-background text-2xl shadow-sm">
-                {c.flag}
-              </span>
-              <span className="text-[11px] font-medium text-foreground/70">{c.name}</span>
-            </div>
-          ))}
+            {/* country flag circles — directly below hero images */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-3"
+            >
+              {COUNTRIES.map((c) => (
+                <div key={c.name} className="flex flex-col items-center gap-1.5">
+                  <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-foreground/15 bg-background text-xl shadow-sm">
+                    {c.flag}
+                  </span>
+                  <span className="text-[10px] font-medium text-foreground/60">{c.name}</span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
