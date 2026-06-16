@@ -6,13 +6,13 @@ import visa from "@/assets/hero-image-nepali.jpg";
 import offer from "@/assets/trust-offer-letter.jpg";
 
 const COUNTRIES = [
-  { name: "USA", flag: "🇺🇸" },
-  { name: "UK", flag: "🇬🇧" },
-  { name: "Canada", flag: "🇨🇦" },
-  { name: "Australia", flag: "🇦🇺" },
-  { name: "Germany", flag: "🇩🇪" },
-  { name: "New Zealand", flag: "🇳🇿" },
-  { name: "Japan", flag: "🇯🇵" },
+  { name: "USA", code: "us" },
+  { name: "UK", code: "gb" },
+  { name: "Canada", code: "ca" },
+  { name: "Australia", code: "au" },
+  { name: "Germany", code: "de" },
+  { name: "New Zealand", code: "nz" },
+  { name: "Japan", code: "jp" },
 ];
 
 export function Hero() {
@@ -157,8 +157,13 @@ export function Hero() {
             >
               {COUNTRIES.map((c) => (
                 <div key={c.name} className="flex flex-col items-center gap-1.5">
-                  <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-foreground/15 bg-background text-xl shadow-sm">
-                    {c.flag}
+                  <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-foreground/15 bg-background shadow-sm">
+                    <img
+                      src={`https://flagcdn.com/w40/${c.code}.png`}
+                      alt={`${c.name} flag`}
+                      className="h-6 w-6 rounded-sm object-cover"
+                      loading="lazy"
+                    />
                   </span>
                   <span className="text-[10px] font-medium text-foreground/60">{c.name}</span>
                 </div>
