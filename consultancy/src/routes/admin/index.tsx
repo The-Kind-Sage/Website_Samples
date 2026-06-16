@@ -9,11 +9,6 @@ import {
 
 export const Route = createFileRoute("/admin/")({
   component: DashboardPage,
-  beforeLoad: () => {
-    if (!isAuthenticated()) {
-      throw new Error("redirect:/admin/login");
-    }
-  },
 });
 
 function DashboardPage() {

@@ -20,6 +20,16 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Environment files
+.env
+.env.local
+.env.production
+backend/.env
+
+# Backend
+backend/node_modules
+backend/dist
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

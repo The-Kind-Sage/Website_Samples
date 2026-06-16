@@ -1,14 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { loginAdmin, isAuthenticated } from "@/lib/admin-store";
 
 export const Route = createFileRoute("/admin/login")({
   component: LoginPage,
-  beforeLoad: () => {
-    if (isAuthenticated()) {
-      throw new Error("redirect:/admin");
-    }
-  },
 });
 
 function LoginPage() {
@@ -17,6 +12,12 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (isAuthenticated()) {
+      navigate({ to: "/admin" });
+    }
+  }, [navigate]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
