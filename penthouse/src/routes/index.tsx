@@ -43,7 +43,11 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: heroImg },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [
+      { rel: "canonical", href: "/" },
+      // Use existing favicon under /public/favicon/ so browser doesn't 404 /favicon.ico
+      { rel: "icon", href: "/favicon/favicon-32x32.png", type: "image/png" },
+    ],
     scripts: [
       {
         type: "application/ld+json",
