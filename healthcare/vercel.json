@@ -1,0 +1,45 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://YOUR_BACKEND_BASE_URL/api/:path*"
+    },
+    {
+      "source": "/admin",
+      "destination": "/"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/provider",
+      "destination": "/"
+    },
+    {
+      "source": "/provider/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/book",
+      "destination": "/"
+    },
+    {
+      "source": "/book/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/patient-dashboard",
+      "destination": "/"
+    },
+    {
+      "source": "/patient-dashboard/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/"
+    }
+  ]
+}
+
