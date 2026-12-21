@@ -1,0 +1,15 @@
+# Installed libraries: run npm install to get them back
+node_modules/
+
+# Java crash logs
+hs_err_pid*.log
+replay_pid*.log
+
+# Local settings and secrets
+.env
+.vercel.env
+.vercel.*.env
+.vercel/
+
+# Installers
+*.msi
